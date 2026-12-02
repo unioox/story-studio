@@ -395,7 +395,7 @@ def sky(kind='day'):
             rp=nt.nodes.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements
             e[0].position=0.0; e[0].color=(*hexc('#cfe9ff'),1); e[1].position=.45; e[1].color=(*hexc('#3d97f5'),1); e.new(.12).color=(*hexc('#8cc8ff'),1)
             nt.links.new(sp.outputs['Z'],rp.inputs['Fac'])
-            b2=nt.nodes.new('ShaderNodeBackground'); b2.inputs['Strength'].default_value=1.0; nt.links.new(rp.outputs['Color'],b2.inputs['Color'])
+            b2=nt.nodes.new('ShaderNodeBackground'); b2.inputs['Strength'].default_value=5.5 if MOOD=='sunny' else 1.0; nt.links.new(rp.outputs['Color'],b2.inputs['Color'])
             lp=nt.nodes.new('ShaderNodeLightPath'); mx=nt.nodes.new('ShaderNodeMixShader')
             out=nt.nodes['World Output']; nt.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); nt.links.new(bg.outputs[0],mx.inputs[1]); nt.links.new(b2.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],out.inputs['Surface'])
         bpy.ops.object.light_add(type='SUN',rotation=(R(90-el),0,R(150))); s=bpy.context.object; s.data.energy=4.2 if kind=='day' else 3.5; s.data.color=(1,.93,.82) if kind=='day' else (1,.7,.45); s.data.angle=R(2)
@@ -433,6 +433,7 @@ def clear_cam(rad=9):
 def grade(scene=None,sat=1.28,con=2):
     """kräftigere Farben über den Compositor"""
     scene=scene or bpy.context.scene
+    if MOOD=='sunny': sat,con=1.12,0
     if MOOD in ('dusk','golden') and not NIGHT: scene.view_settings.exposure=.35 if MOOD=='dusk' else .15; return grade_dusk(scene)
     scene.use_nodes=True; nt=scene.node_tree
     for n in list(nt.nodes): nt.nodes.remove(n)
@@ -456,4 +457,5 @@ def render(out,samples=32,pct=50):
     sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=pct
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'
     if NIGHT: sc.view_settings.exposure=.4
+    if MOOD=='sunny': sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.1
     os.makedirs(os.path.dirname(out),exist_ok=True); sc.render.filepath=out; bpy.ops.render.render(write_still=True); print('RENDER OK',out)

@@ -68,6 +68,7 @@ sc.cycles.device=sc.cycles.device; sc.cycles.samples=int(os.environ.get('SAMP',1
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(os.environ.get('PCT',67))
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'; grade(sc)
 if NIGHT: sc.view_settings.exposure=.4
+if os.environ.get('MOOD')=='sunny': sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.1
 os.makedirs(OUTD,exist_ok=True); sc.render.filepath=OUTD+'/f_'; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=92
 sc.render.use_overwrite=False   # nach Abbruch: fertige Frames überspringen
 bpy.ops.render.render(animation=True); print('ANIM OK',ORIG,N)

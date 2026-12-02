@@ -952,5 +952,85 @@ elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
     oma((-17,67,.3),R(150),face='staunen'); confetti(-16,64,3,20,800,10)
     cam((-10,57,5.5),(-24,65,5.5),lens=24,fst=4)
 
+
+# ---------- Look „sunny“: sonnige Pastell-Vorstadt ----------
+_SM={}
+def siding(col):
+    """Holzverkleidung: waagrechte Bretter (prozedural)"""
+    if col in _SM: return _SM[col]
+    m=bpy.data.materials.new('siding'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']
+    tc=nt.nodes.new('ShaderNodeTexCoord'); wv=nt.nodes.new('ShaderNodeTexWave'); wv.wave_type='BANDS'; wv.bands_direction='Z'; wv.wave_profile='SAW'
+    wv.inputs['Scale'].default_value=1.6; nt.links.new(tc.outputs['Object'],wv.inputs['Vector'])
+    ramp=nt.nodes.new('ShaderNodeValToRGB'); e=ramp.color_ramp.elements; c=hexc(col); e[0].position=.0; e[0].color=(*[v*.78 for v in c],1); e[1].position=.12; e[1].color=(*c,1)
+    nt.links.new(wv.outputs['Fac'],ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.75
+    _SM[col]=m; return m
+PASTEL=['#9fd3f7','#f7b8d2','#f8e38e','#b9e8a8','#cbb8f4','#ffc9a3','#f4f1ea','#a8e6df']
+ROOFC=['#d8434a','#4a64d6','#3d3d4c','#e0793a','#8a4ad8']; SHUT=['#e0407a','#2f7ee8','#2a9a5a','#8a4ae0','#e8a42a','#ffffff']
+def pastel_house(x,y,rotz=0,seed=1,floors=2,w=12.0,d=10.0,sc=1.35):
+    rr=random.Random(seed); B=Batch(); wall=siding(rr.choice(PASTEL)); trim=kmat('#ffffff',.5); roof=kmat(rr.choice(ROOFC),.6); sh=kmat(rr.choice(SHUT),.5)
+    glass=kmat('#8fd0ff',.15); door=kmat(rr.choice(SHUT[:5]),.45); dark=kmat('#3a3036',.7); h=4.4*floors
+    B.add((w,d,h),(0,0,h/2),wall)
+    for cx in (-1,1):
+        for cy in (-1,1): B.add((.45,.45,h),(cx*w/2,cy*d/2,h/2),trim)
+    B.add((w+.3,d+.3,.4),(0,0,h+.1),trim)
+    s=d*.78; B.add((w+1.4,s,s),(0,0,h),roof,(R(45),0,0)); B.add((w,s*.94,s*.94),(0,0,h),wall,(R(45),0,0))
+    B.add((1.6,1.6,4),(w*.28,d*.15,h+2.6),kmat('#b0584a',.7))
+    fy=-d/2-.06
+    for f in range(floors):
+        z=2.6+f*4.4
+        for wx in ((-w*.3,w*.3) if f==0 else (-w*.3,0,w*.3)):
+            if f==0 and abs(wx)<.1: continue
+            B.add((2.2,.25,2.4),(wx,fy,z),trim); B.add((1.8,.3,2.0),(wx,fy-.02,z),glass); B.add((.12,.34,2.0),(wx,fy-.04,z),trim); B.add((1.8,.34,.12),(wx,fy-.04,z),trim)
+            for sx in (-1.55,1.55): B.add((.8,.2,2.4),(wx+sx,fy,z),sh)
+            if f>0:
+                B.add((2.4,.7,.5),(wx,fy-.35,z-1.45),sh)
+                for k in range(5): B.add((.35,.35,.35),(wx-1+k*.5,fy-.4,z-1.05),kmat(rr.choice(['#ff4f7a','#ffd23a','#b06aff','#ff8a3a','#ffffff']),.5))
+    B.add((1.9,.3,3.2),(0,fy,1.6),trim); B.add((1.5,.36,2.9),(0,fy-.02,1.5),door); B.add((.2,.4,.2),(.5,fy-.12,1.5),kmat('#f2c230',.3))
+    B.add((5,2.6,.25),(0,fy-1.3,3.7),kmat(rr.choice(SHUT[:5]),.55))
+    for px in (-2.2,2.2): B.add((.3,.3,3.6),(px,fy-2.4,1.8),trim)
+    B.add((3,1,.3),(0,fy-1.2,.15),kmat('#d8d4cc',.8)); B.add((3,.8,.3),(0,fy-1.9,.0),kmat('#c8c4bc',.8))
+    o=B.build('house'); o.location=(x,y,0); o.rotation_euler=(0,0,rotz); o.scale=(sc,sc,sc); return o
+def round_tree(x,y,s=1.0,seed=1):
+    rr=random.Random(seed); B=Batch(); g=kmat(rr.choice(['#5fc24a','#4fb04a','#7ad05a']),.7)
+    B.add((.9*s,.9*s,5*s),(x,y,2.5*s),kmat('#8a5a34',.8))
+    o=B.build('trunk')
+    for k in range(4):
+        ico(rr.uniform(2.6,3.4)*s,(x+rr.uniform(-1.4,1.4)*s,y+rr.uniform(-1.4,1.4)*s,(6.2+rr.uniform(0,2))*s),g)
+def picket(x0,x1,y,rot=0):
+    B=Batch(); w=kmat('#ffffff',.5); n=int(abs(x1-x0)/.8)
+    for k in range(n):
+        xx=x0+k*.8*(1 if x1>x0 else -1); B.add((.35,.15,1.8),(xx,y,.9),w)
+    B.add((abs(x1-x0),.12,.2),((x0+x1)/2,y-.1,1.2),w); B.add((abs(x1-x0),.12,.2),((x0+x1)/2,y-.1,.5),w); B.build('fence')
+def hills(cy=600,n=7):
+    for k in range(n):
+        o=ico(1,(random.uniform(-500,500),cy+random.uniform(0,300),-20),kmat(random.choice(['#7ccf4e','#6abf45','#8ad85a']),.9)); o.scale=(random.uniform(150,260),random.uniform(100,160),random.uniform(50,85))
+        bpy.ops.object.shade_smooth()
+def sunny_town(y0=-60,y1=260,cross=()):
+    ground(col='#79c84f'); sky('day'); road_y(0,y0,y1,cross)
+    side=kmat('#d9d4cc',.8)
+    for s_ in (-1,1):
+        box((6,y1-y0,.3),(s_*(ROADW/2+11),(y0+y1)/2,.18),cobble('#cfc8bd',2.2),bev=0)
+        yy=y0+6; k=0
+        while yy<y1:
+            hx=s_*(ROADW/2+23); pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3)); 
+            picket(s_*(ROADW/2+15),s_*(ROADW/2+15),yy,0) if False else None
+            if k%2==0: round_tree(s_*(ROADW/2+17),yy+8,1.0,seed=int(yy))
+            for f in range(3): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','plant_bush']),(s_*(ROADW/2+18+random.uniform(0,3)),yy+random.uniform(-4,4),0),random.uniform(0,6),s=.35)
+            yy+=20; k+=1
+        B=Batch(); w=kmat('#ffffff',.5)
+        for yy in range(int(y0),int(y1)):
+            if yy%1==0: B.add((.15,.35,1.8),(s_*(ROADW/2+14.5),yy+.5,.9),w)
+        B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,1.25),w); B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,.55),w); B.build('fence')
+    hills(); clouds(140,n=24,spread=400,center=(0,300))
+    for o in bpy.data.objects:
+        if o.type=='MESH' and o.location.z>100: o.visible_shadow=False
+    for k in range(7): place('car',random.choice(CARS),(random.choice((-6.5,6.5)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))))
+if SHOT=='S1':  # Test: Straßenblick wie im Vorbild
+    sunny_town(); person((-14,30,.3),R(20),**MAX,face='froh',arm=(-20,-150),mode='wave')
+    cam((-9,16,5),(-16,34,6),lens=26,fst=5)
+elif SHOT=='S2':  # Test: Drohne über der Straße
+    sunny_town(); crowd(10,(-6,6),(20,120),rot=(-180,180),faces=['froh','lachen'])
+    cam((0,-40,60),(0,90,0),lens=24,fst=20)
+
 if SHOT[0] in 'GHI': tex_handler()
 render(OUT,samples=int(os.environ.get('SAMPLES','28')),pct=int(os.environ.get('PCT','50')))
