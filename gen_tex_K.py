@@ -25,3 +25,13 @@ for n,c in (('40',(230,120,40)),('100',(200,40,60))):
 im=Image.new('RGBA',(512,512),(244,244,240,255)); d=ImageDraw.Draw(im); d.rectangle([110,140,400,512],fill=(225,225,220,255)); d.line([(110,140),(60,0)],fill=(200,200,195),width=14); d.line([(400,140),(450,0)],fill=(200,200,195),width=14)
 im.save(T+'s_baecker.png')
 print('ok')
+# LED-Bildschirm: Huss-Ranking
+im=Image.new('RGB',(1000,1400),(14,10,40)); d=ImageDraw.Draw(im)
+d.rectangle([0,0,1000,170],fill=(255,40,140)); center(d,1000,30,'HUSS-RANKING',font(110),(255,255,255))
+rows=[('1.','OMA','100'),('2.','BÄCKER','40'),('3.','POSTBOTE','34'),('4.','LEHRERIN','27'),('5.','HUND','12')]
+for i,(a,b,c) in enumerate(rows):
+    y=220+i*180; d.rounded_rectangle([40,y,960,y+150],24,fill=(40,30,90))
+    d.text((70,y+30),a,font=font(90),fill=(255,210,60)); d.text((200,y+30),b,font=font(90),fill=(255,255,255)); w=d.textbbox((0,0),c,font=font(90))[2]; d.text((930-w,y+30),c,font=font(90),fill=(80,255,160))
+d.rounded_rectangle([40,1180,960,1360],24,fill=(120,10,30),outline=(255,60,60),width=8)
+d.text((70,1220),'99.',font=font(90),fill=(255,120,120)); d.text((240,1220),'MAX',font=font(90),fill=(255,255,255)); d.text((800,1220),'0',font=font(90),fill=(255,80,80))
+im.save(T+'k_ranking.png'); print('ranking ok')
