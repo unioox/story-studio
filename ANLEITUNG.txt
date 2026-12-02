@@ -1,0 +1,10 @@
+STORY STUDIO
+============
+1. Diesen ZIP-Inhalt in deinen Render-Ordner entpacken (z. B. Blender_LEER) und vorhandene Dateien ERSETZEN.
+   Schon gerenderte Bilder bleiben erhalten.
+2. Doppelklick auf "Story Studio.bat".
+3. Video in der Liste anklicken -> RENDERN.
+   Am Ende baut das Studio das fertige Video (mit Stimme + Untertiteln) und oeffnet den Ordner FERTIG.
+
+Neue Videos von Claude: die ZIP einfach in den Ordner NEU legen -> "NEU einlesen" (passiert auch beim Start automatisch).
+Beim ersten Mal laedt das Studio Blender (350 MB) und ffmpeg (150 MB) selbst herunter.

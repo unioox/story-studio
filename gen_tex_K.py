@@ -1,0 +1,27 @@
+# Texturen für Story K (Huss-Haus)
+from PIL import Image, ImageDraw, ImageFont
+import os
+T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tex')+'/'
+F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+def font(s): return ImageFont.truetype(F,s)
+def center(d,W,y,txt,f,fill,stroke=0,sc=None):
+    w=d.textbbox((0,0),txt,font=f,stroke_width=stroke)[2]; d.text(((W-w)/2,y),txt,font=f,fill=fill,stroke_width=stroke,stroke_fill=sc)
+# Brief vom Bürgermeister
+im=Image.new('RGB',(1000,1300),(250,244,228)); d=ImageDraw.Draw(im)
+d.rectangle([30,30,970,1270],outline=(180,40,40),width=14)
+center(d,1000,90,'LEERHAUSEN',font(70),(40,40,60)); center(d,1000,180,'Der Bürgermeister',font(46),(90,90,110))
+d.line([(120,270),(880,270)],fill=(180,40,40),width=6)
+for i,t in enumerate(['Wer bis','SONNTAG','kein Stockwerk','hat,','MUSS','AUSZIEHEN!']):
+    big=t.isupper(); center(d,1000,330+i*140,t,font(118 if big else 82),(200,30,30) if big else (30,30,40))
+im.save(T+'k_brief.png')
+# Bäckerei-Schild
+im=Image.new('RGB',(1400,420),(120,60,30)); d=ImageDraw.Draw(im); d.rounded_rectangle([12,12,1388,408],40,outline=(250,220,150),width=14)
+center(d,1400,95,'BÄCKEREI',font(200),(255,230,160),6,(60,25,10)); im.save(T+'k_baecker.png')
+# Stockwerk-Schilder
+for n,c in (('40',(230,120,40)),('100',(200,40,60))):
+    im=Image.new('RGB',(900,600),c); d=ImageDraw.Draw(im); d.rounded_rectangle([14,14,886,586],50,outline=(255,255,255),width=16)
+    center(d,900,40,n,font(330),(255,255,255),8,(40,10,10)); center(d,900,440,'STOCKWERKE',font(90),(255,255,255)); im.save(T+f'k_{n}.png')
+# Bäcker-Schürze (Shirt-Textur)
+im=Image.new('RGBA',(512,512),(244,244,240,255)); d=ImageDraw.Draw(im); d.rectangle([110,140,400,512],fill=(225,225,220,255)); d.line([(110,140),(60,0)],fill=(200,200,195),width=14); d.line([(400,140),(450,0)],fill=(200,200,195),width=14)
+im.save(T+'s_baecker.png')
+print('ok')
