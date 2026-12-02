@@ -3,6 +3,9 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 $R = Split-Path -Parent $MyInvocation.MyCommand.Path; Set-Location $R
 $NEU = Join-Path $R 'NEU'; $FERTIG = Join-Path $R 'FERTIG'; $TOOLS = Join-Path $R 'tools'
+# eigener Speicherort (z. B. Google-Drive-Ordner) - liegt nur auf diesem PC
+$CFGFILE = Join-Path $R 'studio_config.json'
+if (Test-Path $CFGFILE) { try { $sc = Get-Content $CFGFILE -Raw -Encoding UTF8 | ConvertFrom-Json; if ($sc.fertig -and (Test-Path $sc.fertig)) { $FERTIG = $sc.fertig } } catch {} }
 foreach ($d in $NEU, $FERTIG, $TOOLS) { New-Item -ItemType Directory -Force $d | Out-Null }
 
 function Zeit($s) { if ($s -lt 0) { return '?' }; $t = [TimeSpan]::FromSeconds([math]::Round($s)); if ($t.TotalHours -ge 1) { return '{0} Std {1} Min' -f [int][math]::Floor($t.TotalHours), $t.Minutes }; if ($t.TotalMinutes -ge 1) { return '{0} Min' -f $t.Minutes }; return '{0} s' -f $t.Seconds }
@@ -94,7 +97,9 @@ $LV = New-Object Windows.Forms.ListView; $LV.View = 'Tile'; $LV.MultiSelect = $f
 $IL = New-Object Windows.Forms.ImageList; $IL.ImageSize = New-Object Drawing.Size(54, 96); $IL.ColorDepth = 'Depth32Bit'; $LV.LargeImageList = $IL; $LV.TileSize = New-Object Drawing.Size(310, 104)
 $LV.BackColor = $C_PANEL; $LV.ForeColor = $C_TXT; $LV.Font = New-Object Drawing.Font('Segoe UI', 12)
 [void]$LV.Columns.Add('Video', 220); [void]$LV.Columns.Add('Status', 105); [void]$LV.Columns.Add('Info', 105)
-$bNeu = Btn 'Neue Videos holen' 24 562 160 38 ([Drawing.Color]::FromArgb(70, 70, 92)); $bFolder = Btn 'Ordner FERTIG' 194 562 160 38 ([Drawing.Color]::FromArgb(70, 70, 92))
+$bNeu = Btn 'Neue Videos holen' 24 562 160 38 ([Drawing.Color]::FromArgb(70, 70, 92)); $bFolder = Btn 'Fertige Videos' 194 562 160 38 ([Drawing.Color]::FromArgb(70, 70, 92))
+$bWhere = Btn 'Speicherort wählen (z. B. Google Drive)' 24 606 330 30 ([Drawing.Color]::FromArgb(52, 52, 70)) 9
+$lWhere = Lbl '' 24 638 330 18 8 $C_DIM
 # Mitte: Vorschau (Handy-Format)
 $pt = Lbl 'VORSCHAU' 380 96 270 22 10 $C_GOLD 'Bold'
 $PIC = New-Object Windows.Forms.PictureBox; $PIC.Location = '380,122'; $PIC.Size = '270,480'; $PIC.SizeMode = 'Zoom'; $PIC.BackColor = [Drawing.Color]::Black
@@ -112,11 +117,11 @@ $bRender = Btn 'RENDERN' $X 500 300 62 ([Drawing.Color]::FromArgb(40, 160, 80)) 
 $bStop = Btn 'Stopp' ($X + 310) 500 170 62 ([Drawing.Color]::FromArgb(170, 50, 50)) 12; $bStop.Enabled = $false; $bRender.ForeColor = [Drawing.Color]::White
 $bOpen = Btn 'Video ansehen' $X 570 $W 38 ([Drawing.Color]::FromArgb(70, 70, 92)) 11
 # unten: Fortschritt
-$PB = New-Object Windows.Forms.Panel; $PB.Location = '24,652'; $PB.Size = '1132,14'; $PB.BackColor = [Drawing.Color]::FromArgb(46, 46, 62)
+$PB = New-Object Windows.Forms.Panel; $PB.Location = '24,668'; $PB.Size = '1132,14'; $PB.BackColor = [Drawing.Color]::FromArgb(46, 46, 62)
 $PF = New-Object Windows.Forms.Panel; $PF.Location = '0,0'; $PF.Size = '0,14'; $PF.BackColor = $C_GOLD; $PB.Controls.Add($PF)
 function Set-Prog($v) { $PF.Width = [int]($PB.Width * [math]::Min(1000, [math]::Max(0, $v)) / 1000) }
-$ST = Lbl '' 24 680 1132 60 11 ([Drawing.Color]::FromArgb(255, 220, 120))
-$F.Controls.AddRange($steps); $F.Controls.AddRange(@($head, $sub, $lt, $LV, $bNeu, $bFolder, $pt, $PIC, $picInfo, $vTitle, $vMeta, $l1, $tCap, $cCap, $l2, $tTag, $cTag, $l3, $tPin, $cPin, $cAll, $vPost, $bRender, $bStop, $bOpen, $PB, $ST))
+$ST = Lbl '' 24 690 1132 60 11 ([Drawing.Color]::FromArgb(255, 220, 120))
+$F.Controls.AddRange($steps); $F.Controls.AddRange(@($bWhere, $lWhere)); $F.Controls.AddRange(@($head, $sub, $lt, $LV, $bNeu, $bFolder, $pt, $PIC, $picInfo, $vTitle, $vMeta, $l1, $tCap, $cCap, $l2, $tTag, $cTag, $l3, $tPin, $cPin, $cAll, $vPost, $bRender, $bStop, $bOpen, $PB, $ST))
 function Set-Status($t) { $ST.Text = $t; $F.Refresh() }
 function Load-Pic($p) { try { $old = $PIC.Image; $PIC.Image = [Drawing.Image]::FromStream((New-Object IO.MemoryStream(, [IO.File]::ReadAllBytes($p)))); if ($old) { $old.Dispose() } } catch {} }
 function Show-Preview($v) {
@@ -183,7 +188,7 @@ function Finish-Video {
   $p = Start-Process -FilePath $j.B -ArgumentList '-b', '--python-exit-code', '1', '-P', "`"$R\studio_assemble.py`"", '--', "`"$($v.Dir)`"", "`"$ff`"", "`"$($v.Mp4)`"" -RedirectStandardOutput $alog -RedirectStandardError "$alog.err" -WindowStyle Hidden -PassThru
   while (-not $p.HasExited) { [Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 300 }
   if (Test-Path $v.Mp4) {
-    Set-Prog 1000; Set-Status "FERTIG!  $($v.Title).mp4 liegt im Ordner FERTIG."; [console]::beep(880, 250); [console]::beep(1175, 400)
+    Set-Prog 1000; Set-Status "FERTIG!  $($v.Title).mp4 ist gespeichert ($FERTIG)."; [console]::beep(880, 250); [console]::beep(1175, 400)
     Start-Process explorer.exe "/select,`"$($v.Mp4)`""
   } else { Set-Status "FEHLER beim Zusammenbauen - schick Claude die Datei $($v.Name)\assemble_log.txt" }
   Done-UI
@@ -221,6 +226,13 @@ $bRender.Add_Click({
 $bStop.Add_Click({ $j = $script:job; if ($j -and $j.P -and -not $j.P.HasExited) { $j.P.Kill() }; $T.Stop(); Set-Status 'Gestoppt. Beim nächsten RENDERN geht es an der Stelle weiter.'; $F.Text = 'Story Studio'; Done-UI })
 $bOpen.Add_Click({ $v = Sel; if ($v -and (Test-Path $v.Mp4)) { Start-Process $v.Mp4 } else { Set-Status 'Dieses Video ist noch nicht fertig.' } })
 $bFolder.Add_Click({ Start-Process explorer.exe $FERTIG })
+function Show-Where { $lWhere.Text = "Fertige Videos: $FERTIG" }
+$bWhere.Add_Click({
+  $dlg = New-Object Windows.Forms.FolderBrowserDialog; $dlg.Description = 'Wohin sollen die fertigen Videos? (z. B. Google Drive > Meine Ablage > TikTok)'; $dlg.SelectedPath = $FERTIG
+  if ($dlg.ShowDialog() -eq 'OK') { $script:FERTIG = $dlg.SelectedPath; Set-Variable -Name FERTIG -Value $dlg.SelectedPath -Scope Script
+    @{ fertig = $dlg.SelectedPath } | ConvertTo-Json | Set-Content $CFGFILE -Encoding UTF8; Show-Where; Refresh-List; Set-Status 'Gespeichert! Fertige Videos landen ab jetzt dort.' }
+})
+Show-Where
 $bNeu.Add_Click({ Update-All })
 $T2 = New-Object Windows.Forms.Timer; $T2.Interval = 15 * 60 * 1000; $T2.Add_Tick({ Update-All }); $T2.Start()
 $F.Add_FormClosing({ $j = $script:job; if ($j -and $j.P -and -not $j.P.HasExited) { $j.P.Kill() } })
