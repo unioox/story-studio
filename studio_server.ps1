@@ -1,0 +1,143 @@
+﻿# Story Studio - Hintergrund-Dienst + schoene Oberflaeche (studio.html) im App-Fenster
+$ErrorActionPreference = 'Continue'
+Add-Type -AssemblyName System.Windows.Forms
+$R = Split-Path -Parent $MyInvocation.MyCommand.Path; Set-Location $R
+$PORT = 3399; $URL = "http://localhost:$PORT/"
+$NEU = Join-Path $R 'NEU'; $TOOLS = Join-Path $R 'tools'; $FERTIG = Join-Path $R 'FERTIG'
+$CFGFILE = Join-Path $R 'studio_config.json'
+if (Test-Path $CFGFILE) { try { $sc = Get-Content $CFGFILE -Raw -Encoding UTF8 | ConvertFrom-Json; if ($sc.fertig -and (Test-Path $sc.fertig)) { $FERTIG = $sc.fertig } } catch {} }
+foreach ($d in $NEU, $FERTIG, $TOOLS) { New-Item -ItemType Directory -Force $d | Out-Null }
+$REPO_ZIP = 'https://github.com/unioox/story-studio/archive/refs/heads/main.zip'
+
+function Open-App { $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+  if ($edge) { Start-Process $edge "--app=$URL --window-size=1280,820" } else { Start-Process $URL } }
+
+$L = New-Object Net.HttpListener; $L.Prefixes.Add($URL)
+try { $L.Start() } catch { Open-App; exit }   # laeuft schon -> nur Fenster oeffnen
+
+function ReadJson($p) { if (Test-Path $p) { try { return Get-Content $p -Raw -Encoding UTF8 | ConvertFrom-Json } catch {} }; return $null }
+function FrameCount($dir) { return @(Get-ChildItem $dir -Filter 'f_*.jpg' -ErrorAction SilentlyContinue).Count }
+function Get-Videos {
+  Get-ChildItem $R -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'jobs.txt') } | Sort-Object Name -Descending | ForEach-Object {
+    $d = $_.FullName; $cfg = ReadJson (Join-Path $d 'video.json')
+    $jobs = @(Get-Content (Join-Path $d 'jobs.txt') | Where-Object { $_.Trim() } | ForEach-Object { $a = $_ -split '\s+'; [pscustomobject]@{ Shot = $a[0]; N = [int]$a[1] } })
+    $tot = ($jobs | Measure-Object N -Sum).Sum; $have = 0; for ($k = 0; $k -lt $jobs.Count; $k++) { $have += FrameCount (Join-Path $d "sc$k") }
+    $title = if ($cfg -and $cfg.title) { $cfg.title } else { $_.Name }
+    $mp4 = Join-Path $FERTIG ("$title.mp4" -replace '[\\/:*?"<>|]', '_')
+    $st = if (Test-Path $mp4) { 'fertig' } elseif ($have -ge $tot) { 'bilder' } elseif ($have -gt 0) { 'halb' } else { 'neu' }
+    $tj = ReadJson (Join-Path $d 'timing.json'); $len = if ($tj) { [math]::Round($tj.scenes[-1].t1 + 2.6) } else { 0 }
+    [pscustomobject]@{ name = $_.Name; dir = $d; title = $title; jobs = $jobs; total = $tot; have = $have; status = $st; mp4 = $mp4; len = $len; scenes = $jobs.Count
+      caption = "$($cfg.caption)"; hashtags = "$($cfg.hashtags)"; pin = "$($cfg.pin)"; post = "$($cfg.post)"; mood = $(if ($cfg.mood) { $cfg.mood } else { 'golden' }) }
+  }
+}
+function Find-Video($n) { return Get-Videos | Where-Object { $_.name -eq $n } }
+function Import-Neu { $n = 0; foreach ($z in Get-ChildItem $NEU -Filter *.zip -ErrorAction SilentlyContinue) { & tar.exe -xf $z.FullName -C $R; New-Item -ItemType Directory -Force (Join-Path $NEU 'erledigt') | Out-Null; Move-Item $z.FullName (Join-Path $NEU "erledigt\$($z.Name)") -Force; $n++ }; return $n }
+function Sync-Online {
+  $tmp = Join-Path $env:TEMP 'story-studio-sync'; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $tmp | Out-Null
+  & curl.exe -L -s -f -o "$tmp\s.zip" $REPO_ZIP; if ($LASTEXITCODE -ne 0) { return -1 }
+  & tar.exe -xf "$tmp\s.zip" -C $tmp; $src = Get-ChildItem $tmp -Directory | Select-Object -First 1; if (-not $src) { return -1 }
+  $before = @((Get-Videos).name); & robocopy.exe $src.FullName $R /E /NFL /NDL /NJH /NJS /NP | Out-Null
+  Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; return @((Get-Videos).name | Where-Object { $before -notcontains $_ }).Count
+}
+$S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
+function Msg($t) { $S.msg = $t }
+function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $n = Sync-Online; $z = Import-Neu
+  if ($n -lt 0) { Msg 'Online-Ordner nicht erreichbar - zeige lokale Videos.' } elseif ($n + $z -gt 0) { Msg ("{0} neue(s) Video(s) da!" -f ($n + $z)); $S.newv = $n + $z } else { Msg ("Alles aktuell - zuletzt geprueft {0} Uhr." -f (Get-Date -Format 'HH:mm')) } }
+
+# ---------- Render-Ablauf (Zustandsmaschine, wird regelmaessig angestossen) ----------
+$J = $null
+function Blender-Path { if (Test-Path 'C:\blender-4.2\blender.exe') { return 'C:\blender-4.2\blender.exe' }
+  foreach ($b in (Join-Path $R 'blender'), (Join-Path $TOOLS 'blender')) { $d = Get-ChildItem $b -Directory -Filter 'blender-4.2*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\blender.exe")) { return "$($d.FullName)\blender.exe" } }; return $null }
+function FF-Path { $f = Get-ChildItem $TOOLS -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { return $f.FullName }; return $null }
+function Zeit($s) { if ($s -lt 0) { return '' }; $t = [TimeSpan]::FromSeconds([math]::Round($s)); if ($t.TotalHours -ge 1) { return '{0} Std {1} Min' -f [int][math]::Floor($t.TotalHours), $t.Minutes }; if ($t.TotalMinutes -ge 1) { return '{0} Min' -f $t.Minutes }; return '{0} s' -f $t.Seconds }
+function Start-Render($name) {
+  if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
+  if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
+  $script:J = @{ v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
+  $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; Step
+}
+function Step {
+  $j = $script:J; if (-not $j) { return }; $v = $j.v
+  switch ($j.phase) {
+    'start' { $B = Blender-Path; if ($B) { $j.B = $B; $j.phase = 'scene'; Next-Scene } else { Msg 'Blender 4.2 wird einmalig geladen (350 MB) ...'; $S.phase = 'Blender laden'; $dst = Join-Path $TOOLS 'blender'; New-Item -ItemType Directory -Force $dst | Out-Null
+        $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$dst\b.zip`" https://download.blender.org/release/Blender4.2/blender-4.2.23-windows-x64.zip && tar.exe -xf `"$dst\b.zip`" -C `"$dst`" && del `"$dst\b.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_blender' } }
+    'dl_blender' { if ($j.p.HasExited) { $j.phase = 'start'; Step } }
+    'scene' { if ($j.p.HasExited) {
+        if (Select-String -Path $j.log -Pattern 'ANIM OK' -Quiet) { New-Item -ItemType File -Force (Join-Path $v.dir "sc$($j.i)\done") | Out-Null; $j.i++; $j.g = 0; Next-Scene }
+        elseif ($j.g -lt 2) { $j.g++; Next-Scene } else { Fail ("Fehler in Szene {0} - schick Claude die Datei {1}\log{2}.txt" -f ($j.i + 1), $v.name, $j.i) } }
+      else { Progress } }
+    'dl_ff' { if ($j.p.HasExited) { $j.phase = 'assemble'; Assemble } }
+    'assemble' { if ($j.p.HasExited) { if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
+        else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
+  }
+}
+function Next-Scene {
+  $j = $script:J; $v = $j.v
+  while ($j.i -lt $v.jobs.Count -and (Test-Path (Join-Path $v.dir "sc$($j.i)\done"))) { $j.i++ }
+  if ($j.i -ge $v.jobs.Count) { $j.phase = 'assemble'; Assemble; return }
+  $s = $v.jobs[$j.i]; $out = Join-Path $v.dir "sc$($j.i)"; New-Item -ItemType Directory -Force $out | Out-Null
+  $env:RBX = $R; $env:FPS = '24'; $env:SHAKE = '0'; $env:MOOD = $v.mood; $env:SAMP = '16'; $env:PCT = '67'; $env:FTLFILE = Join-Path $v.dir 'ftl.json'
+  $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]
+  $j.log = Join-Path $v.dir "log$($j.i).txt"; $j.t0 = Get-Date; $S.phase = 'Rendern'
+  $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '-P', "`"$R\anim.py`"" -RedirectStandardOutput $j.log -RedirectStandardError "$($j.log).err" -WindowStyle Hidden -PassThru; $j.phase = 'scene'
+}
+function Assemble {
+  $j = $script:J; $v = $j.v; $ff = FF-Path
+  if (-not $ff) { if ($j.phase -ne 'dl_ff') { Msg 'ffmpeg wird einmalig geladen (150 MB) ...'; $S.phase = 'ffmpeg laden'
+      $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\ff.zip`" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip && tar.exe -xf `"$TOOLS\ff.zip`" -C `"$TOOLS`" && del `"$TOOLS\ff.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_ff'; return }
+    Fail 'ffmpeg konnte nicht geladen werden.'; return }
+  Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
+  $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '--python-exit-code', '1', '-P', "`"$R\studio_assemble.py`"", '--', "`"$($v.dir)`"", "`"$ff`"", "`"$($v.mp4)`"" -RedirectStandardOutput $alog -RedirectStandardError "$alog.err" -WindowStyle Hidden -PassThru; $j.phase = 'assemble'
+}
+function Progress {
+  $j = $script:J; $v = $j.v; $all = 0; for ($k = 0; $k -lt $v.jobs.Count; $k++) { $all += FrameCount (Join-Path $v.dir "sc$k") }
+  $made = $all - $j.start; $el = ((Get-Date) - $j.begin).TotalSeconds; $per = if ($made -gt 2) { $el / $made } else { -1 }
+  $S.pct = [math]::Round(100 * $all / [math]::Max(1, $v.total), 1); $S.scene = $j.i + 1; $S.scenes = $v.jobs.Count
+  $S.cur = FrameCount (Join-Path $v.dir "sc$($j.i)"); $S.curN = $v.jobs[$j.i].N
+  $S.eta = if ($per -gt 0) { Zeit (($v.total - $all) * $per + 60) } else { '' }; $S.spf = if ($per -gt 0) { '{0:N1}' -f $per } else { '' }
+  Msg $(if ($S.cur -eq 0) { "Szene $($S.scene) wird aufgebaut ... " + (Zeit ((Get-Date) - $j.t0).TotalSeconds) } else { "Szene $($S.scene) von $($S.scenes)  -  Bild $($S.cur) von $($S.curN)" })
+}
+function Fail($t) { $S.err = $t; Msg $t; $S.phase = 'Fehler'; End-Job }
+function End-Job { $script:J = $null; $S.busy = $false }
+function Stop-Job { $j = $script:J; if ($j -and $j.p -and -not $j.p.HasExited) { try { $j.p.Kill() } catch {} }; Msg 'Gestoppt. Beim naechsten Rendern geht es an der Stelle weiter.'; $S.phase = ''; End-Job }
+
+# ---------- HTTP ----------
+function Send($ctx, $body, $type = 'application/json; charset=utf-8', $code = 200) {
+  $r = $ctx.Response; $r.StatusCode = $code; $r.ContentType = $type; $r.Headers.Add('Cache-Control', 'no-store')
+  $bytes = if ($body -is [byte[]]) { $body } else { [Text.Encoding]::UTF8.GetBytes([string]$body) }
+  $r.ContentLength64 = $bytes.Length; try { $r.OutputStream.Write($bytes, 0, $bytes.Length) } catch {}; $r.Close()
+}
+function SendFile($ctx, $p) { if ($p -and (Test-Path $p)) { Send $ctx ([IO.File]::ReadAllBytes($p)) 'image/jpeg' } else { Send $ctx '' 'text/plain' 404 } }
+function Thumb($v, $live = $false) {
+  if ($live -or $v.have -gt 0) { for ($k = $v.jobs.Count - 1; $k -ge 0; $k--) { $f = Get-ChildItem (Join-Path $v.dir "sc$k") -Filter 'f_*.jpg' -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1; if ($f) { return $f.FullName } } }
+  $p = Join-Path $v.dir 'vorschau.jpg'; if (Test-Path $p) { return $p }; return $null
+}
+$lastPing = Get-Date; $lastSync = Get-Date '2000-01-01'
+Open-App
+while ($L.IsListening) {
+  $task = $L.GetContextAsync()
+  while (-not $task.Wait(700)) {
+    try { Step } catch { $S.err = "$_" }
+    if (-not $script:J -and ((Get-Date) - $lastSync).TotalMinutes -ge 15) { $lastSync = Get-Date; Do-Sync }
+    if (-not $script:J -and ((Get-Date) - $lastPing).TotalSeconds -gt 45) { $L.Stop(); break }
+  }
+  if (-not $L.IsListening) { break }
+  $ctx = $task.Result; $q = $ctx.Request.QueryString; $path = $ctx.Request.Url.AbsolutePath; $lastPing = Get-Date
+  try {
+    switch ($path) {
+      '/' { Send $ctx ([IO.File]::ReadAllText((Join-Path $R 'studio.html'), [Text.Encoding]::UTF8)) 'text/html; charset=utf-8' }
+      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
+      '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
+      '/api/render' { Start-Render $q['v']; Send $ctx '{"ok":true}' }
+      '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
+      '/api/sync' { if (-not $script:J) { Do-Sync }; Send $ctx '{"ok":true}' }
+      '/api/open' { $v = Find-Video $q['v']; if ($v -and (Test-Path $v.mp4)) { Start-Process $v.mp4 }; Send $ctx '{"ok":true}' }
+      '/api/folder' { Start-Process explorer.exe $FERTIG; Send $ctx '{"ok":true}' }
+      '/api/where' { $dlg = New-Object Windows.Forms.FolderBrowserDialog; $dlg.Description = 'Wohin sollen die fertigen Videos? (z. B. Google Drive > Meine Ablage > TikTok)'; $dlg.SelectedPath = $FERTIG
+        $top = New-Object Windows.Forms.Form; $top.TopMost = $true
+        if ($dlg.ShowDialog($top) -eq 'OK') { $FERTIG = $dlg.SelectedPath; @{ fertig = $FERTIG } | ConvertTo-Json | Set-Content $CFGFILE -Encoding UTF8; Msg 'Speicherort gespeichert.' }; $top.Dispose(); Send $ctx '{"ok":true}' }
+      '/thumb' { $v = Find-Video $q['v']; SendFile $ctx $(if ($v) { Thumb $v ($q['live'] -eq '1') }) }
+      default { Send $ctx 'not found' 'text/plain' 404 }
+    }
+  } catch { try { Send $ctx (ConvertTo-Json @{ error = "$_" }) 'application/json' 500 } catch {} }
+}
