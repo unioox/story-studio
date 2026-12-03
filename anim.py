@@ -6,6 +6,16 @@ exec(compile(src,'s','exec'))
 import bpy
 from mathutils import Vector
 sc=bpy.context.scene; c=sc.camera; bpy.context.view_layer.update()
+CAMV=int(os.environ.get('CAMV',0) or 0)
+if CAMV:
+    _lk=c.location+(c.matrix_world.to_3x3()@Vector((0,0,-1)))*c.data.dof.focus_distance; _d=c.location-_lk
+    def _rot(v,a): return Vector((v.x*math.cos(a)-v.y*math.sin(a),v.x*math.sin(a)+v.y*math.cos(a),v.z))
+    if CAMV==1: _d=_d*.55; c.data.lens*=1.15                      # nah ran
+    elif CAMV==2: _d=_rot(_d,R(32))                                # von der Seite
+    elif CAMV==3: _d=_rot(_d,R(-32)); _d.z*=.55                    # andere Seite, tiefer
+    elif CAMV==4: _d=_d*1.45                                       # weit
+    c.location=_lk+_d; c.rotation_euler=(_lk-c.location).to_track_quat('-Z','Y').to_euler(); c.data.dof.focus_distance=_d.length
+    bpy.context.view_layer.update()
 look=c.location+ (c.matrix_world.to_3x3()@Vector((0,0,-1)))*c.data.dof.focus_distance
 L=c.location.copy(); dirv=(L-look)
 MOVES={'A1w':('up',.0),'A1':('push',.35),'A2':('orbit',.2),'A3':('push',.2),'A4':('push',.25),'A5':('pull',.25),'A6':('orbit',-.25),'A7':('push',.2),'A8':('push',.35),'A9':('push',.18),'A10':('push',.2),
@@ -20,6 +30,7 @@ MOVES.update({'K1':('glide',.25),'K2':('glide',.15),'K3':('glide',.15),'K4':('or
 MOVES.update({'L1':('glide',.25),'L2':('glide',.15),'L3':('glide',.15),'L4':('glide',.12),'L5':('glide',.15),'L6':('glide',.3),'L7':('glide',.2),'L8':('orbit',.3),'L9':('glide',.15),'L10':('glide',.12),'L11':('crane',.3),'L12':('glide',.2)})
 MOVES.update(json.loads(os.environ.get('MOVES','{}')))
 kind,amt=MOVES.get(ORIG,MOVES.get(BASE,('push',.3)))
+amt*=float(os.environ.get('MOVE_BOOST',1.8))   # dynamischer: schnellere Fahrten
 SHAKE=float(os.environ.get('SHAKE',1.0)); D0=dirv.length
 def eo(t): return 1-(1-t)**3            # schnell rein, weich aus
 def io(t): return t*t*(3-2*t)

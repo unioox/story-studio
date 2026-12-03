@@ -1,0 +1,59 @@
+---
+name: story-video
+description: Kevin-Huss-Videos (TikTok, 3D-Klötzchen-Look, Blender) planen, bauen und ins Story Studio stellen. Nutzen bei jeder Anfrage nach einem neuen Video, einer Story-Idee, Szenen, Standbildern, Stimme, Look/Details oder wenn ein gerendertes Video verbessert werden soll.
+---
+
+# Story-Video (Kevin Huss) – feste Regeln
+
+Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will sich NICHT wiederholen: alles hier gilt immer.
+
+## Kanal & Figur
+- TikTok-Account „Kevin Huss“ (@sotickstdu, ab 7.12. @kevinhuss o. ä.). Deutsch, Publikum Deutschland.
+- Hauptfigur IMMER **Kevin**: Look A = oranger Hoodie mit weißem „K“, rote Cap verkehrt herum (keine Haare drunter), dunkle Jeans. Code: `kevin(...)` in stories.py, `KEVIN=a`.
+- Nebenfiguren: Oma (Brille, graue Haare), Bürgermeister (Zylinder, Schnurrbart), Bäcker etc. Keine fremden Marken/Figuren kopieren (z. B. kein Hai-Hoodie, keine „HUSS“-Mütze des Vorbilds).
+- Leerhausen/TagX ist ein ANDERES Projekt – nie erwähnen.
+
+## Story-Muster (wie die Trend-Vorbilder)
+1. Hook: „In dieser Stadt …“ + verrückte Regel (Satz 1 sofort verständlich).
+2. 2–3 lustige Beispiele (Bürgermeister, Bäcker, Oma …).
+3. „Ich bin Kevin …“ – Außenseiter/Problem.
+4. In der Mitte: „Wer wissen will, …, folgt mir.“
+5. Huss-Montage: „Huss, huss, huss. <Tätigkeit>.“ (3×).
+6. Wendung, gern mit Oma / Rollentausch. Am Ende Frage im Bild für Kommentare.
+- Skript erst dem Nutzer zeigen (Tabelle Text | Bild), dann Stimme.
+- video.json: title, mood, hook (`|`=Zeilenumbruch, `*`=gelb), question, caption, **genau 5 Hashtags**, pin, post.
+
+## Stimme
+- ElevenLabs „Adam“ (pNInz6obpgDQGcFmaJgB), eleven_multilingual_v2, danach **1,25× (asetrate)** = Standard (`python3 gen_voice.py vX`).
+- Danach **schneller sprechen**: `python3 speedup.py vX 1.18` (kostet keine Zeichen).
+- Key nur aus `ELEVENLABS_API_KEY`, nie zeigen. Guthaben vorher prüfen (Reset am 4. jeden Monats).
+
+## Look (MOOD=sunny) – wie die Vorbild-Videos
+- Sonnige Vorstadt: 2-spurige dunkle Straße mit weißer Mittellinie, Zebrastreifen+Ampeln, Gehweg mit Bordstein.
+- Häuser groß (Haus ≈ 3 Figuren hoch, sc 1.65), kräftige Farben, weiße Fenster, Läden, Blumenkästen, Dachfenster, Türlampe, Weg vom Gehweg zur Tür, Zaun mit Torpfosten.
+- Straßenleben überall: Bänke, Mülleimer, Poller, Fahrräder, Hydranten, Kübel, Schilder, Briefkästen, Katzen, Laternen; Vorgärten mit Zwergen, Schaukeln, Trampolin, Wäscheleine, Grill, Sandkasten.
+- Eckige Low-Poly-Bäume, weiße eckige Wolken, Hintergrund: Felder, Hügelreihen, hunderte Bäume, Berge, Dunst.
+- Abgerundete Kanten (Bevel). Keine Lichterketten im Tag-Look.
+
+## Dynamik (sehr wichtig)
+- Jede Szene wird in Einstellungen von ~1,6 s geteilt: `python3 make_shots.py vX` (wechselt nah / Seite / tief / weit). Nie lange stehende Bilder.
+- Kamerafahrten schnell (MOVE_BOOST 1.8).
+- Wer läuft, läuft wirklich (`mode='go'`), nicht auf der Stelle.
+
+## Qualitäts-Check vor dem Hochladen (Standbilder ansehen!)
+- Niemand schwebt (Stühle, Dächer, Betten), niemand steckt in Häusern/Zäunen/Objekten.
+- Gesichter zur Kamera, nichts verdeckt die Hauptfigur (clear_near / Kamera räumt Deko).
+- Nacht-Szenen: Licht auf Kevin (area-Licht).
+- Schilder/Texte vollständig lesbar.
+- Dem Nutzer Übersicht aller Szenen zeigen; Fehler selbst benennen und beheben.
+
+## Ablauf & Technik
+- Repo `unioox/story-studio` (ÖFFENTLICH: keine privaten Daten, keine Keys, kein Chatverlauf).
+- Neues Video = Ordner `vX/` (script.json, video.json, voice.mp3, timing.json, jobs.txt, shots.json, ftl.json `{}`, vorschau.jpg) + Szenen in stories.py, Texturen per gen_tex_X.py.
+- Standbilder lokal: `KEVIN=a MOOD=sunny SHOT=.. SAMPLES=16 PCT=40 blender -b -P stories.py`. Einstellungs-Test: `CAMV=n NFR=1 ... -P anim.py`.
+- Nach Änderungen: commit + push → Story Studio auf dem PC holt es automatisch (nur wenn es nicht rendert; neue Studio-Version erst nach Neustart).
+- Rendern macht der Nutzer im Story Studio (⚡ Eevee empfohlen). Studio baut MP4 selbst und speichert in Google Drive (`G:\Mój dysk\Studio Tik`).
+- Fehlersuche: `Story Studio (Fehlersuche).bat`, `studio_log.txt`. PowerShell: Variablennamen sind NICHT case-sensitiv ($s = $S!).
+
+## Posten
+- Nutzer postet selbst (Handy, Frankfurter Proxy). Beste Zeit 17:30–19:00. KI-Kennzeichnung an.

@@ -1353,30 +1353,41 @@ elif SHOT=='L3':  # Baecker mit Augenringen
     person((17,37,.3),R(-52),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='f_muede.png',arm=(-90,0),hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
     cyl(.62,1.3,(0,0,1.85),kmat('#ffffff',.6),parent=PEOPLE[-1]['hd'])
     cam((10,31.5,5),(18,38,4.6),lens=34,fst=3)
-elif SHOT=='L4':  # Oma schlaeft beim Stricken auf der Veranda
-    sunny_town(); clear_near([(-20,60),(-14,56),(-10,52)],10)
-    place('fur','loungeChair',(-20,61,0),R(110),s=1.3)
-    oma((-20,61,.9),R(110),face='fx_ruhig_b.png',arm=(-60,-60),legs=(-80,-80)); ico(.6,(-18.8,60.4,3.1),kmat('#e0407a',.7)); zzz((-18,59,8),3)
-    cam((-11,53,5),(-20,61,4),lens=30,fst=3)
+elif SHOT=='L4':  # Oma schlaeft beim Stricken im Schaukelstuhl
+    sunny_town(); clear_near([(-16.5,58),(-11,53)],7)
+    ch=empty((-16.5,58,0),(0,0,R(48))); wd=kmat('#8a5a34',.7)
+    box((2.8,2.6,.35),(0,0,1.55),wd,bev=.08,parent=ch); box((2.8,.35,2.8),(0,1.3,2.9),wd,bev=.08,parent=ch)
+    for sx in (-1.3,1.3):
+        box((.3,2.4,.3),(sx,0,.15),wd,bev=.08,rot=(R(8),0,0),parent=ch); box((.25,.25,1.4),(sx,-.9,.8),wd,parent=ch); box((.25,.25,1.4),(sx,.9,.8),wd,parent=ch)
+        box((.3,2.2,.25),(sx,0,2.3),wd,parent=ch)
+    oma((-16.5,58,.1),R(48),face='fx_ruhig_b.png',arm=(-55,-55),legs=(-88,-88))
+    ico(.55,(-16.5+math.sin(R(48))*1.4,58-math.cos(R(48))*1.4,2.3),kmat('#e0407a',.7))
+    zzz((-15.5,57,7.5),3); area((-11,52,8),(-16.5,58,3),500,4,(1,.95,.85))
+    cam((-10.5,51.5,4.6),(-16.5,58,3.0),lens=30,fst=3)
 elif SHOT=='L5':  # Kevin: null Euro, bleibt wach
     sunny_town(); clear_near([(-14,30),(-12,24)],10)
     kevin((-14,30,.3),R(-10),face='traurig',arm=(-80,0),hold_obj=lambda a: box((1,.4,.7),(0,-.6,-2.2),kmat('#6a4428',.7),bev=.1,parent=a))
     cam((-12.6,22,4.8),(-14,30,4.2),lens=34,fst=2.5)
 elif SHOT=='L6':  # Nacht: Follow-Aufruf
     sunny_town(kind='night'); clear_near([(1,22),(0,26),(4,20),(-4,20)],9); kevin((0,30,.3),R(200),face='staunen')
-    area((3,24,8),(0,30,4),900,4,(1,.85,.6)); cam((2.5,19,4),(0,60,8),lens=24,fst=6)
+    area((3,24,8),(0,30,4),1600,5,(1,.85,.6)); cam((2.5,19,4),(0,60,8),lens=24,fst=6)
 elif SHOT=='L7':  # Zeitungen austragen
     sunny_town(kind='night'); clear_near([(-9,40),(-2,30),(-5,35)],9); area((-4,34,8),(-8,40,3),900,4,(1,.85,.6))
-    kevin((-8,40,.3),R(160),face='froh',arm=(-30,-120),mode='walk')
+    kevin((-9,40,.3),R(180),face='froh',arm=(-30,-120),mode='go')
     for k in range(6): box((.9,.6,.3),(-12-random.uniform(0,4),42+k*1.3,2+random.uniform(0,4)),kmat('#f4f4f0',.6),bev=.05,rot=(random.uniform(0,3),random.uniform(0,3),0))
     cam((-2,30,4.5),(-9,42,4),lens=28,fst=4)
-elif SHOT=='L8':  # Katze vom Dach retten
-    sunny_town(kind='night'); top=23.8
-    kevin((-34,70,top),R(80),face='froh',arm=(-90,0)); cat((-32.5,69,top+.2),R(90),'#f2a33a')
-    area((-26,64,top+6),(-33,70,top),1200,4,(1,.85,.6)); cam((-25,63,top+3),(-33.5,70,top+2.5),lens=30,fst=4)
+elif SHOT=='L8':  # Katze vom Vordach retten - Kevin auf der Leiter
+    sunny_town(kind='night'); clear_near([(-18.5,42),(-10,37)],5)
+    cat((-21.6,42,6.45),R(90),'#f2a33a')
+    ld=empty((-18.3,42,0),(0,R(-14),0)); mt=kmat('#c8ccd4',.3)
+    for dy in (-.9,.9): box((.22,.22,7.4),(0,dy,3.7),mt,parent=ld)
+    for k in range(7): box((.18,1.8,.18),(0,0,.8+k*1.0),mt,parent=ld)
+    kevin((-17.9,42,2.85),R(-90),face='froh',arm=(-160,-150),legs=(0,-25))
+    area((-12,38,10),(-19,42,5),1600,5,(1,.88,.7)); area((-21,36,4),(-21.6,42,6.5),300,2,(1,.8,.6))
+    cam((-8.5,35.5,6.5),(-19.6,42,5.6),lens=28,fst=5)
 elif SHOT=='L9':  # Wecker reparieren
     sunny_town(kind='night'); clear_near([(-14,50),(-10,44)],8); alarm_clock(-16,52,1.2)
-    kevin((-11.5,48,.3),R(60),face='froh',arm=(-90,-30),hold_obj=lambda a: box((.3,.3,1.6),(0,-.3,-2.3),kmat('#9aa0a8',.3),bev=.05,parent=a))
+    area((-7,42,8),(-11.5,48,3),1200,5,(1,.88,.7)); kevin((-11.5,48,.3),R(60),face='froh',arm=(-90,-30),hold_obj=lambda a: box((.3,.3,1.6),(0,-.3,-2.3),kmat('#9aa0a8',.3),bev=.05,parent=a))
     cam((-6,40,5),(-14,50,5),lens=28,fst=4)
 elif SHOT=='L10':  # Schlafrechnung 2000 Euro
     sunny_town(); clear_near([(-14,40),(-11,34)],9)
@@ -1390,8 +1401,7 @@ elif SHOT=='L11':  # Kevin auf dem Muenzberg
 elif SHOT=='L12':  # Kevin schlaeft, Buergermeister traegt Zeitungen aus
     sunny_town(kind='sunset'); clear_near([(-15.5,46),(-8,38)],9); gold_bed(-15.5,46,R(90))
     p=kevin((-15.5,46,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-13,44,9),4)
-    person((-6,56,.3),R(160),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
-    for k in range(3): box((.9,.6,.3),(-6.8,55.2,2.2+k*.35),kmat('#f4f4f0',.6),bev=.05)
+    p_=person((-6,52,.3),R(180),**MAYOR,face='traurig',mode='go',arm=(-40,0)); PEOPLE[-1]['speed']=2.5
     cam((-5,36,11),(-15.5,47,3),lens=26,fst=6)
 
 if SHOT[0] in 'GHI': tex_handler()

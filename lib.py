@@ -205,6 +205,10 @@ def body_update(t):
         elif m=='walk':
             for o,k in ((lL,1),(lR,-1),(aL,-1),(aR,1)): o.rotation_euler.x+=R(28)*k*S(t*7+ph)
             r.location.z+=.15*abs(S(t*7+ph))
+        elif m=='go':  # laeuft wirklich vorwaerts (Mitte der Einstellung = Startpunkt)
+            for o,k in ((lL,1),(lR,-1),(aL,-1),(aR,1)): o.rotation_euler.x+=R(32)*k*S(t*8+ph)
+            tc=float(os.environ.get('NFR',48))/FPS/2; rz=r.rotation_euler.z; sp=P.get('speed',4.0)
+            r.location.x+=math.sin(rz)*sp*(t-tc); r.location.y+=-math.cos(rz)*sp*(t-tc); r.location.z+=.15*abs(S(t*8+ph))
     for (rp,P,anchor) in ROPES:
         r=P; M=Matrix.LocRotScale(r.location,r.rotation_euler,r.scale)
         if r.parent: M=r.parent.matrix_world@M

@@ -6,8 +6,9 @@ J = json.load(open(os.path.join(P, 'timing.json'), encoding='utf-8')); S, W = J[
 cfg = json.load(open(os.path.join(P, 'video.json'), encoding='utf-8')) if os.path.exists(os.path.join(P, 'video.json')) else {}
 def ff(*x): subprocess.run([FF, '-y', '-v', 'error', *x], check=True, cwd=P)
 os.makedirs(os.path.join(P, 'clips'), exist_ok=True); lst = []
-for i, x in enumerate(S):
-    t0 = 0 if i == 0 else x['t0']; t1 = S[i+1]['t0'] if i+1 < len(S) else x['t1'] + 2.6
+SH = json.load(open(os.path.join(P, 'shots.json'))) if os.path.exists(os.path.join(P, 'shots.json')) else None
+CL = [(x['t0'], x['t1']) for x in SH] if SH else [((0 if i == 0 else x['t0']), (S[i+1]['t0'] if i+1 < len(S) else x['t1'] + 2.6)) for i, x in enumerate(S)]
+for i, (t0, t1) in enumerate(CL):
     out = f'clips/c{i:02d}.mp4'
     ff('-framerate', '24', '-i', f'sc{i}/f_%04d.jpg', '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-r', '24',
        '-t', f'{t1-t0:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', out)

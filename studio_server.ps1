@@ -20,7 +20,7 @@ function FrameCount($dir) { return @(Get-ChildItem $dir -Filter 'f_*.jpg' -Error
 function Get-Videos {
   Get-ChildItem $R -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'jobs.txt') } | Sort-Object Name -Descending | ForEach-Object {
     $d = $_.FullName; $cfg = ReadJson (Join-Path $d 'video.json')
-    $jobs = @(Get-Content (Join-Path $d 'jobs.txt') | Where-Object { $_.Trim() } | ForEach-Object { $a = $_ -split '\s+'; [pscustomobject]@{ Shot = $a[0]; N = [int]$a[1] } })
+    $jobs = @(Get-Content (Join-Path $d 'jobs.txt') | Where-Object { $_.Trim() } | ForEach-Object { $a = $_ -split '\s+'; [pscustomobject]@{ Shot = $a[0]; N = [int]$a[1]; V = $(if ($a.Count -gt 2) { $a[2] } else { '0' }) } })
     $tot = ($jobs | Measure-Object N -Sum).Sum; $have = 0; for ($k = 0; $k -lt $jobs.Count; $k++) { $have += FrameCount (Join-Path $d "sc$k") }
     $title = if ($cfg -and $cfg.title) { $cfg.title } else { $_.Name }
     $mp4 = Join-Path $FERTIG ("$title.mp4" -replace '[\\/:*?"<>|]', '_')
@@ -89,7 +89,7 @@ function Next-Scene-Inner {
   LogIt ("Szene {0} von {1}, Ordner {2}" -f $j.i, $v.jobs.Count, $v.dir)
   $job = $v.jobs[$j.i]; $out = Join-Path $v.dir "sc$($j.i)"; New-Item -ItemType Directory -Force $out | Out-Null
   $env:RBX = $R; $env:FPS = '24'; $env:SHAKE = '0'; $env:MOOD = $v.mood; $env:SAMP = '16'; $env:PCT = '67'; $env:FTLFILE = Join-Path $v.dir 'ftl.json'
-  $env:SHOT = $job.Shot; $env:NFR = "$($job.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'
+  $env:SHOT = $job.Shot; $env:NFR = "$($job.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'; $env:CAMV = "$($job.V)"
   $ee = ReadJson (Join-Path $R 'eevee.json'); foreach ($k in 'EE_SUN', 'EE_FILL', 'EE_WORLD', 'EE_EXP', 'EEVEE_SAMP') { if ($ee -and $ee.$k) { Set-Item "env:$k" "$($ee.$k)" } else { Remove-Item "env:$k" -ErrorAction SilentlyContinue } }
   $j.log = Join-Path $v.dir "log$($j.i).txt"; $j.t0 = Get-Date; $S.phase = 'Rendern'
   $j.p = Run-Hidden $j.B ('-b -P "' + $R + '\anim.py"') $j.log; $j.phase = 'scene'
