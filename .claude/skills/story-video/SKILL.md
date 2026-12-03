@@ -40,6 +40,16 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Kamerafahrten schnell (MOVE_BOOST 1.8).
 - Wer läuft, läuft wirklich (`mode='go'`), nicht auf der Stelle.
 
+## Format-Regeln (aus Branchen-Guides, Stand Dez 2026)
+- Tempo: ca. 3,7 Wörter/s gesprochen → 30 s ≈ 110 Wörter, 60 s ≈ 220. Sätze 3–9 Wörter (max 12), Punkte statt Gedankenstriche, Zahlen ausschreiben.
+- Schnitt alle 0,9–1,3 s (≈ ein Shot pro 3–5 Wörter). Nie zweimal hintereinander dieselbe Einstellungsgröße (Nah → Halbtotale → Totale → Detail …). Pro Shot genau EINE Kamerabewegung.
+- Gesicht der Hauptfigur im oberen Bilddrittel; Untertitel sitzen bei ca. 64 % Bildhöhe.
+- Beats: Hook („In dieser Stadt … Außer mir.“, < 10 Wörter) → Huss-Sting (1–2 s) → Welt → Ziel → Training → Rückschlag → Neues Training → Krise → Höhepunkt → Loop-Satz (bricht ab und führt zurück zum ersten Satz).
+- Dreierregel mit absurd steigendem drittem Punkt.
+- 3–5 Huss-Läufe pro Story, jedes „Huss“ ≈ 0,23 s, immer auf eine Aktion mit schnellen (Motion-Blur-)Armen.
+- Untertitel: Wort für Wort, GROSSBUCHSTABEN. Weiß normal; Gelb (#FFD500) für Namen, Zahlen, Pointe und jedes HUSS; Rot (#FF3B30) für Gefahr/Angst/Scheitern. Ca. jedes 5. Wort farbig.
+- Kein Text im 3D-Bild selbst (Schilder leer), alle Texte kommen im Schnitt dazu.
+
 ## Qualitäts-Check vor dem Hochladen (Standbilder ansehen!)
 - Niemand schwebt (Stühle, Dächer, Betten), niemand steckt in Häusern/Zäunen/Objekten.
 - Gesichter zur Kamera, nichts verdeckt die Hauptfigur (clear_near / Kamera räumt Deko).
