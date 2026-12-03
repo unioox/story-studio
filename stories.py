@@ -967,6 +967,40 @@ def yard_life(x,y,s_,seed):
             B.add((2.6,2.6,.15),(ox,y+oy,.2),kmat('#f2dc9a',.9)); B.add((.5,.5,.5),(ox+.5,y+oy+.3,.45),kmat('#e0303a',.5))
     B.build('yard')
 
+
+def lp_hill(x,y,rx,ry,h,col):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(x,y,-h*.35)); o=bpy.context.object
+    o.scale=(rx,ry,h); o.data.materials.append(col); bpy.ops.object.shade_flat(); o.visible_shadow=False; return o
+def landscape(y_end=260):
+    """Hintergrund wie im Vorbild: Huegelreihen, Waldstuecke, Felder, Berge, Dunst"""
+    rr=random.Random(77)
+    # Felder zwischen Stadt und Huegeln
+    B=Batch(); fc=['#e8c64a','#9ad04a','#7cc23a','#b88a4a','#c8d850','#5fb83a']
+    for i in range(-6,7):
+        for j in range(3):
+            if abs(i)<1: continue
+            fx=i*42+rr.uniform(-6,6); fy=y_end+40+j*46+rr.uniform(-6,6); col=kmat(rr.choice(fc),.9)
+            B.add((40,44,.3),(fx,fy,.1),col)
+            for r_ in range(6): B.add((40,.8,.35),(fx,fy-20+r_*8,.3),kmat('#6aa832',.9))
+    B.build('fields')
+    # Huegelreihen: vorne satt gruen, hinten heller (Dunst)
+    rows=[(y_end+190,'#56b832',40,70,(70,110)),(y_end+330,'#6cc246',55,95,(95,150)),(y_end+520,'#8fd068',70,120,(120,190))]
+    for yr,col,hmin,hmax,rxr in rows:
+        x=-700
+        while x<700:
+            rx=rr.uniform(*rxr); lp_hill(x,yr+rr.uniform(-30,30),rx,rr.uniform(60,90),rr.uniform(hmin,hmax),kmat(col,.95)); x+=rx*1.1
+    # Waldstuecke auf den vorderen Huegeln
+    for c in range(12):
+        cx=rr.uniform(-450,450); cy=y_end+rr.uniform(120,260)
+        for t in range(rr.randint(5,10)): lp_tree(cx+rr.uniform(-25,25),cy+rr.uniform(-15,15),rr.uniform(2.2,3.2),seed=c*31+t)
+    # Berge ganz hinten mit Schnee
+    for m in range(9):
+        mx=-800+m*200+rr.uniform(-40,40); my=y_end+900+rr.uniform(-80,80); mh=rr.uniform(220,360)
+        bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=rr.uniform(180,260),depth=mh,location=(mx,my,mh/2-20)); o=bpy.context.object
+        o.data.materials.append(kmat('#8aa6d8',.9)); bpy.ops.object.shade_flat(); o.visible_shadow=False
+        bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=o.dimensions.x*.17,depth=mh*.2,location=(mx,my,mh-20-mh*.1+1)); c2=bpy.context.object
+        c2.data.materials.append(kmat('#ffffff',.8,emit=.4)); bpy.ops.object.shade_flat(); c2.rotation_euler=o.rotation_euler; c2.visible_shadow=False
+
 def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
     ground(col='#5cc83a'); sky(kind); sunny_road(y0,y1,cross=(90,170))
     if kind=='night':
@@ -1006,8 +1040,7 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
     for s_ in (-1,1):
         for h in houses[::2] if s_<0 else houses[1::2]: yard_life(s_*(SUNNY_ROAD+16.5),h+12,s_,int(h*5+s_))
     for k in range(6): place('car',random.choice(CARS),(random.choice((-4,4)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))),s=.8)
-    hills()
-    for k in range(40): lp_tree(random.uniform(-260,260),random.uniform(280,520),random.uniform(1.5,2.5),seed=k)
+    landscape(y1)
     for k in range(22):
         cx,cy,cz=random.uniform(-300,300),random.uniform(150,500),random.uniform(90,150)
         for j in range(5): lp_blob((cx+random.uniform(-12,12),cy+random.uniform(-4,4),cz+random.uniform(-3,3)),random.uniform(6,11),cloudmat())

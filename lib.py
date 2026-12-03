@@ -435,6 +435,14 @@ def clear_cam(rad=9):
 def grade(scene=None,sat=1.28,con=2):
     """kräftigere Farben über den Compositor"""
     scene=scene or bpy.context.scene
+    if MOOD=='sunny' and not NIGHT:  # leichter blauer Dunst in der Ferne (wie im Vorbild)
+        scene.use_nodes=True; nt=scene.node_tree; bpy.context.view_layer.use_pass_mist=True
+        if scene.world: scene.world.mist_settings.start=120; scene.world.mist_settings.depth=900
+        for n in list(nt.nodes): nt.nodes.remove(n)
+        rl=nt.nodes.new('CompositorNodeRLayers'); mx=nt.nodes.new('CompositorNodeMixRGB'); mx.inputs[2].default_value=(*hexc('#a8d4ff'),1)
+        pw=nt.nodes.new('CompositorNodeMath'); pw.operation='MULTIPLY'; pw.inputs[1].default_value=.42; nt.links.new(rl.outputs['Mist'],pw.inputs[0]); nt.links.new(pw.outputs[0],mx.inputs[0]); nt.links.new(rl.outputs['Image'],mx.inputs[1])
+        hs=nt.nodes.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value=1.12; nt.links.new(mx.outputs[0],hs.inputs['Image'])
+        co=nt.nodes.new('CompositorNodeComposite'); nt.links.new(hs.outputs['Image'],co.inputs['Image']); return
     if MOOD=='sunny': sat,con=1.12,0
     if MOOD in ('dusk','golden') and not NIGHT: scene.view_settings.exposure=.35 if MOOD=='dusk' else .15; return grade_dusk(scene)
     scene.use_nodes=True; nt=scene.node_tree
