@@ -822,6 +822,10 @@ def pastel_house(x,y,rotz=0,seed=1,floors=2,w=12.0,d=10.0,sc=1.35):
     B.add((w+.3,d+.3,.4),(0,0,h+.1),trim)
     s=d*.78; B.add((w+1.4,s,s),(0,0,h),roof,(R(45),0,0)); B.add((w,s*.94,s*.94),(0,0,h),wall,(R(45),0,0))
     B.add((1.6,1.6,4),(w*.28,d*.15,h+2.6),kmat('#b0584a',.7))
+    B.add((2.6,2.2,2.2),(-w*.25,-d*.22,h+1.4),wall); B.add((3.0,2.6,.35),(-w*.25,-d*.22,h+2.6),roof); B.add((1.4,.2,1.3),(-w*.25,-d*.22-1.12,h+1.4),glass); B.add((1.7,.15,1.6),(-w*.25,-d*.22-1.05,h+1.4),trim)
+    B.add((w+.6,.35,.3),(0,-d/2-.3,h-.1),trim); B.add((w+.6,.35,.3),(0,d/2+.3,h-.1),trim)
+    B.add((.35,.35,.5),(1.4,-d/2-.25,3.4),kmat('#2a2a30',.4)); B.add((.25,.25,.3),(1.4,-d/2-.35,3.2),kmat('#ffe39a',.3,emit=3))
+    for px in (-1.9,1.9): B.add((.9,.9,.8),(px,-d/2-2.6,.4),kmat('#c0623a',.7)); B.add((.9,.9,.9),(px,-d/2-2.6,1.2),kmat('#3ea52a',.8))
     fy=-d/2-.06
     for f in range(floors):
         z=2.6+f*4.4
@@ -891,16 +895,27 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
     for s_ in (-1,1):
         yy=y0+6; k=0
         while yy<y1:
-            hx=s_*(SUNNY_ROAD+5+4+7); houses.append(yy)
-            pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3),sc=1.0)
-            box((1.6,(SUNNY_ROAD+11)-(SUNNY_ROAD+5),.06),(s_*(SUNNY_ROAD+8.6),yy,.2),kmat('#d8d0c4',.8),bev=0,rot=(0,0,R(90)))
-            if k%2==0: lp_tree(s_*(SUNNY_ROAD+6.4),yy+8,.9,seed=int(yy*3+s_))
-            else: lp_bush(s_*(SUNNY_ROAD+6.2),yy+7)
-            for f in range(2): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA']),(s_*(SUNNY_ROAD+11.5),yy+random.uniform(-6,-3),0),random.uniform(0,6),s=.3)
-            yy+=16; k+=1
+            HS=1.65; hx=s_*(SUNNY_ROAD+12+5*HS+3.5); houses.append(yy)
+            pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3),sc=HS)
+            # Steinweg zur Tuer
+            for k2 in range(5): box((1.3,1.6,.08),(s_*(SUNNY_ROAD+12.6+k2*1.7),yy+random.uniform(-.2,.2),.08),kmat('#c8c0b4',.85),bev=.05)
+            # Briefkasten am Gehweg
+            mb=s_*(SUNNY_ROAD+11.2); cyl(.12,2.4,(mb,yy+2.6,1.2),kmat('#6a4428',.8),v=8); box((.9,1.3,.8),(mb,yy+2.6,2.6),kmat(random.choice(['#e0303a','#2f7ee8','#2a9a5a']),.5),bev=.15)
+            # Blumenbeet vor dem Haus
+            for f in range(7): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','flower_redB','flower_yellowB']),(s_*(SUNNY_ROAD+19+random.uniform(0,2.5)),yy+random.uniform(-8,8),0),random.uniform(0,6),s=.32)
+            # Baum oder Buesche im Vorgarten
+            if k%2==0: lp_tree(s_*(SUNNY_ROAD+15.5),yy+10,1.35,seed=int(yy*3+s_))
+            else: lp_bush(s_*(SUNNY_ROAD+14.5),yy+9,1.4); lp_bush(s_*(SUNNY_ROAD+16.5),yy+11,1.1)
+            # Muelltonnen / Fahrrad
+            if k%3==0:
+                for t in (0,1.3): box((1.0,1.0,1.6),(s_*(SUNNY_ROAD+13),yy-4+t,.8),kmat(random.choice(['#2a6a3a','#3a4a8a','#5a5a60']),.6),bev=.12)
+            # Laterne am Gehweg (auch tagsueber)
+            if k%2==1:
+                lx=s_*(SUNNY_ROAD+1.4); cyl(.18,9,(lx,yy,4.5),kmat('#3a3c46',.4),v=10); box((1.0,1.0,1.2),(lx,yy,9.4),kmat('#3a3c46',.4),bev=.1); box((.7,.7,.8),(lx,yy,9.3),kmat('#fff4c8',.3,emit=1.5),bev=.05)
+            yy+=24; k+=1
         fx=s_*(SUNNY_ROAD+11.8); Bf=Batch(); wf=kmat('#ffffff',.5)
         for yy in range(int(y0),int(y1)):
-            if any(abs(yy+.5-h)<2.2 for h in houses): continue
+            if any(abs(yy+.5-h)<1.6 for h in houses): continue
             Bf.add((.15,.3,1.6),(fx,yy+.5,.8),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,1.15),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,.5),wf)
         Bf.build('fence')
     for k in range(6): place('car',random.choice(CARS),(random.choice((-4,4)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))),s=.8)

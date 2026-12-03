@@ -428,6 +428,8 @@ def area(loc,look,energy,size=4,col=(1,1,1)):
     L.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return L
 def clear_cam(rad=9):
     c=sc.camera
+    for o in list(bpy.data.objects):  # kleine Deko-Teile direkt vor der Linse (Laternen, Baeume, Briefkaesten)
+        if o.type=='MESH' and o.parent is None and o.name.split('.')[0] not in ('house','tower','road','fence','trunk','rain','confetti','hut','cloud') and o.dimensions.length<16 and (Vector((o.location.x,o.location.y))-Vector((c.location.x,c.location.y))).length<3.2: bpy.data.objects.remove(o)
     for o in list(bpy.data.objects):
         if o.instance_type=='COLLECTION' and o.parent is None and (o.location-c.location).length<rad and not o.instance_collection.name.startswith('roadroad'): bpy.data.objects.remove(o)
 def grade(scene=None,sat=1.28,con=2):
