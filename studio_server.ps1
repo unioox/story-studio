@@ -88,7 +88,9 @@ function Step {
         elseif ($j.g -lt 2) { $j.g++; Next-Scene } else { Fail ("Fehler in Szene {0} - schick Claude die Datei {1}\log{2}.txt" -f ($j.i + 1), $v.name, $j.i) } }
       else { Progress } }
     'dl_ff' { if ($j.p.HasExited) { $j.phase = 'assemble'; Assemble } }
-    'assemble' { if ($j.p.HasExited) { if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
+    'assemble' { if ($j.p.HasExited) { $tmp = Join-Path $v.dir 'final.mp4'
+        if (Test-Path $tmp) { try { Copy-Item $tmp $v.mp4 -Force } catch { LogIt "Kopieren nach $($v.mp4) fehlgeschlagen: $_" } }
+        if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
 }
@@ -118,7 +120,8 @@ function Assemble {
       $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\ff.zip`" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip && tar.exe -xf `"$TOOLS\ff.zip`" -C `"$TOOLS`" && del `"$TOOLS\ff.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_ff'; return }
     Fail 'ffmpeg konnte nicht geladen werden.'; return }
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
-  $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $v.mp4 + '"') $alog; $j.phase = 'assemble'
+  $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue
+  $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog; $j.phase = 'assemble'
   if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
 }
 function Progress {
