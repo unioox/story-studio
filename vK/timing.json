@@ -3,79 +3,79 @@
   {
    "shot": "K1",
    "t0": 0.0,
-   "t1": 3.17,
+   "t1": 2.777,
    "text": "In Leerhausen wächst dein Haus mit jedem Huss um ein Stockwerk."
   },
   {
    "shot": "K2",
-   "t0": 3.309,
-   "t1": 6.235,
+   "t0": 2.944,
+   "t1": 6.028,
    "text": "Der Bäcker husst seit fünf Uhr morgens. Vierzig Stockwerke."
   },
   {
    "shot": "K3",
-   "t0": 6.362,
-   "t1": 9.416,
+   "t0": 6.121,
+   "t1": 9.446,
    "text": "Der Postbote husst durch jeden Regen. Er hat schon einen Aufzug."
   },
   {
    "shot": "K4",
-   "t0": 9.509,
-   "t1": 11.784,
+   "t0": 9.706,
+   "t1": 11.982,
    "text": "Und Oma? Oma wohnt über den Wolken."
   },
   {
    "shot": "K5",
-   "t0": 11.958,
-   "t1": 14.953,
+   "t0": 12.056,
+   "t1": 15.102,
    "text": "Ich bin Max. Ich wohne in einer Gartenhütte. Ich zocke lieber."
   },
   {
    "shot": "K6",
-   "t0": 15.127,
-   "t1": 19.156,
+   "t0": 15.409,
+   "t1": 20.071,
    "text": "Dann kam ein Brief vom Bürgermeister: Wer bis Sonntag kein Stockwerk hat, muss ausziehen."
   },
   {
    "shot": "K7",
-   "t0": 19.388,
-   "t1": 21.327,
+   "t0": 20.21,
+   "t1": 22.394,
    "text": "Wer wissen will, ob ich es schaffe, folgt mir."
   },
   {
    "shot": "K8",
-   "t0": 21.466,
-   "t1": 23.893,
+   "t0": 22.589,
+   "t1": 25.579,
    "text": "Also hab ich gehusst. Huss, huss, huss. Rasen mähen."
   },
   {
    "shot": "K9",
-   "t0": 23.962,
-   "t1": 25.413,
+   "t0": 25.682,
+   "t1": 27.864,
    "text": "Huss, huss, huss. Hunde ausführen."
   },
   {
    "shot": "K10",
-   "t0": 25.506,
-   "t1": 27.863,
+   "t0": 27.985,
+   "t1": 30.92,
    "text": "Huss, huss, huss. Omas Einkäufe in den hundertsten Stock."
   },
   {
    "shot": "K11",
-   "t0": 27.933,
-   "t1": 31.102,
+   "t0": 31.18,
+   "t1": 34.682,
    "text": "Am Sonntag hatte ich genau ein Stockwerk. Die ganze Stadt hat gelacht."
   },
   {
    "shot": "K12",
-   "t0": 31.242,
-   "t1": 33.727,
+   "t0": 34.904,
+   "t1": 38.201,
    "text": "Dann kam der Sturm. Die Türme haben gewackelt wie Wackelpudding."
   },
   {
    "shot": "K13",
-   "t0": 33.866,
-   "t1": 39.055,
+   "t0": 38.396,
+   "t1": 44.174,
    "text": "Und plötzlich stand die ganze Stadt vor meiner Tür. Ich hab nur gesagt: Wer hier wohnen will, muss hussen."
   }
  ],
@@ -83,682 +83,682 @@
   {
    "text": "In",
    "start": 0.0,
-   "end": 0.128
+   "end": 0.111
   },
   {
    "text": "Leerhausen",
-   "start": 0.209,
-   "end": 0.743
+   "start": 0.167,
+   "end": 0.622
   },
   {
    "text": "wächst",
-   "start": 0.778,
-   "end": 0.964
+   "start": 0.659,
+   "end": 0.854
   },
   {
    "text": "dein",
-   "start": 0.987,
-   "end": 1.115
+   "start": 0.873,
+   "end": 1.003
   },
   {
    "text": "Haus",
-   "start": 1.173,
-   "end": 1.382
+   "start": 1.059,
+   "end": 1.273
   },
   {
    "text": "mit",
-   "start": 1.44,
-   "end": 1.533
+   "start": 1.319,
+   "end": 1.412
   },
   {
    "text": "jedem",
-   "start": 1.602,
-   "end": 1.811
+   "start": 1.467,
+   "end": 1.672
   },
   {
    "text": "Huss",
-   "start": 1.858,
-   "end": 2.009
+   "start": 1.718,
+   "end": 1.848
   },
   {
    "text": "um",
-   "start": 2.101,
-   "end": 2.183
+   "start": 1.894,
+   "end": 1.96
   },
   {
    "text": "ein",
-   "start": 2.276,
-   "end": 2.45
+   "start": 2.025,
+   "end": 2.127
   },
   {
    "text": "Stockwerk.",
-   "start": 2.519,
-   "end": 3.17
+   "start": 2.182,
+   "end": 2.777
   },
   {
    "text": "Der",
-   "start": 3.309,
-   "end": 3.448
+   "start": 2.944,
+   "end": 3.065
   },
   {
    "text": "Bäcker",
-   "start": 3.495,
-   "end": 3.738
+   "start": 3.111,
+   "end": 3.325
   },
   {
    "text": "husst",
-   "start": 3.796,
-   "end": 3.982
+   "start": 3.353,
+   "end": 3.566
   },
   {
    "text": "seit",
-   "start": 4.005,
-   "end": 4.156
+   "start": 3.613,
+   "end": 3.79
   },
   {
    "text": "fünf",
-   "start": 4.18,
-   "end": 4.377
+   "start": 3.846,
+   "end": 4.086
   },
   {
    "text": "Uhr",
-   "start": 4.412,
-   "end": 4.481
+   "start": 4.179,
+   "end": 4.328
   },
   {
    "text": "morgens.",
-   "start": 4.516,
-   "end": 4.957
+   "start": 4.384,
+   "end": 4.904
   },
   {
    "text": "Vierzig",
-   "start": 5.097,
-   "end": 5.515
+   "start": 5.006,
+   "end": 5.35
   },
   {
    "text": "Stockwerke.",
-   "start": 5.538,
-   "end": 6.235
+   "start": 5.369,
+   "end": 6.028
   },
   {
    "text": "Der",
-   "start": 6.362,
-   "end": 6.49
+   "start": 6.121,
+   "end": 6.232
   },
   {
    "text": "Postbote",
-   "start": 6.536,
-   "end": 7.047
+   "start": 6.27,
+   "end": 6.762
   },
   {
    "text": "husst",
-   "start": 7.082,
-   "end": 7.256
+   "start": 6.798,
+   "end": 7.013
   },
   {
    "text": "durch",
-   "start": 7.279,
-   "end": 7.407
+   "start": 7.031,
+   "end": 7.18
   },
   {
    "text": "jeden",
-   "start": 7.454,
-   "end": 7.651
+   "start": 7.273,
+   "end": 7.533
   },
   {
    "text": "Regen.",
-   "start": 7.697,
-   "end": 8.127
+   "start": 7.598,
+   "end": 8.034
   },
   {
    "text": "Er",
-   "start": 8.255,
-   "end": 8.359
+   "start": 8.127,
+   "end": 8.22
   },
   {
    "text": "hat",
-   "start": 8.394,
-   "end": 8.487
+   "start": 8.248,
+   "end": 8.341
   },
   {
    "text": "schon",
-   "start": 8.51,
-   "end": 8.661
+   "start": 8.359,
+   "end": 8.536
   },
   {
    "text": "einen",
-   "start": 8.696,
-   "end": 8.835
+   "start": 8.591,
+   "end": 8.777
   },
   {
    "text": "Aufzug.",
-   "start": 8.893,
-   "end": 9.416
+   "start": 8.833,
+   "end": 9.446
   },
   {
    "text": "Und",
-   "start": 9.509,
-   "end": 9.625
+   "start": 9.706,
+   "end": 9.873
   },
   {
    "text": "Oma?",
-   "start": 9.694,
-   "end": 10.066
+   "start": 9.947,
+   "end": 10.394
   },
   {
    "text": "Oma",
-   "start": 10.275,
-   "end": 10.53
+   "start": 10.616,
+   "end": 10.876
   },
   {
    "text": "wohnt",
-   "start": 10.588,
-   "end": 10.774
+   "start": 10.922,
+   "end": 11.109
   },
   {
    "text": "über",
-   "start": 10.879,
-   "end": 11.064
+   "start": 11.164,
+   "end": 11.331
   },
   {
    "text": "den",
-   "start": 11.099,
-   "end": 11.215
+   "start": 11.369,
+   "end": 11.462
   },
   {
    "text": "Wolken.",
-   "start": 11.262,
-   "end": 11.784
+   "start": 11.517,
+   "end": 11.982
   },
   {
    "text": "Ich",
-   "start": 11.958,
-   "end": 12.097
+   "start": 12.056,
+   "end": 12.167
   },
   {
    "text": "bin",
-   "start": 12.132,
-   "end": 12.237
+   "start": 12.205,
+   "end": 12.306
   },
   {
    "text": "Max.",
-   "start": 12.271,
-   "end": 12.631
+   "start": 12.353,
+   "end": 12.743
   },
   {
    "text": "Ich",
-   "start": 12.771,
-   "end": 12.91
+   "start": 12.882,
+   "end": 13.003
   },
   {
    "text": "wohne",
-   "start": 12.945,
-   "end": 13.107
+   "start": 13.041,
+   "end": 13.245
   },
   {
    "text": "in",
-   "start": 13.154,
-   "end": 13.2
+   "start": 13.282,
+   "end": 13.347
   },
   {
    "text": "einer",
-   "start": 13.247,
-   "end": 13.409
+   "start": 13.402,
+   "end": 13.579
   },
   {
    "text": "Gartenhütte.",
-   "start": 13.444,
-   "end": 14.083
+   "start": 13.626,
+   "end": 14.22
   },
   {
    "text": "Ich",
-   "start": 14.175,
-   "end": 14.303
+   "start": 14.313,
+   "end": 14.424
   },
   {
    "text": "zocke",
-   "start": 14.35,
-   "end": 14.535
+   "start": 14.462,
+   "end": 14.657
   },
   {
    "text": "lieber.",
-   "start": 14.57,
-   "end": 14.953
+   "start": 14.694,
+   "end": 15.102
   },
   {
    "text": "Dann",
-   "start": 15.127,
-   "end": 15.302
+   "start": 15.409,
+   "end": 15.558
   },
   {
    "text": "kam",
-   "start": 15.348,
-   "end": 15.476
+   "start": 15.614,
+   "end": 15.781
   },
   {
    "text": "ein",
-   "start": 15.511,
-   "end": 15.58
+   "start": 15.836,
+   "end": 15.92
   },
   {
    "text": "Brief",
-   "start": 15.615,
-   "end": 15.754
+   "start": 15.975,
+   "end": 16.189
   },
   {
    "text": "vom",
-   "start": 15.778,
-   "end": 15.882
+   "start": 16.217,
+   "end": 16.319
   },
   {
    "text": "Bürgermeister:",
-   "start": 15.905,
-   "end": 16.602
+   "start": 16.366,
+   "end": 17.127
   },
   {
    "text": "Wer",
-   "start": 16.741,
-   "end": 16.927
+   "start": 17.294,
+   "end": 17.498
   },
   {
    "text": "bis",
-   "start": 16.985,
-   "end": 17.09
+   "start": 17.554,
+   "end": 17.703
   },
   {
    "text": "Sonntag",
-   "start": 17.136,
-   "end": 17.507
+   "start": 17.758,
+   "end": 18.242
   },
   {
    "text": "kein",
-   "start": 17.566,
-   "end": 17.74
+   "start": 18.26,
+   "end": 18.427
   },
   {
    "text": "Stockwerk",
-   "start": 17.786,
-   "end": 18.123
+   "start": 18.493,
+   "end": 18.91
   },
   {
    "text": "hat,",
-   "start": 18.169,
-   "end": 18.343
+   "start": 18.957,
+   "end": 19.096
   },
   {
    "text": "muss",
-   "start": 18.367,
-   "end": 18.518
+   "start": 19.124,
+   "end": 19.282
   },
   {
    "text": "ausziehen.",
-   "start": 18.564,
-   "end": 19.156
+   "start": 19.347,
+   "end": 20.071
   },
   {
    "text": "Wer",
-   "start": 19.388,
-   "end": 19.516
+   "start": 20.21,
+   "end": 20.35
   },
   {
    "text": "wissen",
-   "start": 19.539,
-   "end": 19.725
+   "start": 20.397,
+   "end": 20.61
   },
   {
    "text": "will,",
-   "start": 19.748,
-   "end": 19.922
+   "start": 20.647,
+   "end": 20.824
   },
   {
    "text": "ob",
-   "start": 19.946,
-   "end": 20.027
+   "start": 20.842,
+   "end": 20.982
   },
   {
    "text": "ich",
-   "start": 20.062,
-   "end": 20.131
+   "start": 21.074,
+   "end": 21.214
   },
   {
    "text": "es",
-   "start": 20.189,
-   "end": 20.236
+   "start": 21.27,
+   "end": 21.334
   },
   {
    "text": "schaffe,",
-   "start": 20.259,
-   "end": 20.642
+   "start": 21.372,
+   "end": 21.678
   },
   {
    "text": "folgt",
-   "start": 20.689,
-   "end": 20.944
+   "start": 21.715,
+   "end": 21.985
   },
   {
    "text": "mir.",
-   "start": 21.002,
-   "end": 21.327
+   "start": 22.041,
+   "end": 22.394
   },
   {
    "text": "Also",
-   "start": 21.466,
-   "end": 21.652
+   "start": 22.589,
+   "end": 22.83
   },
   {
    "text": "hab",
-   "start": 21.687,
-   "end": 21.768
+   "start": 22.886,
+   "end": 23.006
   },
   {
    "text": "ich",
-   "start": 21.792,
-   "end": 21.861
+   "start": 23.053,
+   "end": 23.109
   },
   {
    "text": "gehusst.",
-   "start": 21.884,
-   "end": 22.314
+   "start": 23.146,
+   "end": 23.675
   },
   {
    "text": "Huss,",
-   "start": 22.372,
-   "end": 22.592
+   "start": 23.842,
+   "end": 24.074
   },
   {
    "text": "huss,",
-   "start": 22.615,
-   "end": 22.778
+   "start": 24.102,
+   "end": 24.288
   },
   {
    "text": "huss.",
-   "start": 22.801,
-   "end": 23.184
+   "start": 24.306,
+   "end": 24.659
   },
   {
    "text": "Rasen",
-   "start": 23.266,
-   "end": 23.567
+   "start": 24.753,
+   "end": 25.086
   },
   {
    "text": "mähen.",
-   "start": 23.591,
-   "end": 23.893
+   "start": 25.124,
+   "end": 25.579
   },
   {
    "text": "Huss,",
-   "start": 23.962,
-   "end": 24.183
+   "start": 25.682,
+   "end": 25.904
   },
   {
    "text": "huss,",
-   "start": 24.206,
-   "end": 24.357
+   "start": 25.922,
+   "end": 26.109
   },
   {
    "text": "huss.",
-   "start": 24.38,
-   "end": 24.67
+   "start": 26.127,
+   "end": 26.508
   },
   {
    "text": "Hunde",
-   "start": 24.717,
-   "end": 24.914
+   "start": 26.629,
+   "end": 26.963
   },
   {
    "text": "ausführen.",
-   "start": 24.937,
-   "end": 25.413
+   "start": 27.028,
+   "end": 27.864
   },
   {
    "text": "Huss,",
-   "start": 25.506,
-   "end": 25.715
+   "start": 27.985,
+   "end": 28.198
   },
   {
    "text": "huss,",
-   "start": 25.739,
-   "end": 25.889
+   "start": 28.217,
+   "end": 28.384
   },
   {
    "text": "huss.",
-   "start": 25.913,
-   "end": 26.18
+   "start": 28.402,
+   "end": 28.802
   },
   {
    "text": "Omas",
-   "start": 26.319,
-   "end": 26.551
+   "start": 29.025,
+   "end": 29.276
   },
   {
    "text": "Einkäufe",
-   "start": 26.621,
-   "end": 27.004
+   "start": 29.35,
+   "end": 29.833
   },
   {
    "text": "in",
-   "start": 27.027,
-   "end": 27.074
+   "start": 29.861,
+   "end": 29.917
   },
   {
    "text": "den",
-   "start": 27.097,
-   "end": 27.19
+   "start": 29.954,
+   "end": 30.046
   },
   {
    "text": "hundertsten",
-   "start": 27.225,
-   "end": 27.561
+   "start": 30.084,
+   "end": 30.483
   },
   {
    "text": "Stock.",
-   "start": 27.585,
-   "end": 27.863
+   "start": 30.53,
+   "end": 30.92
   },
   {
    "text": "Am",
-   "start": 27.933,
-   "end": 28.037
+   "start": 31.18,
+   "end": 31.301
   },
   {
    "text": "Sonntag",
-   "start": 28.072,
-   "end": 28.409
+   "start": 31.347,
+   "end": 31.607
   },
   {
    "text": "hatte",
-   "start": 28.467,
-   "end": 28.618
+   "start": 31.644,
+   "end": 31.793
   },
   {
    "text": "ich",
-   "start": 28.653,
-   "end": 28.722
+   "start": 31.839,
+   "end": 31.922
   },
   {
    "text": "genau",
-   "start": 28.757,
-   "end": 29.094
+   "start": 31.95,
+   "end": 32.183
   },
   {
    "text": "ein",
-   "start": 29.222,
-   "end": 29.396
+   "start": 32.248,
+   "end": 32.49
   },
   {
    "text": "Stockwerk.",
-   "start": 29.454,
-   "end": 29.976
+   "start": 32.554,
+   "end": 33.223
   },
   {
    "text": "Die",
-   "start": 30.104,
-   "end": 30.197
+   "start": 33.326,
+   "end": 33.427
   },
   {
    "text": "ganze",
-   "start": 30.22,
-   "end": 30.394
+   "start": 33.483,
+   "end": 33.715
   },
   {
    "text": "Stadt",
-   "start": 30.417,
-   "end": 30.568
+   "start": 33.762,
+   "end": 33.994
   },
   {
    "text": "hat",
-   "start": 30.591,
-   "end": 30.661
+   "start": 34.031,
+   "end": 34.142
   },
   {
    "text": "gelacht.",
-   "start": 30.696,
-   "end": 31.102
+   "start": 34.198,
+   "end": 34.682
   },
   {
    "text": "Dann",
-   "start": 31.242,
-   "end": 31.381
+   "start": 34.904,
+   "end": 35.062
   },
   {
    "text": "kam",
-   "start": 31.416,
-   "end": 31.509
+   "start": 35.109,
+   "end": 35.238
   },
   {
    "text": "der",
-   "start": 31.544,
-   "end": 31.613
+   "start": 35.285,
+   "end": 35.359
   },
   {
    "text": "Sturm.",
-   "start": 31.636,
-   "end": 32.02
+   "start": 35.406,
+   "end": 35.963
   },
   {
    "text": "Die",
-   "start": 32.228,
-   "end": 32.321
+   "start": 36.13,
+   "end": 36.232
   },
   {
    "text": "Türme",
-   "start": 32.345,
-   "end": 32.554
+   "start": 36.278,
+   "end": 36.576
   },
   {
    "text": "haben",
-   "start": 32.577,
-   "end": 32.728
+   "start": 36.613,
+   "end": 36.798
   },
   {
    "text": "gewackelt",
-   "start": 32.751,
-   "end": 33.042
+   "start": 36.826,
+   "end": 37.198
   },
   {
    "text": "wie",
-   "start": 33.065,
-   "end": 33.134
+   "start": 37.235,
+   "end": 37.318
   },
   {
    "text": "Wackelpudding.",
-   "start": 33.181,
-   "end": 33.727
+   "start": 37.384,
+   "end": 38.201
   },
   {
    "text": "Und",
-   "start": 33.866,
-   "end": 33.97
+   "start": 38.396,
+   "end": 38.517
   },
   {
    "text": "plötzlich",
-   "start": 33.994,
-   "end": 34.284
+   "start": 38.554,
+   "end": 38.935
   },
   {
    "text": "stand",
-   "start": 34.377,
-   "end": 34.609
+   "start": 38.954,
+   "end": 39.176
   },
   {
    "text": "die",
-   "start": 34.632,
-   "end": 34.702
+   "start": 39.204,
+   "end": 39.269
   },
   {
    "text": "ganze",
-   "start": 34.725,
-   "end": 34.888
+   "start": 39.325,
+   "end": 39.594
   },
   {
    "text": "Stadt",
-   "start": 34.911,
-   "end": 35.038
+   "start": 39.641,
+   "end": 39.845
   },
   {
    "text": "vor",
-   "start": 35.062,
-   "end": 35.131
+   "start": 39.873,
+   "end": 39.984
   },
   {
    "text": "meiner",
-   "start": 35.155,
-   "end": 35.305
+   "start": 40.03,
+   "end": 40.263
   },
   {
    "text": "Tür.",
-   "start": 35.329,
-   "end": 35.677
+   "start": 40.318,
+   "end": 40.755
   },
   {
    "text": "Ich",
-   "start": 36.002,
-   "end": 36.118
+   "start": 40.922,
+   "end": 41.034
   },
   {
    "text": "hab",
-   "start": 36.141,
-   "end": 36.211
+   "start": 41.071,
+   "end": 41.146
   },
   {
    "text": "nur",
-   "start": 36.269,
-   "end": 36.339
+   "start": 41.201,
+   "end": 41.294
   },
   {
    "text": "gesagt:",
-   "start": 36.362,
-   "end": 36.85
+   "start": 41.322,
+   "end": 41.722
   },
   {
    "text": "Wer",
-   "start": 37.175,
-   "end": 37.349
+   "start": 41.786,
+   "end": 41.954
   },
   {
    "text": "hier",
-   "start": 37.384,
-   "end": 37.5
+   "start": 42.0,
+   "end": 42.139
   },
   {
    "text": "wohnen",
-   "start": 37.523,
-   "end": 37.732
+   "start": 42.186,
+   "end": 42.576
   },
   {
    "text": "will,",
-   "start": 37.778,
-   "end": 38.138
+   "start": 42.641,
+   "end": 43.114
   },
   {
    "text": "muss",
-   "start": 38.347,
-   "end": 38.51
+   "start": 43.374,
+   "end": 43.542
   },
   {
    "text": "hussen.",
-   "start": 38.533,
-   "end": 39.055
+   "start": 43.598,
+   "end": 44.174
   }
  ]
 }
