@@ -1344,13 +1344,13 @@ if SHOT=='L1':  # Hook: Schild 1 Stunde Schlaf = 1 Euro
     crowd(8,(-9,9),(40,50),rot=(150,210),faces=['staunen','schock'])
     cam((3,24,5),(0,60,11),lens=26,fst=8)
 elif SHOT=='L2':  # Buergermeister schlaeft 12 Stunden, reich
-    sunny_town(); clear_near([(-20,40),(-14,34),(-10,30)],10); gold_bed(-19,42,R(90))
-    p=person((-19,42,0),R(90),**MAYOR,face='fx_ruhig_b.png'); lying(p,3.6)
-    for k in range(5): moneybag(-24+k*2.2,35,.9)
-    zzz((-15,40,10),4); cam((-11,34,13),(-19,42,4),lens=26,fst=5)
+    sunny_town(); clear_near([(-15.5,46),(-8,38),(-6,34)],9); gold_bed(-15.5,46,R(90))
+    p=person((-15.5,46,0),R(90),**MAYOR,face='fx_ruhig_b.png'); lying(p,3.6)
+    for k in range(5): moneybag(-20+k*2.2,39,.9)
+    zzz((-13,44,9),4); cam((-5,36,11),(-15.5,46,3),lens=28,fst=6)
 elif SHOT=='L3':  # Baecker mit Augenringen
     sunny_town(); clear_near([(17,37),(12,34),(8,31)],8)
-    person((17,37,.3),R(-110),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='f_muede.png',arm=(-90,0),hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
+    person((17,37,.3),R(-52),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='f_muede.png',arm=(-90,0),hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
     cyl(.62,1.3,(0,0,1.85),kmat('#ffffff',.6),parent=PEOPLE[-1]['hd'])
     cam((10,31.5,5),(18,38,4.6),lens=34,fst=3)
 elif SHOT=='L4':  # Oma schlaeft beim Stricken auf der Veranda
@@ -1388,11 +1388,11 @@ elif SHOT=='L11':  # Kevin auf dem Muenzberg
     kevin((0,60,8.3),R(-5),face='lachen',arm=(-150,-150),mode='wave'); confetti(0,60,8,24,400,10)
     cam((2,40,7),(0,60,10),lens=28,fst=6)
 elif SHOT=='L12':  # Kevin schlaeft, Buergermeister traegt Zeitungen aus
-    sunny_town(kind='sunset'); clear_near([(-19,42),(-12,36)],10); gold_bed(-19,42,R(90))
-    p=kevin((-19,42,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-17,40,9),4)
-    person((-11,50,.3),R(160),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
-    for k in range(3): box((.9,.6,.3),(-11.8,49.2,2.2+k*.35),kmat('#f4f4f0',.6),bev=.05)
-    cam((-14.5,37,10),(-18,43,3.5),lens=30,fst=5)
+    sunny_town(kind='sunset'); clear_near([(-15.5,46),(-8,38)],9); gold_bed(-15.5,46,R(90))
+    p=kevin((-15.5,46,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-13,44,9),4)
+    person((-6,56,.3),R(160),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
+    for k in range(3): box((.9,.6,.3),(-6.8,55.2,2.2+k*.35),kmat('#f4f4f0',.6),bev=.05)
+    cam((-5,36,11),(-15.5,47,3),lens=26,fst=6)
 
 if SHOT[0] in 'GHI': tex_handler()
 render(OUT,samples=int(os.environ.get('SAMPLES','28')),pct=int(os.environ.get('PCT','50')))
