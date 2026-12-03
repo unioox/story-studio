@@ -9,7 +9,7 @@ def center(d,W,y,txt,f,fill,stroke=0,sc=None):
 # Brief vom Bürgermeister
 im=Image.new('RGB',(1000,1300),(250,244,228)); d=ImageDraw.Draw(im)
 d.rectangle([30,30,970,1270],outline=(180,40,40),width=14)
-center(d,1000,90,'LEERHAUSEN',font(70),(40,40,60)); center(d,1000,180,'Der Bürgermeister',font(46),(90,90,110))
+center(d,1000,90,'STADTVERWALTUNG',font(64),(40,40,60)); center(d,1000,180,'Der Bürgermeister',font(46),(90,90,110))
 d.line([(120,270),(880,270)],fill=(180,40,40),width=6)
 for i,t in enumerate(['Wer bis','SONNTAG','kein Stockwerk','hat,','MUSS','AUSZIEHEN!']):
     big=t.isupper(); center(d,1000,330+i*140,t,font(118 if big else 82),(200,30,30) if big else (30,30,40))

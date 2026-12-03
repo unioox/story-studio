@@ -799,160 +799,6 @@ elif SHOT=='I11':  # Opa schlägt ihn
     bpy.ops.object.light_add(type='AREA',location=(0,7,5)); L=bpy.context.object; L.data.energy=1800; L.data.size=8; L.data.color=(1,.4,.4); L.rotation_euler=(R(-80),0,0)
     area((0,8,10),(0,-1,3),2500,8,(1,.95,.9)); cam((2,10,6.5),(0,-1,4.2),lens=22,fst=5)
 
-# ---------- STORY K: Das Huss-Haus ----------
-MAX=dict(shirt=SH[0],hair='#3a2214',skin='#f2c08e',tag='held')
-_KM={}
-def kmat(col,r=.6,emit=0):
-    k=(col,r,emit)
-    if k not in _KM: _KM[k]=mat(col,r,emit=emit)
-    return _KM[k]
-import bmesh
-class Batch:
-    """viele Kästen als EIN Objekt (viel schneller als einzelne Objekte)"""
-    def __init__(s): s.items=[]
-    def add(s,size,loc,m,rot=None): s.items.append((size,loc,m,rot))
-    def build(s,name='batch'):
-        if not s.items: return None
-        mats=[]; bm=bmesh.new()
-        for size,loc,m,rot in s.items:
-            if m not in mats: mats.append(m)
-            mi=mats.index(m); M=Matrix.LocRotScale(Vector(loc),Euler(rot).to_quaternion() if rot else None,Vector(size))
-            r=bmesh.ops.create_cube(bm,size=1.0,matrix=M)
-            for f in {f for v in r['verts'] for f in v.link_faces}: f.material_index=mi
-        me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-        for m in mats: me.materials.append(m)
-        o=bpy.data.objects.new(name,me); bpy.context.collection.objects.link(o); return o
-def tower(x,y,n,col,lean=0.0,seed=1,face=0):
-    """wackeliger Huss-Turm: n Stockwerke, jedes leicht versetzt (ein einziges Objekt)"""
-    rr=random.Random(seed); w=9.0; win=kmat('#ffcf7a',.3,emit=3.5); dk=kmat('#3a3040',.6); body=kmat(col,.65); trim=kmat('#f4ece0',.6)
-    B=Batch()
-    for k in range(n):
-        t=k/max(1,n-1); dx=rr.uniform(-.35,.35)+lean*t*t*n*.18; dy=rr.uniform(-.35,.35); z=k*4
-        B.add((w,w,3.7),(x+dx,y+dy,z+1.85),body); B.add((w+.3,w+.3,.3),(x+dx,y+dy,z+3.8),trim)
-        lit=rr.random()<.75
-        for sx,sy,sz in ((0,-1,(w*.7,.2,1.5)),(0,1,(w*.7,.2,1.5)),(-1,0,(.2,w*.7,1.5)),(1,0,(.2,w*.7,1.5))):
-            B.add(sz,(x+dx+sx*w/2,y+dy+sy*w/2,z+2.1),win if (lit or rr.random()<.3) else dk)
-    B.add((w+1.2,w+1.2,.6),(x+lean*n*.18,y,n*4+.3),kmat('#c84a3a',.5))
-    if rr.random()<.45:  # Neon an den Ecken
-        neo=kmat(rr.choice(['#ff2d9a','#2de8ff','#ffe62d','#9a5cff']),.3,emit=9)
-        for k in range(0,n,2):
-            t=k/max(1,n-1); dx=lean*t*t*n*.18
-            for cx,cy in ((-1,-1),(1,-1),(-1,1),(1,1)): B.add((.35,.35,8),(x+dx+cx*(w/2+.15),y+cy*(w/2+.15),k*4+4),neo)
-    B.build('tower')
-    return n*4
-def clear_near(pts,r=7):
-    """räumt Deko (Bänke, Schirme, Bäume, Passanten ...) rund um Kamera und Figuren weg"""
-    keep={'tower','rain','hut'}
-    for o in list(bpy.data.objects):
-        if o.parent is not None or o.type in ('CAMERA','LIGHT') or o.name.split('.')[0] in keep: continue
-        if o.instance_type=='COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('roadroad'): continue
-        if o.location.z>30: continue
-        for (x,y) in pts:
-            if (o.location.x-x)**2+(o.location.y-y)**2<r*r and o.dimensions.length<60:
-                for c in list(o.children_recursive): bpy.data.objects.remove(c)
-                bpy.data.objects.remove(o); break
-def hut(x,y,extra=0,rotz=0):
-    """Gartenhütte von Max (extra=1: ein Stockwerk mehr)"""
-    r=empty((x,y,0),(0,0,rotz)); r.name='hut'; wood=kmat('#a0703c',.8); dark=kmat('#5a3a1e',.7); h=4.5
-    box((7,6,h),(0,0,h/2),wood,bev=.1,parent=r)
-    for k in range(6): box((7.05,.08,.12),(0,-3.02,.6+k*.7),dark,bev=0,parent=r)
-    if extra:
-        box((7.4,6.4,4),(0,0,h+2),kmat('#e8c070',.7),bev=.12,parent=r)
-        for sx in (-1.8,1.8): box((1.6,.2,1.4),(sx,-3.25,h+2.2),kmat('#ffcf7a',.3,emit=4),bev=.03,parent=r)
-        h+=4
-    for s in (-1,1): box((7.8,4.2,.35),(0,s*1.55,h+1.0),kmat('#7a3a2a',.6),bev=.05,rot=(R(-s*35),0,0),parent=r)
-    box((1.8,.2,3.2),(1.6,-3.05,1.6),dark,bev=.03,parent=r); box((1.4,.2,1.2),(-1.8,-3.05,2.8),kmat('#ffcf7a',.3,emit=3),bev=.03,parent=r)
-    return r
-def rain(cx,cy,n=350,r=30,z=30):
-    B=Batch(); m=kmat('#cfe0ff',.2,emit=.8)
-    for _ in range(n): B.add((.06,.06,2.2),(cx+random.uniform(-r,r),cy+random.uniform(-r,r),random.uniform(0,z)),m,(R(8),R(4),0))
-    B.build('rain')
-def confetti(cx,cy,z0=2,z1=22,n=700,r=14):
-    B=Batch(); ms=[kmat(c,.4,emit=.6) for c in ('#ff2d9a','#2de8ff','#ffe62d','#7ad06a','#ff8a2d','#ffffff')]
-    for _ in range(n): B.add((.45,.3,.03),(cx+random.uniform(-r,r),cy+random.uniform(-r,r),random.uniform(z0,z1)),random.choice(ms),(random.uniform(0,6),random.uniform(0,6),random.uniform(0,6)))
-    B.build('confetti')
-def ledwall(x,y,z,rotz,img='k_ranking.png',w=16,h=22.4):
-    r=empty((x,y,z),(0,0,rotz)); box((w+1.4,1.2,h+1.4),(0,.6,0),kmat('#111118',.4),bev=.2,parent=r)
-    box((w+1.6,1.0,.5),(0,.5,h/2+.8),kmat('#ff2d9a',.3,emit=10),bev=.1,parent=r); box((w+1.6,1.0,.5),(0,.5,-h/2-.8),kmat('#2de8ff',.3,emit=10),bev=.1,parent=r)
-    plane((w,h),(0,-.05,0),(R(90),0,0),imat(img,emit_self=2.2),parent=r); return r
-def town_k(lean=0.0,hut_extra=0,skip_hut=False):
-    rr=random.Random(7)
-    ground(col='#6cae4a'); road_y(0,-60,330); street_details(0,-60,330)
-    cols=['#e8584a','#f2a33a','#5ab4e8','#7ad06a','#b07ae8','#f28ab8','#4ac8c0','#e87a5a']
-    for s in (-1,1):
-        y=-40
-        while y<320:
-            if not (s<0 and 50<y<80):
-                n=rr.randint(14,62); tower(s*27,y,n,rr.choice(cols),lean=lean*rr.uniform(-1,1),seed=int(y*3+s))
-            y+=18
-    if not skip_hut: hut(-27,64,hut_extra,R(-90))
-    if not lean: ledwall(21.6,118,40,R(-90))
-if SHOT=='K1':  # Hook: Straße voller Huss-Türme, Kamera schaut hoch
-    sky('day'); town_k(); cam((5,-24,3),(0,70,62),lens=18,fst=12)
-elif SHOT=='K2':  # Bäcker vor seinem 40-Stock-Turm
-    sky('day'); town_k(); clear_near([(17,37),(10,34),(3,31)],7); billboard('k_baecker.png',(21.9,40,7.5),(9,2.7),R(-90),emit=.8); billboard('k_40.png',(21.9,36,13.5),(5,3.3),R(-90),emit=.9)
-    p=person((17,37,.3),R(-110),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='froh',arm=(-90,0),mode='talk',hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
-    cyl(.62,1.3,(0,0,1.85),kmat('#ffffff',.6),parent=PEOPLE[-1]['hd'])
-    cam((9,30,4.2),(20,38,9),lens=22,fst=5)
-elif SHOT=='K3':  # Postbote husst durch den Regen, Turm mit Aufzug
-    sky('day'); town_k(); clear_near([(16,72),(11,68),(7,65)],7); hh=34*4
-    box((3.2,3.2,150),(20.6,78,75),kmat('#bfe8ff',.05,emit=.3),bev=.1); box((3,3,4),(20.6,78,58),kmat('#ffe0a0',.3,emit=4),bev=.1)
-    person((16,72,.3),R(-110),shirt=SH[2],hat='cap',face='froh',arm=(-90,-90),mode='walk',hold_obj=lambda a: box((1.6,1.2,1.2),(.75,-.6,-2.2),kmat('#c89a5a',.7),bev=.05,parent=a))
-    rain(14,74,400,18,28); cam((9,65,4.2),(18,76,10),lens=22,fst=5)
-elif SHOT=='K4':  # Oma wohnt über den Wolken
-    sky('day'); ground(col='#6cae4a'); top=tower(0,0,75,'#b07ae8',seed=3)
-    for i,(x,y,n) in enumerate(((-40,40,58),(45,30,62),(-30,-60,52),(60,-40,55))): tower(x,y,n,random.choice(['#e8584a','#5ab4e8','#f2a33a','#7ad06a']),seed=10+i)
-    clouds(190,n=26,spread=200)
-    oma((0,-1,top+.6),R(-5),face='lachen',arm=(0,-160),mode='wave')
-    cam((10,-26,top+10),(0,0,top-4),lens=26,fst=6)
-elif SHOT=='K5':  # Max in der Gartenhütte zwischen den Türmen
-    sky('day'); town_k(); clear_near([(-21,62),(-14,58),(-9,55)],8)
-    person((-22.4,63,.3),R(80),**MAX,face='froh',arm=(-10,-10))
-    cam((-11,57,4.2),(-24,64.5,6),lens=24,fst=5)
-elif SHOT=='K6':  # Brief vom Bürgermeister
-    sky('day'); town_k(); clear_near([(-20,64),(-14,62)],7)
-    person((-22,64,.3),R(85),**MAX,face='schock',arm=(-80,-80))
-    plane((2.0,2.6),(-20.2,61.4,3.6),(R(90),0,R(100)),imat('k_brief.png',emit_self=.5))
-    person((-12,76,.3),R(160),shirt=SH[3],pants='#1e2030',hat='top',face='fies',skin='#ffe8d0',mustache=True,mode='walk')
-    cam((-12.5,61.5,4.8),(-20.8,63.6,4.2),lens=28,fst=3)
-elif SHOT=='K7':  # Follow-Aufruf: Max schaut an den Türmen hoch
-    sky('day'); town_k(); person((-19,62,.3),R(-70),**MAX,face='boese')
-    cam((-23,58,3),(10,74,70),lens=18,fst=10)
-elif SHOT=='K8':  # Huss 1: Rasen mähen
-    sky('day'); town_k(); clear_near([(-17,94),(-10,84),(-14,90)],7)
-    for k in range(8): box((3,26,.12),(-14-k*3,96,.62),kmat('#5aa83a' if k%2 else '#7ac85a',.85),bev=0)
-    person((-17,94,.3),R(175),**MAX,face='froh',arm=(-50,-50),mode='walk')
-    m=empty((-17,91.2,.3)); box((2.4,1.6,1.0),(0,0,.8),kmat('#e8402a',.4),bev=.15,parent=m); [cyl(.35,.3,(sx,sy,.35),kmat('#222222',.5),rot=(0,R(90),0),parent=m) for sx in (-1.2,1.2) for sy in (-.6,.6)]
-    for k in range(14): box((.12,.4,.05),(-17+random.uniform(-2,2),90+random.uniform(-2,1),random.uniform(.8,2.2)),kmat('#7ac85a',.8),bev=0,rot=(random.uniform(0,3),0,random.uniform(0,3)))
-    cam((-10,84,4.5),(-18,94,3),lens=26,fst=3.5)
-elif SHOT=='K9':  # Huss 2: Hunde ausführen
-    sky('day'); town_k(); clear_near([(-12,114),(-6,104),(-9,110)],7); person((-12,118,.3),R(178),**MAX,face='lachen',arm=(-60,0),mode='walk')
-    for i,(dx,col) in enumerate(((-2.5,'#c8925a'),(0,'#f2f2f2'),(2.5,'#5a4a3a'))):
-        dog((-12+dx,112-i*.6,.3),R(180),col=col,s=.8); rope((-13.4,116.3,2.4),(-12+dx,110.3-i*.6,1.9),'#d83a3a')
-    cam((-6,104,4.5),(-12,116,3),lens=26,fst=4)
-elif SHOT=='K10':  # Huss 3: Omas Einkäufe in den 100. Stock
-    sky('day'); town_k(); clear_near([(-17,141),(-10,136),(-4,132)],7); billboard('k_100.png',(-22.1,146,13),(5,3.3),R(90),emit=.9)
-    person((-17,141,.3),R(110),**MAX,face='angst',arm=(-80,-80),mode='walk')
-    for k in range(5): place('fur','cardboardBoxClosed',(-15.6,141,2.6+k*1.05),random.uniform(-.2,.2),s=.9)
-    cam((-4,132,4),(-22,146,40),lens=20,fst=8)
-elif SHOT=='K11':  # Sonntag: genau ein Stockwerk, alle lachen
-    sky('day'); town_k(hut_extra=1); clear_near([(-12,62),(-6,56),(-3,50)],9)
-    crowd(14,(-16,-6),(54,72),rot=(60,120),faces=['lachen','lachen','froh'])
-    person((-22.5,63,.3),R(80),**MAX,face='traurig')
-    cam((-3,50,6),(-25,65,7),lens=22,fst=6)
-elif SHOT=='K12':  # Der Sturm: Türme wackeln
-    sky('night'); town_k(lean=1.0); rain(0,30,700,30,40)
-    crowd(12,(-6,6),(10,30),rot=(-200,-160),faces=['angst','schock'],mode='walk')
-    area((0,60,140),(0,60,0),60000,40,(.7,.8,1))
-    cam((4,-14,6),(0,80,55),lens=18,fst=12)
-elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
-    sky('day'); town_k(hut_extra=1); clear_near([(-14,64),(-10,57)],9)
-    person((-22.6,63.6,.3),R(80),**MAX,face='fies',arm=(-30,-30))
-    crowd(16,(-21,-9),(68,80),rot=(150,220),faces=['angst','sorge','schock','staunen'])
-    oma((-17,67,.3),R(150),face='staunen'); confetti(-16,64,3,20,800,10)
-    cam((-10,57,5.5),(-24,65,5.5),lens=24,fst=4)
-
-
 # ---------- Look „sunny“: sonnige Pastell-Vorstadt ----------
 _SM={}
 def siding(col):
@@ -1025,6 +871,189 @@ def sunny_town(y0=-60,y1=260,cross=()):
     for o in bpy.data.objects:
         if o.type=='MESH' and o.location.z>100: o.visible_shadow=False
     for k in range(7): place('car',random.choice(CARS),(random.choice((-6.5,6.5)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))))
+
+# ---------- STORY K: Das Huss-Haus ----------
+MAX=dict(shirt=SH[0],hair='#3a2214',skin='#f2c08e',tag='held')
+_KM={}
+def kmat(col,r=.6,emit=0):
+    k=(col,r,emit)
+    if k not in _KM: _KM[k]=mat(col,r,emit=emit)
+    return _KM[k]
+import bmesh
+class Batch:
+    """viele Kästen als EIN Objekt (viel schneller als einzelne Objekte)"""
+    def __init__(s): s.items=[]
+    def add(s,size,loc,m,rot=None): s.items.append((size,loc,m,rot))
+    def build(s,name='batch'):
+        if not s.items: return None
+        mats=[]; bm=bmesh.new()
+        for size,loc,m,rot in s.items:
+            if m not in mats: mats.append(m)
+            mi=mats.index(m); M=Matrix.LocRotScale(Vector(loc),Euler(rot).to_quaternion() if rot else None,Vector(size))
+            r=bmesh.ops.create_cube(bm,size=1.0,matrix=M)
+            for f in {f for v in r['verts'] for f in v.link_faces}: f.material_index=mi
+        me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+        for m in mats: me.materials.append(m)
+        o=bpy.data.objects.new(name,me); bpy.context.collection.objects.link(o); return o
+def tower(x,y,n,col,lean=0.0,seed=1,face=0):
+    """wackeliger Huss-Turm: n Stockwerke, jedes leicht versetzt (ein einziges Objekt)"""
+    rr=random.Random(seed); w=9.0; win=kmat('#ffcf7a',.3,emit=3.5); dk=kmat('#3a3040',.6); body=kmat(col,.65); trim=kmat('#f4ece0',.6)
+    if MOOD=='sunny': return tower_sunny(x,y,n,lean,seed)
+    B=Batch()
+    for k in range(n):
+        t=k/max(1,n-1); dx=rr.uniform(-.35,.35)+lean*t*t*n*.18; dy=rr.uniform(-.35,.35); z=k*4
+        B.add((w,w,3.7),(x+dx,y+dy,z+1.85),body); B.add((w+.3,w+.3,.3),(x+dx,y+dy,z+3.8),trim)
+        lit=rr.random()<.75
+        for sx,sy,sz in ((0,-1,(w*.7,.2,1.5)),(0,1,(w*.7,.2,1.5)),(-1,0,(.2,w*.7,1.5)),(1,0,(.2,w*.7,1.5))):
+            B.add(sz,(x+dx+sx*w/2,y+dy+sy*w/2,z+2.1),win if (lit or rr.random()<.3) else dk)
+    B.add((w+1.2,w+1.2,.6),(x+lean*n*.18,y,n*4+.3),kmat('#c84a3a',.5))
+    if rr.random()<.45:  # Neon an den Ecken
+        neo=kmat(rr.choice(['#ff2d9a','#2de8ff','#ffe62d','#9a5cff']),.3,emit=9)
+        for k in range(0,n,2):
+            t=k/max(1,n-1); dx=lean*t*t*n*.18
+            for cx,cy in ((-1,-1),(1,-1),(-1,1),(1,1)): B.add((.35,.35,8),(x+dx+cx*(w/2+.15),y+cy*(w/2+.15),k*4+4),neo)
+    B.build('tower')
+    return n*4
+def clear_near(pts,r=7):
+    """räumt Deko (Bänke, Schirme, Bäume, Passanten ...) rund um Kamera und Figuren weg"""
+    keep={'tower','rain','hut'}
+    for o in list(bpy.data.objects):
+        if o.parent is not None or o.type in ('CAMERA','LIGHT') or o.name.split('.')[0] in keep: continue
+        if o.instance_type=='COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('roadroad'): continue
+        if o.location.z>30: continue
+        for (x,y) in pts:
+            if (o.location.x-x)**2+(o.location.y-y)**2<r*r and o.dimensions.length<60:
+                for c in list(o.children_recursive): bpy.data.objects.remove(c)
+                bpy.data.objects.remove(o); break
+def tower_sunny(x,y,n,lean=0.0,seed=1):
+    """Huss-Turm aus gestapelten Pastell-Haeusern (Holzbretter, weisse Fenster, bunte Laeden)"""
+    rr=random.Random(seed); w=9.0; B=Batch(); trim=kmat('#ffffff',.5); glass=kmat('#8fd0ff',.15)
+    for k in range(n):
+        t=k/max(1,n-1); dx=rr.uniform(-.4,.4)+lean*t*t*n*.18; dy=rr.uniform(-.4,.4); z=k*4
+        wall=siding(rr.choice(PASTEL)); sh=kmat(rr.choice(SHUT),.5)
+        B.add((w,w,3.7),(x+dx,y+dy,z+1.85),wall); B.add((w+.35,w+.35,.3),(x+dx,y+dy,z+3.8),trim)
+        for sx,sy,rot in ((0,-1,0),(0,1,0),(-1,0,1),(1,0,1)):
+            for o in (-2.2,2.2):
+                cx=x+dx+(o if not rot else sx*w/2); cy=y+dy+(sy*w/2 if not rot else o)
+                B.add((1.6,.25,1.8) if not rot else (.25,1.6,1.8),(cx,cy,z+2.0),trim); B.add((1.25,.3,1.45) if not rot else (.3,1.25,1.45),(cx,cy,z+2.0),glass)
+                if rr.random()<.7:
+                    for so in (-1.1,1.1): B.add((.5,.2,1.8) if not rot else (.2,.5,1.8),(cx+(so if not rot else 0),cy+(0 if not rot else so),z+2.0),sh)
+    rc=kmat(rr.choice(ROOFC),.6); s_=w*.8; B.add((w+1.2,s_,s_),(x+lean*n*.18,y,n*4),rc,(R(45),0,0))
+    B.build('tower'); return n*4
+def hut(x,y,extra=0,rotz=0):
+    """Gartenhütte von Max (extra=1: ein Stockwerk mehr)"""
+    r=empty((x,y,0),(0,0,rotz)); r.name='hut'; wood=kmat('#a0703c',.8); dark=kmat('#5a3a1e',.7); h=4.5
+    box((7,6,h),(0,0,h/2),wood,bev=.1,parent=r)
+    for k in range(6): box((7.05,.08,.12),(0,-3.02,.6+k*.7),dark,bev=0,parent=r)
+    if extra:
+        box((7.4,6.4,4),(0,0,h+2),kmat('#e8c070',.7),bev=.12,parent=r)
+        for sx in (-1.8,1.8): box((1.6,.2,1.4),(sx,-3.25,h+2.2),kmat('#ffcf7a',.3,emit=4),bev=.03,parent=r)
+        h+=4
+    for s in (-1,1): box((7.8,4.2,.35),(0,s*1.55,h+1.0),kmat('#7a3a2a',.6),bev=.05,rot=(R(-s*35),0,0),parent=r)
+    box((1.8,.2,3.2),(1.6,-3.05,1.6),dark,bev=.03,parent=r); box((1.4,.2,1.2),(-1.8,-3.05,2.8),kmat('#ffcf7a',.3,emit=3),bev=.03,parent=r)
+    return r
+def rain(cx,cy,n=350,r=30,z=30):
+    B=Batch(); m=kmat('#cfe0ff',.2,emit=.8)
+    for _ in range(n): B.add((.06,.06,2.2),(cx+random.uniform(-r,r),cy+random.uniform(-r,r),random.uniform(0,z)),m,(R(8),R(4),0))
+    B.build('rain')
+def confetti(cx,cy,z0=2,z1=22,n=700,r=14):
+    B=Batch(); ms=[kmat(c,.4,emit=.6) for c in ('#ff2d9a','#2de8ff','#ffe62d','#7ad06a','#ff8a2d','#ffffff')]
+    for _ in range(n): B.add((.45,.3,.03),(cx+random.uniform(-r,r),cy+random.uniform(-r,r),random.uniform(z0,z1)),random.choice(ms),(random.uniform(0,6),random.uniform(0,6),random.uniform(0,6)))
+    B.build('confetti')
+def ledwall(x,y,z,rotz,img='k_ranking.png',w=16,h=22.4):
+    r=empty((x,y,z),(0,0,rotz)); box((w+1.4,1.2,h+1.4),(0,.6,0),kmat('#111118',.4),bev=.2,parent=r)
+    box((w+1.6,1.0,.5),(0,.5,h/2+.8),kmat('#ff2d9a',.3,emit=10),bev=.1,parent=r); box((w+1.6,1.0,.5),(0,.5,-h/2-.8),kmat('#2de8ff',.3,emit=10),bev=.1,parent=r)
+    plane((w,h),(0,-.05,0),(R(90),0,0),imat(img,emit_self=2.2),parent=r); return r
+def town_k(lean=0.0,hut_extra=0,skip_hut=False):
+    rr=random.Random(7)
+    ground(col='#79c84f' if MOOD=='sunny' else '#6cae4a'); road_y(0,-60,330)
+    if MOOD=='sunny':
+        for s_ in (-1,1):
+            Bf=Batch(); wf=kmat('#ffffff',.5)
+            for yy in range(-60,330,1): Bf.add((.15,.35,1.8),(s_*(ROADW/2+9),yy+.5,.9),wf)
+            Bf.add((.12,390,.2),(s_*(ROADW/2+9),135,1.25),wf); Bf.build('fence')
+            for yy in range(-50,320,14):
+                round_tree(s_*(ROADW/2+12.5),yy,.8,seed=int(yy*3+s_))
+                for f in range(2): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','plant_bush']),(s_*(ROADW/2+10.5),yy+random.uniform(3,10),0),random.uniform(0,6),s=.3)
+        hills(); clouds(160,n=26,spread=420,center=(0,250))
+        for o in bpy.data.objects:
+            if o.type=='MESH' and o.location.z>120: o.visible_shadow=False
+    else: street_details(0,-60,330)
+    cols=['#e8584a','#f2a33a','#5ab4e8','#7ad06a','#b07ae8','#f28ab8','#4ac8c0','#e87a5a']
+    for s in (-1,1):
+        y=-40
+        while y<320:
+            if not (s<0 and 50<y<80):
+                n=rr.randint(14,62); tower(s*27,y,n,rr.choice(cols),lean=lean*rr.uniform(-1,1),seed=int(y*3+s))
+            y+=18
+    if not skip_hut: hut(-27,64,hut_extra,R(-90))
+    if not lean and MOOD!='sunny': ledwall(21.6,118,40,R(-90))
+if SHOT=='K1':  # Hook: Straße voller Huss-Türme, Kamera schaut hoch
+    sky('day'); town_k(); cam((5,-24,3),(0,70,62),lens=18,fst=12)
+elif SHOT=='K2':  # Bäcker vor seinem 40-Stock-Turm
+    sky('day'); town_k(); clear_near([(17,37),(10,34),(3,31)],7); billboard('k_baecker.png',(21.9,40,7.5),(9,2.7),R(-90),emit=.8); billboard('k_40.png',(21.9,36,13.5),(5,3.3),R(-90),emit=.9)
+    p=person((17,37,.3),R(-110),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='froh',arm=(-90,0),mode='talk',hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
+    cyl(.62,1.3,(0,0,1.85),kmat('#ffffff',.6),parent=PEOPLE[-1]['hd'])
+    cam((9,30,4.2),(20,38,9),lens=22,fst=5)
+elif SHOT=='K3':  # Postbote husst durch den Regen, Turm mit Aufzug
+    sky('day'); town_k(); clear_near([(16,72),(11,68),(7,65)],7); hh=34*4
+    box((3.2,3.2,150),(20.6,78,75),kmat('#bfe8ff',.05,emit=.3),bev=.1); box((3,3,4),(20.6,78,58),kmat('#ffe0a0',.3,emit=4),bev=.1)
+    person((16,72,.3),R(-110),shirt=SH[2],hat='cap',face='froh',arm=(-90,-90),mode='walk',hold_obj=lambda a: box((1.6,1.2,1.2),(.75,-.6,-2.2),kmat('#c89a5a',.7),bev=.05,parent=a))
+    rain(14,74,400,18,28); cam((9,65,4.2),(18,76,10),lens=22,fst=5)
+elif SHOT=='K4':  # Oma wohnt über den Wolken
+    sky('day'); ground(col='#6cae4a'); top=tower(0,0,75,'#b07ae8',seed=3)
+    for i,(x,y,n) in enumerate(((-40,40,58),(45,30,62),(-30,-60,52),(60,-40,55))): tower(x,y,n,random.choice(['#e8584a','#5ab4e8','#f2a33a','#7ad06a']),seed=10+i)
+    clouds(190,n=26,spread=200)
+    oma((0,-1,top+.6),R(-5),face='lachen',arm=(0,-160),mode='wave')
+    cam((10,-26,top+10),(0,0,top-4),lens=26,fst=6)
+elif SHOT=='K5':  # Max in der Gartenhütte zwischen den Türmen
+    sky('day'); town_k(); clear_near([(-21,62),(-14,58),(-9,55)],8)
+    person((-22.4,63,.3),R(80),**MAX,face='froh',arm=(-10,-10))
+    cam((-11,57,4.2),(-24,64.5,6),lens=24,fst=5)
+elif SHOT=='K6':  # Brief vom Bürgermeister
+    sky('day'); town_k(); clear_near([(-20,64),(-14,62)],7)
+    person((-22,64,.3),R(85),**MAX,face='schock',arm=(-80,-80))
+    plane((2.0,2.6),(-20.2,61.4,3.6),(R(90),0,R(100)),imat('k_brief.png',emit_self=.5))
+    person((-12,76,.3),R(160),shirt=SH[3],pants='#1e2030',hat='top',face='fies',skin='#ffe8d0',mustache=True,mode='walk')
+    cam((-12.5,61.5,4.8),(-20.8,63.6,4.2),lens=28,fst=3)
+elif SHOT=='K7':  # Follow-Aufruf: Max schaut an den Türmen hoch
+    sky('day'); town_k(); person((-19,62,.3),R(-70),**MAX,face='boese')
+    cam((-23,58,3),(10,74,70),lens=18,fst=10)
+elif SHOT=='K8':  # Huss 1: Rasen mähen
+    sky('day'); town_k(); clear_near([(-17,94),(-10,84),(-14,90)],7)
+    for k in range(8): box((3,26,.12),(-14-k*3,96,.62),kmat('#5aa83a' if k%2 else '#7ac85a',.85),bev=0)
+    person((-17,94,.3),R(175),**MAX,face='froh',arm=(-50,-50),mode='walk')
+    m=empty((-17,91.2,.3)); box((2.4,1.6,1.0),(0,0,.8),kmat('#e8402a',.4),bev=.15,parent=m); [cyl(.35,.3,(sx,sy,.35),kmat('#222222',.5),rot=(0,R(90),0),parent=m) for sx in (-1.2,1.2) for sy in (-.6,.6)]
+    for k in range(14): box((.12,.4,.05),(-17+random.uniform(-2,2),90+random.uniform(-2,1),random.uniform(.8,2.2)),kmat('#7ac85a',.8),bev=0,rot=(random.uniform(0,3),0,random.uniform(0,3)))
+    cam((-10,84,4.5),(-18,94,3),lens=26,fst=3.5)
+elif SHOT=='K9':  # Huss 2: Hunde ausführen
+    sky('day'); town_k(); clear_near([(-12,114),(-6,104),(-9,110)],7); person((-12,118,.3),R(178),**MAX,face='lachen',arm=(-60,0),mode='walk')
+    for i,(dx,col) in enumerate(((-2.5,'#c8925a'),(0,'#f2f2f2'),(2.5,'#5a4a3a'))):
+        dog((-12+dx,112-i*.6,.3),R(180),col=col,s=.8); rope((-13.4,116.3,2.4),(-12+dx,110.3-i*.6,1.9),'#d83a3a')
+    cam((-6,104,4.5),(-12,116,3),lens=26,fst=4)
+elif SHOT=='K10':  # Huss 3: Omas Einkäufe in den 100. Stock
+    sky('day'); town_k(); clear_near([(-17,141),(-10,136),(-4,132)],7); billboard('k_100.png',(-22.1,146,13),(5,3.3),R(90),emit=.9)
+    person((-17,141,.3),R(110),**MAX,face='angst',arm=(-80,-80),mode='walk')
+    for k in range(5): place('fur','cardboardBoxClosed',(-15.6,141,2.6+k*1.05),random.uniform(-.2,.2),s=.9)
+    cam((-4,132,4),(-22,146,40),lens=20,fst=8)
+elif SHOT=='K11':  # Sonntag: genau ein Stockwerk, alle lachen
+    sky('day'); town_k(hut_extra=1); clear_near([(-12,62),(-6,56),(-3,50)],9)
+    crowd(14,(-16,-6),(54,72),rot=(60,120),faces=['lachen','lachen','froh'])
+    person((-22.5,63,.3),R(80),**MAX,face='traurig')
+    cam((-3,50,6),(-25,65,7),lens=22,fst=6)
+elif SHOT=='K12':  # Der Sturm: Türme wackeln
+    sky('night'); town_k(lean=1.0); rain(0,30,700,30,40)
+    crowd(12,(-6,6),(10,30),rot=(-200,-160),faces=['angst','schock'],mode='walk')
+    area((0,60,140),(0,60,0),60000,40,(.7,.8,1))
+    cam((4,-14,6),(0,80,55),lens=18,fst=12)
+elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
+    sky('day'); town_k(hut_extra=1); clear_near([(-14,64),(-10,57)],9)
+    person((-22.6,63.6,.3),R(80),**MAX,face='fies',arm=(-30,-30))
+    crowd(16,(-21,-9),(68,80),rot=(150,220),faces=['angst','sorge','schock','staunen'])
+    oma((-17,67,.3),R(150),face='staunen'); confetti(-16,64,3,20,800,10)
+    cam((-10,57,5.5),(-24,65,5.5),lens=24,fst=4)
+
+
 if SHOT=='S1':  # Test: Straßenblick wie im Vorbild
     sunny_town(); person((-14,30,.3),R(20),**MAX,face='froh',arm=(-20,-150),mode='wave')
     cam((-9,16,5),(-16,34,6),lens=26,fst=5)
