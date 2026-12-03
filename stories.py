@@ -1371,7 +1371,7 @@ elif SHOT=='L7':  # Zeitungen austragen
     for k in range(6): box((.9,.6,.3),(-12-random.uniform(0,4),42+k*1.3,2+random.uniform(0,4)),kmat('#f4f4f0',.6),bev=.05,rot=(random.uniform(0,3),random.uniform(0,3),0))
     cam((-2,30,4.5),(-9,42,4),lens=28,fst=4)
 elif SHOT=='L8':  # Katze vom Dach retten
-    sunny_town(kind='night'); top=19.2
+    sunny_town(kind='night'); top=23.8
     kevin((-34,70,top),R(80),face='froh',arm=(-90,0)); cat((-32.5,69,top+.2),R(90),'#f2a33a')
     area((-26,64,top+6),(-33,70,top),1200,4,(1,.85,.6)); cam((-25,63,top+3),(-33.5,70,top+2.5),lens=30,fst=4)
 elif SHOT=='L9':  # Wecker reparieren
