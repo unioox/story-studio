@@ -872,6 +872,22 @@ def sunny_town(y0=-60,y1=260,cross=()):
         if o.type=='MESH' and o.location.z>100: o.visible_shadow=False
     for k in range(7): place('car',random.choice(CARS),(random.choice((-6.5,6.5)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))))
 
+# ---------- KEVIN (feste Hauptfigur) ----------
+KEVIN_LOOKS={
+ 'a':dict(shirt=('s_kevin_a.png','#ff8c28'),pants='#2a3a6a',hair='#5a3418',skin='#ffe0bd'),
+ 'b':dict(shirt=('s_kevin_b.png','#3cbe5a'),pants='#3a5a9a',hair='#e8b040',skin='#f2c08e'),
+ 'c':dict(shirt=('s_kevin_c.png','#8250e6'),pants='#2a2a30',hair='#1a1410',skin='#c98a5a'),
+}
+KEVIN_LOOK=os.environ.get('KEVIN','a')
+def kevin(loc,rotz=0,look=None,**kw):
+    L=dict(KEVIN_LOOKS[look or KEVIN_LOOK]); L.update(kw); L.setdefault('tag','held'); lk=look or KEVIN_LOOK
+    p=person(loc,rotz,**L); hd=PEOPLE[-1]['hd']
+    if lk=='a':  # rote Cap verkehrt herum
+        box((1.36,1.26,.5),(0,.02,1.2),kmat('#e0303a',.5),bev=.15,parent=hd); box((1.1,.6,.1),(0,.85,1.05),kmat('#e0303a',.5),bev=.04,parent=hd)
+    elif lk=='c':  # Kopfhoerer um den Hals
+        for sx in (-.75,.75): box((.35,.5,.5),(sx,-.15,-.25),kmat('#222230',.4),bev=.1,parent=hd)
+        box((1.7,.25,.2),(0,-.15,.05),kmat('#222230',.4),bev=.05,parent=hd)
+    return p
 # ---------- STORY K: Das Huss-Haus ----------
 MAX=dict(shirt=SH[0],hair='#3a2214',skin='#f2c08e',tag='held')
 _KM={}
@@ -1054,7 +1070,11 @@ elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
     cam((-10,57,5.5),(-24,65,5.5),lens=24,fst=4)
 
 
-if SHOT=='S1':  # Test: Straßenblick wie im Vorbild
+if SHOT=='KV':  # Kevin-Varianten nebeneinander
+    sunny_town(); clear_near([(-14,30),(-10,24),(-6,20)],10)
+    kevin((-13.5,30,.3),R(-8),face='froh',arm=(-10,-150),mode='wave')
+    cam((-12.5,20,4.6),(-13.5,30,3.4),lens=34,fst=3)
+elif SHOT=='S1':  # Test: Straßenblick wie im Vorbild
     sunny_town(); person((-14,30,.3),R(20),**MAX,face='froh',arm=(-20,-150),mode='wave')
     cam((-9,16,5),(-16,34,6),lens=26,fst=5)
 elif SHOT=='S2':  # Test: Drohne über der Straße

@@ -1,0 +1,703 @@
+{
+ "scenes": [
+  {
+   "shot": "L1",
+   "t0": 0.0,
+   "t1": 2.74,
+   "text": "In dieser Stadt kostet jede Stunde Schlaf einen Euro."
+  },
+  {
+   "shot": "L2",
+   "t0": 2.833,
+   "t1": 5.703,
+   "text": "Der Bürgermeister schläft zwölf Stunden am Tag. Er ist reich."
+  },
+  {
+   "shot": "L3",
+   "t0": 5.768,
+   "t1": 8.526,
+   "text": "Der Bäcker schläft gar nicht. Er hat Augenringe bis zum Kinn."
+  },
+  {
+   "shot": "L4",
+   "t0": 8.647,
+   "t1": 11.164,
+   "text": "Und Oma schläft beim Stricken. Das zählt nur halb."
+  },
+  {
+   "shot": "L5",
+   "t0": 11.387,
+   "t1": 14.907,
+   "text": "Ich bin Kevin. Ich hab genau null Euro. Also bleib ich wach."
+  },
+  {
+   "shot": "L6",
+   "t0": 15.13,
+   "t1": 17.647,
+   "text": "Wer wissen will, was in dieser Nacht passiert ist, folgt mir."
+  },
+  {
+   "shot": "L7",
+   "t0": 17.907,
+   "t1": 22.291,
+   "text": "Während alle schliefen, hab ich gehusst. Huss, huss, huss. Zeitungen austragen."
+  },
+  {
+   "shot": "L8",
+   "t0": 22.347,
+   "t1": 25.31,
+   "text": "Huss, huss, huss. Katzen vom Dach retten."
+  },
+  {
+   "shot": "L9",
+   "t0": 25.374,
+   "t1": 28.997,
+   "text": "Huss, huss, huss. Den Wecker vom Bürgermeister reparieren."
+  },
+  {
+   "shot": "L10",
+   "t0": 29.406,
+   "t1": 33.65,
+   "text": "Am Morgen kam die Schlafrechnung. Der Bürgermeister musste zweitausend Euro zahlen."
+  },
+  {
+   "shot": "L11",
+   "t0": 33.715,
+   "t1": 36.028,
+   "text": "Und ich? Ich war plötzlich der Reichste der Stadt."
+  },
+  {
+   "shot": "L12",
+   "t0": 36.195,
+   "t1": 41.759,
+   "text": "Jetzt schlafe ich zwölf Stunden. Und der Bürgermeister trägt um vier Uhr Zeitungen aus. Huss, huss, huss."
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.111
+  },
+  {
+   "text": "dieser",
+   "start": 0.149,
+   "end": 0.381
+  },
+  {
+   "text": "Stadt",
+   "start": 0.437,
+   "end": 0.631
+  },
+  {
+   "text": "kostet",
+   "start": 0.669,
+   "end": 0.938
+  },
+  {
+   "text": "jede",
+   "start": 0.985,
+   "end": 1.161
+  },
+  {
+   "text": "Stunde",
+   "start": 1.198,
+   "end": 1.486
+  },
+  {
+   "text": "Schlaf",
+   "start": 1.533,
+   "end": 1.802
+  },
+  {
+   "text": "einen",
+   "start": 1.894,
+   "end": 2.182
+  },
+  {
+   "text": "Euro.",
+   "start": 2.257,
+   "end": 2.74
+  },
+  {
+   "text": "Der",
+   "start": 2.833,
+   "end": 2.944
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 2.982,
+   "end": 3.502
+  },
+  {
+   "text": "schläft",
+   "start": 3.52,
+   "end": 3.762
+  },
+  {
+   "text": "zwölf",
+   "start": 3.79,
+   "end": 4.013
+  },
+  {
+   "text": "Stunden",
+   "start": 4.04,
+   "end": 4.328
+  },
+  {
+   "text": "am",
+   "start": 4.366,
+   "end": 4.449
+  },
+  {
+   "text": "Tag.",
+   "start": 4.514,
+   "end": 4.876
+  },
+  {
+   "text": "Er",
+   "start": 4.942,
+   "end": 5.034
+  },
+  {
+   "text": "ist",
+   "start": 5.062,
+   "end": 5.192
+  },
+  {
+   "text": "reich.",
+   "start": 5.257,
+   "end": 5.703
+  },
+  {
+   "text": "Der",
+   "start": 5.768,
+   "end": 5.879
+  },
+  {
+   "text": "Bäcker",
+   "start": 5.926,
+   "end": 6.121
+  },
+  {
+   "text": "schläft",
+   "start": 6.149,
+   "end": 6.39
+  },
+  {
+   "text": "gar",
+   "start": 6.427,
+   "end": 6.585
+  },
+  {
+   "text": "nicht.",
+   "start": 6.622,
+   "end": 6.938
+  },
+  {
+   "text": "Er",
+   "start": 7.031,
+   "end": 7.124
+  },
+  {
+   "text": "hat",
+   "start": 7.161,
+   "end": 7.273
+  },
+  {
+   "text": "Augenringe",
+   "start": 7.328,
+   "end": 7.802
+  },
+  {
+   "text": "bis",
+   "start": 7.839,
+   "end": 7.95
+  },
+  {
+   "text": "zum",
+   "start": 7.997,
+   "end": 8.118
+  },
+  {
+   "text": "Kinn.",
+   "start": 8.174,
+   "end": 8.526
+  },
+  {
+   "text": "Und",
+   "start": 8.647,
+   "end": 8.786
+  },
+  {
+   "text": "Oma",
+   "start": 8.879,
+   "end": 9.167
+  },
+  {
+   "text": "schläft",
+   "start": 9.204,
+   "end": 9.455
+  },
+  {
+   "text": "beim",
+   "start": 9.492,
+   "end": 9.613
+  },
+  {
+   "text": "Stricken.",
+   "start": 9.659,
+   "end": 10.078
+  },
+  {
+   "text": "Das",
+   "start": 10.245,
+   "end": 10.384
+  },
+  {
+   "text": "zählt",
+   "start": 10.43,
+   "end": 10.607
+  },
+  {
+   "text": "nur",
+   "start": 10.654,
+   "end": 10.755
+  },
+  {
+   "text": "halb.",
+   "start": 10.793,
+   "end": 11.164
+  },
+  {
+   "text": "Ich",
+   "start": 11.387,
+   "end": 11.517
+  },
+  {
+   "text": "bin",
+   "start": 11.554,
+   "end": 11.666
+  },
+  {
+   "text": "Kevin.",
+   "start": 11.722,
+   "end": 12.223
+  },
+  {
+   "text": "Ich",
+   "start": 12.446,
+   "end": 12.558
+  },
+  {
+   "text": "hab",
+   "start": 12.585,
+   "end": 12.659
+  },
+  {
+   "text": "genau",
+   "start": 12.706,
+   "end": 12.938
+  },
+  {
+   "text": "null",
+   "start": 13.013,
+   "end": 13.235
+  },
+  {
+   "text": "Euro.",
+   "start": 13.291,
+   "end": 13.839
+  },
+  {
+   "text": "Also",
+   "start": 13.932,
+   "end": 14.155
+  },
+  {
+   "text": "bleib",
+   "start": 14.182,
+   "end": 14.369
+  },
+  {
+   "text": "ich",
+   "start": 14.396,
+   "end": 14.452
+  },
+  {
+   "text": "wach.",
+   "start": 14.49,
+   "end": 14.907
+  },
+  {
+   "text": "Wer",
+   "start": 15.13,
+   "end": 15.251
+  },
+  {
+   "text": "wissen",
+   "start": 15.288,
+   "end": 15.474
+  },
+  {
+   "text": "will,",
+   "start": 15.511,
+   "end": 15.641
+  },
+  {
+   "text": "was",
+   "start": 15.659,
+   "end": 15.771
+  },
+  {
+   "text": "in",
+   "start": 15.818,
+   "end": 15.854
+  },
+  {
+   "text": "dieser",
+   "start": 15.892,
+   "end": 16.078
+  },
+  {
+   "text": "Nacht",
+   "start": 16.124,
+   "end": 16.273
+  },
+  {
+   "text": "passiert",
+   "start": 16.3,
+   "end": 16.644
+  },
+  {
+   "text": "ist,",
+   "start": 16.7,
+   "end": 16.914
+  },
+  {
+   "text": "folgt",
+   "start": 16.95,
+   "end": 17.229
+  },
+  {
+   "text": "mir.",
+   "start": 17.285,
+   "end": 17.647
+  },
+  {
+   "text": "Während",
+   "start": 17.907,
+   "end": 18.167
+  },
+  {
+   "text": "alle",
+   "start": 18.214,
+   "end": 18.344
+  },
+  {
+   "text": "schliefen,",
+   "start": 18.371,
+   "end": 18.771
+  },
+  {
+   "text": "hab",
+   "start": 18.818,
+   "end": 18.919
+  },
+  {
+   "text": "ich",
+   "start": 18.957,
+   "end": 19.013
+  },
+  {
+   "text": "gehusst.",
+   "start": 19.05,
+   "end": 19.449
+  },
+  {
+   "text": "Huss,",
+   "start": 19.467,
+   "end": 19.922
+  },
+  {
+   "text": "huss,",
+   "start": 19.95,
+   "end": 20.331
+  },
+  {
+   "text": "huss.",
+   "start": 20.359,
+   "end": 20.786
+  },
+  {
+   "text": "Zeitungen",
+   "start": 20.954,
+   "end": 21.418
+  },
+  {
+   "text": "austragen.",
+   "start": 21.483,
+   "end": 22.291
+  },
+  {
+   "text": "Huss,",
+   "start": 22.347,
+   "end": 22.774
+  },
+  {
+   "text": "huss,",
+   "start": 22.83,
+   "end": 23.266
+  },
+  {
+   "text": "huss.",
+   "start": 23.313,
+   "end": 23.861
+  },
+  {
+   "text": "Katzen",
+   "start": 24.056,
+   "end": 24.381
+  },
+  {
+   "text": "vom",
+   "start": 24.437,
+   "end": 24.576
+  },
+  {
+   "text": "Dach",
+   "start": 24.641,
+   "end": 24.836
+  },
+  {
+   "text": "retten.",
+   "start": 24.91,
+   "end": 25.31
+  },
+  {
+   "text": "Huss,",
+   "start": 25.374,
+   "end": 25.839
+  },
+  {
+   "text": "huss,",
+   "start": 25.932,
+   "end": 26.406
+  },
+  {
+   "text": "huss.",
+   "start": 26.48,
+   "end": 27.028
+  },
+  {
+   "text": "Den",
+   "start": 27.251,
+   "end": 27.409
+  },
+  {
+   "text": "Wecker",
+   "start": 27.446,
+   "end": 27.641
+  },
+  {
+   "text": "vom",
+   "start": 27.669,
+   "end": 27.78
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 27.818,
+   "end": 28.338
+  },
+  {
+   "text": "reparieren.",
+   "start": 28.375,
+   "end": 28.997
+  },
+  {
+   "text": "Am",
+   "start": 29.406,
+   "end": 29.526
+  },
+  {
+   "text": "Morgen",
+   "start": 29.554,
+   "end": 29.861
+  },
+  {
+   "text": "kam",
+   "start": 29.907,
+   "end": 30.084
+  },
+  {
+   "text": "die",
+   "start": 30.13,
+   "end": 30.195
+  },
+  {
+   "text": "Schlafrechnung.",
+   "start": 30.233,
+   "end": 31.022
+  },
+  {
+   "text": "Der",
+   "start": 31.282,
+   "end": 31.402
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 31.44,
+   "end": 32.062
+  },
+  {
+   "text": "musste",
+   "start": 32.109,
+   "end": 32.322
+  },
+  {
+   "text": "zweitausend",
+   "start": 32.359,
+   "end": 32.842
+  },
+  {
+   "text": "Euro",
+   "start": 32.907,
+   "end": 33.139
+  },
+  {
+   "text": "zahlen.",
+   "start": 33.214,
+   "end": 33.65
+  },
+  {
+   "text": "Und",
+   "start": 33.715,
+   "end": 33.846
+  },
+  {
+   "text": "ich?",
+   "start": 33.938,
+   "end": 34.291
+  },
+  {
+   "text": "Ich",
+   "start": 34.551,
+   "end": 34.654
+  },
+  {
+   "text": "war",
+   "start": 34.672,
+   "end": 34.756
+  },
+  {
+   "text": "plötzlich",
+   "start": 34.793,
+   "end": 35.09
+  },
+  {
+   "text": "der",
+   "start": 35.118,
+   "end": 35.192
+  },
+  {
+   "text": "Reichste",
+   "start": 35.238,
+   "end": 35.49
+  },
+  {
+   "text": "der",
+   "start": 35.526,
+   "end": 35.61
+  },
+  {
+   "text": "Stadt.",
+   "start": 35.647,
+   "end": 36.028
+  },
+  {
+   "text": "Jetzt",
+   "start": 36.195,
+   "end": 36.418
+  },
+  {
+   "text": "schlafe",
+   "start": 36.446,
+   "end": 36.771
+  },
+  {
+   "text": "ich",
+   "start": 36.808,
+   "end": 36.892
+  },
+  {
+   "text": "zwölf",
+   "start": 36.938,
+   "end": 37.18
+  },
+  {
+   "text": "Stunden.",
+   "start": 37.236,
+   "end": 37.746
+  },
+  {
+   "text": "Und",
+   "start": 37.97,
+   "end": 38.071
+  },
+  {
+   "text": "der",
+   "start": 38.09,
+   "end": 38.165
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 38.202,
+   "end": 38.74
+  },
+  {
+   "text": "trägt",
+   "start": 38.778,
+   "end": 39.01
+  },
+  {
+   "text": "um",
+   "start": 39.056,
+   "end": 39.112
+  },
+  {
+   "text": "vier",
+   "start": 39.167,
+   "end": 39.372
+  },
+  {
+   "text": "Uhr",
+   "start": 39.428,
+   "end": 39.548
+  },
+  {
+   "text": "Zeitungen",
+   "start": 39.604,
+   "end": 40.022
+  },
+  {
+   "text": "aus.",
+   "start": 40.096,
+   "end": 40.514
+  },
+  {
+   "text": "Huss,",
+   "start": 40.654,
+   "end": 40.905
+  },
+  {
+   "text": "huss,",
+   "start": 40.932,
+   "end": 41.202
+  },
+  {
+   "text": "huss.",
+   "start": 41.23,
+   "end": 41.759
+  }
+ ]
+}
