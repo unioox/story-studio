@@ -42,7 +42,7 @@ function Sync-Online {
 $S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
 function Msg($t) { $S.msg = $t }
 $LOGF = Join-Path $R 'studio_log.txt'
-function LogIt($t) { try { Add-Content -Path $LOGF -Value ("{0}  {1}" -f (Get-Date -Format 'HH:mm:ss'), $t) -Encoding UTF8 } catch {} }
+function LogIt($t) { Write-Host $t; try { Add-Content -Path $LOGF -Value ("{0}  {1}" -f (Get-Date -Format 'HH:mm:ss'), $t) -Encoding UTF8 } catch {} }
 function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $n = Sync-Online; $z = Import-Neu
   if ($n -lt 0) { Msg 'Online-Ordner nicht erreichbar - zeige lokale Videos.' } elseif ($n + $z -gt 0) { Msg ("{0} neue(s) Video(s) da!" -f ($n + $z)); $S.newv = $n + $z } else { Msg ("Alles aktuell - zuletzt geprueft {0} Uhr." -f (Get-Date -Format 'HH:mm')) } }
 
@@ -81,10 +81,12 @@ function Run-Hidden($exe, $args2, $log) {
   LogIt "START: cmd.exe $line"
   try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; LogIt $S.err; return $null }
 }
-function Next-Scene {
+function Next-Scene { try { Next-Scene-Inner } catch { $S.err = "$_"; LogIt ("FEHLER in Szene-Start: $_ | " + $_.InvocationInfo.PositionMessage); Fail 'Szene konnte nicht gestartet werden.' } }
+function Next-Scene-Inner {
   $j = $script:J; $v = $j.v
   while ($j.i -lt $v.jobs.Count -and (Test-Path (Join-Path $v.dir "sc$($j.i)\done"))) { $j.i++ }
   if ($j.i -ge $v.jobs.Count) { $j.phase = 'assemble'; Assemble; return }
+  LogIt ("Szene {0} von {1}, Ordner {2}" -f $j.i, $v.jobs.Count, $v.dir)
   $s = $v.jobs[$j.i]; $out = Join-Path $v.dir "sc$($j.i)"; New-Item -ItemType Directory -Force $out | Out-Null
   $env:RBX = $R; $env:FPS = '24'; $env:SHAKE = '0'; $env:MOOD = $v.mood; $env:SAMP = '16'; $env:PCT = '67'; $env:FTLFILE = Join-Path $v.dir 'ftl.json'
   $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'
@@ -153,5 +155,5 @@ while ($L.IsListening) {
       '/thumb' { $v = Find-Video $q['v']; SendFile $ctx $(if ($v) { Thumb $v ($q['live'] -eq '1') }) }
       default { Send $ctx 'not found' 'text/plain' 404 }
     }
-  } catch { try { Send $ctx (ConvertTo-Json @{ error = "$_" }) 'application/json' 500 } catch {} }
+  } catch { LogIt ("FEHLER bei $path : $_ | " + $_.InvocationInfo.PositionMessage); try { Send $ctx (ConvertTo-Json @{ error = "$_" }) 'application/json' 500 } catch {} }
 }
