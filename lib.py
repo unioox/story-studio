@@ -461,9 +461,21 @@ def use_eevee(scene,samples=None):
     except Exception: pass
     # Eevee rechnet indirektes Licht schwaecher -> Belichtung/Farbe angleichen
     scene['eevee_gain']=1
-    if scene.world and scene.world.node_tree:
-        for n in scene.world.node_tree.nodes:
-            if n.type=='BACKGROUND' and n.inputs['Strength'].default_value<2: n.inputs['Strength'].default_value*=1.8
+    if scene.world and scene.world.node_tree and not NIGHT:
+        nt=scene.world.node_tree
+        mx=[n for n in nt.nodes if n.type=='MIX_SHADER']
+        if mx:  # Licht von der Welt (nicht der sichtbare Himmel): weicher, waermer, schwaecher
+            src=mx[0].inputs[1].links[0].from_node if mx[0].inputs[1].links else None
+            if src and src.type=='BACKGROUND':
+                for l in list(src.inputs['Color'].links): nt.links.remove(l)
+                src.inputs['Color'].default_value=(.62,.72,.95,1); src.inputs['Strength'].default_value=float(os.environ.get('EE_WORLD',.55))
+    for o in bpy.data.objects:
+        if o.type=='LIGHT' and o.data.type=='SUN' and not NIGHT: o.data.energy*=float(os.environ.get('EE_SUN',1.7))
+    if not NIGHT:  # Ersatz fuer Licht, das vom hellen Boden zurueckstrahlt (Cycles rechnet das, Eevee nicht)
+        sun=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN']
+        if sun:
+            r=sun[0].rotation_euler; bpy.ops.object.light_add(type='SUN',rotation=(R(180)-r.x*.35,0,r.z+R(180))); f=bpy.context.object
+            f.data.energy=float(os.environ.get('EE_FILL',2.2)); f.data.color=(1,.88,.74); f.data.use_shadow=False
     for o in bpy.data.objects:
         if o.type=='LIGHT':
             try: o.data.shadow_soft_size=max(o.data.shadow_soft_size,.25); o.data.use_shadow_jitter=True
@@ -478,5 +490,6 @@ def render(out,samples=32,pct=50):
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'
     if NIGHT: sc.view_settings.exposure=.4
     if MOOD=='sunny' and not NIGHT: sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
-    if os.environ.get('ENGINE','').upper()=='EEVEE': sc.view_settings.exposure+=.9
+    if os.environ.get('ENGINE','').upper()=='EEVEE': sc.view_settings.exposure+=float(os.environ.get('EE_EXP',1.2))
+    if os.environ.get('DIAG'): exec(open(os.environ['DIAGF']).read())
     os.makedirs(os.path.dirname(out),exist_ok=True); sc.render.filepath=out; bpy.ops.render.render(write_still=True); print('RENDER OK',out)

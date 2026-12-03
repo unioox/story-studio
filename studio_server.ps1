@@ -78,6 +78,7 @@ function Next-Scene {
   $s = $v.jobs[$j.i]; $out = Join-Path $v.dir "sc$($j.i)"; New-Item -ItemType Directory -Force $out | Out-Null
   $env:RBX = $R; $env:FPS = '24'; $env:SHAKE = '0'; $env:MOOD = $v.mood; $env:SAMP = '16'; $env:PCT = '67'; $env:FTLFILE = Join-Path $v.dir 'ftl.json'
   $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'
+  $ee = ReadJson (Join-Path $R 'eevee.json'); foreach ($k in 'EE_SUN', 'EE_FILL', 'EE_WORLD', 'EE_EXP', 'EEVEE_SAMP') { if ($ee -and $ee.$k) { Set-Item "env:$k" "$($ee.$k)" } else { Remove-Item "env:$k" -ErrorAction SilentlyContinue } }
   $j.log = Join-Path $v.dir "log$($j.i).txt"; $j.t0 = Get-Date; $S.phase = 'Rendern'
   $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '-P', "`"$R\anim.py`"" -RedirectStandardOutput $j.log -RedirectStandardError "$($j.log).err" -WindowStyle Hidden -PassThru; $j.phase = 'scene'
 }
