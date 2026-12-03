@@ -874,7 +874,7 @@ def cloudmat():
     """rein weisse Wolke: leuchtet selbst, nimmt kein gruenes Licht vom Boden an"""
     if 'cloud' in _KM: return _KM['cloud']
     m=bpy.data.materials.new('cloud'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value=(.05,.05,.05,1); b.inputs['Emission Color'].default_value=(1,1,1,1); b.inputs['Emission Strength'].default_value=3.2
+    b.inputs['Base Color'].default_value=(.05,.05,.05,1); b.inputs['Emission Color'].default_value=(1,1,1,1); b.inputs['Emission Strength'].default_value=8.5
     _KM['cloud']=m; return m
 def sunny_road(y0,y1,cross=()):
     B=Batch(); asph=kmat('#3b3d46',.85); line=kmat('#f4f4f4',.6); curb=kmat('#8d8d97',.7); walk=kmat('#a9a9b3',.85)
@@ -886,6 +886,87 @@ def sunny_road(y0,y1,cross=()):
     for cz in cross:
         for k in range(-6,7): B.add((1.0,4.0,.04),(k*1.25,cz,.22),line)
     B.build('road')
+
+# ---------- Strassenleben fuer die sonnige Stadt ----------
+def _bike(B,x,y,rot,col):
+    import math as _m
+    c,sn=_m.cos(rot),_m.sin(rot); P=lambda dx,dz: (x+dx*c,y+dx*sn,dz)
+    for dx in (-.9,.9):
+        for k in range(12):
+            a=k/12*6.283; B.add((.12,.12,.38),P(dx+.62*_m.cos(a),.66+.62*_m.sin(a)),kmat('#222228',.5),(0,a,rot))
+    B.add((1.9,.12,.12),P(0,1.25),kmat(col,.4),(0,0,rot)); B.add((.12,.12,.8),P(-.3,1.0),kmat(col,.4),(0,R(20),rot)); B.add((.5,.2,.1),P(-.4,1.45),kmat('#222228',.5),(0,0,rot)); B.add((.12,.7,.12),P(.75,1.6),kmat('#888890',.3),(0,0,rot))
+def street_life(y0,y1,seed=5):
+    rr=random.Random(seed); B=Batch()
+    wood=kmat('#9a6a3a',.8); metal=kmat('#4a4c56',.4); green=kmat('#2f7a44',.6); red=kmat('#d8302a',.4); yel=kmat('#f2c230',.4); white=kmat('#f4f4f4',.5)
+    for s_ in (-1,1):
+        xw=s_*(SUNNY_ROAD+2.8); yy=y0+5
+        while yy<y1-5:
+            k=rr.randint(0,9)
+            if k==0:   # Bank
+                for i in range(3): B.add((.9,3.2,.15),(xw+s_*.9,yy,1.0+i*.0),wood) if i==0 else B.add((.15,3.2,.5),(xw+s_*(1.4),yy,1.3+i*.45),wood)
+                for dy in (-1.3,1.3): B.add((.9,.15,1.0),(xw+s_*.9,yy+dy,.5),metal)
+            elif k==1: # Muelleimer
+                cyl(.55,1.6,(xw-s_*1.2,yy,1.0),green,v=12); cyl(.6,.15,(xw-s_*1.2,yy,1.85),metal,v=12)
+            elif k==2: # Poller
+                for dy in (-2,0,2): B.add((.35,.35,1.3),(xw-s_*1.6,yy+dy,.85),metal); B.add((.4,.4,.15),(xw-s_*1.6,yy+dy,1.55),white)
+            elif k==3: # Fahrradstaender + Fahrraeder
+                for dy in (-1.2,1.2): B.add((.12,1.3,.12),(xw,yy+dy,1.4),metal); B.add((.12,.12,1.2),(xw,yy+dy-.6,.8),metal); B.add((.12,.12,1.2),(xw,yy+dy+.6,.8),metal)
+                for dy in (-1.2,1.2): _bike(B,xw+s_*.1,yy+dy,R(90),rr.choice(['#e0303a','#2f7ee8','#2ab060','#ff8a2e']))
+            elif k==4: # Hydrant
+                cyl(.35,1.2,(xw-s_*1.5,yy,.9),red,v=10); ico(.36,(xw-s_*1.5,yy,1.55),red); B.add((.9,.25,.25),(xw-s_*1.5,yy,1.2),red)
+            elif k==5: # Pflanzkuebel mit Blumen
+                B.add((1.6,1.6,1.0),(xw+s_*.9,yy,.9),kmat('#b8b0a4',.8)); lp_bush(xw+s_*.9,yy,.8)
+                for f in range(3): place('nat',rr.choice(['flower_redA','flower_yellowA','flower_purpleA']),(xw+s_*.9+rr.uniform(-.5,.5),yy+rr.uniform(-.5,.5),1.3),rr.uniform(0,6),s=.25)
+            elif k==6: # Verkehrsschild (Spielstrasse / Tempo 30)
+                B.add((.15,.15,5),(xw-s_*1.7,yy,2.7),metal); cyl(.9,.12,(xw-s_*1.7,yy,5.2),white,rot=(0,R(90),0),v=20); cyl(.75,.14,(xw-s_*1.7,yy,5.2),rr.choice([red,kmat('#2f6ae8',.4)]),rot=(0,R(90),0),v=20)
+            elif k==7: # gelber Briefkasten
+                B.add((.18,.18,2),(xw+s_*1.2,yy,1.2),metal); B.add((1.0,.8,1.2),(xw+s_*1.2,yy,2.6),yel); B.add((1.05,.85,.15),(xw+s_*1.2,yy,3.25),kmat('#222228',.4))
+            elif k==8: # Katze / Vogel / Roller
+                if rr.random()<.5: cat((xw+rr.uniform(-1,1),yy,.4),rr.uniform(0,6),rr.choice(['#f2a33a','#808088','#2a2a2a']))
+                else: B.add((.15,1.6,.15),(xw,yy,.4),kmat('#ff4fa0',.4)); B.add((.15,.15,1.6),(xw,yy-.75,1.2),kmat('#ff4fa0',.4)); B.add((.7,.12,.12),(xw,yy-.75,2.0),metal)
+            yy+=rr.uniform(5,9)
+        # Gullydeckel + Kanaldeckel auf der Strasse
+        for yy in range(int(y0)+6,int(y1),19): cyl(.8,.06,(s_*(SUNNY_ROAD-1.3),yy,.24),kmat('#2a2c34',.6),v=16)
+    # Ampel am Zebrastreifen + Bushaltestelle
+    for cz in (90,170):
+        for s_ in (-1,1):
+            ax=s_*(SUNNY_ROAD+.9); B.add((.25,.25,7),(ax,cz-3*s_,3.6),metal); B.add((.8,.6,2.2),(ax,cz-3*s_,7.6),kmat('#2a2c34',.4))
+            for i,c in enumerate(('#ff3b30','#ffcc00','#34c759')): ico(.22,(ax-s_*.35,cz-3*s_,8.3-i*.65),kmat(c,.3,emit=3 if i==2 else .3))
+    bx=-(SUNNY_ROAD+3.2); by=y0+130
+    B.add((1.4,6,.2),(bx-1.2,by,4.2),kmat('#2f6ae8',.4)); B.add((.15,6,3.8),(bx-1.9,by,2.2),kmat('#bfe8ff',.1))
+    for dy in (-2.8,2.8): B.add((.2,.2,4),(bx-.6,by+dy,2.1),metal)
+    B.add((.8,4,.2),(bx-1.4,by,1.1),wood); B.add((.2,.2,4.5),(bx+.6,by+3.6,2.5),metal); B.add((.12,1.3,1.3),(bx+.6,by+3.6,4.8),yel)
+    B.build('street')
+def yard_life(x,y,s_,seed):
+    """Vorgarten: Zwerg, Hundehuette, Schaukel, Trampolin, Waeschleine, Grill, Sandkasten ..."""
+    rr=random.Random(seed); B=Batch(); xs=x-s_*0  # x = Mitte Vorgarten
+    for k in rr.sample(range(7),2):
+        oy=rr.uniform(-6,6); ox=x+rr.uniform(-1.5,1.5)
+        if k==0:  # Gartenzwerg
+            B.add((.5,.4,.7),(ox,y+oy,.35),kmat('#2f6ae8',.5)); B.add((.45,.4,.35),(ox,y+oy,.9),kmat('#ffd6a8',.6)); B.add((.3,.3,.6),(ox,y+oy,1.35),kmat('#e0303a',.5)); B.add((.35,.3,.3),(ox,y+oy-.05,.7),kmat('#f4f4f4',.6))
+        elif k==1:  # Hundehuette
+            B.add((2,2.4,1.6),(ox,y+oy,.8),kmat('#c0623a',.7)); B.add((2.4,2.8,.3),(ox,y+oy,1.8),kmat('#7a3a2a',.6)); B.add((.1,.9,1.0),(ox-s_*1.01,y+oy,.6),kmat('#2a1a10',.6))
+        elif k==2:  # Schaukel
+            for dy in (-1.8,1.8): B.add((.2,.2,4),(ox,y+oy+dy,2),kmat('#e0303a',.5))
+            B.add((.25,3.8,.25),(ox,y+oy,4),kmat('#e0303a',.5))
+            for dy in (-.5,.5): B.add((.05,.05,2.6),(ox,y+oy+dy,2.7),kmat('#444444',.5))
+            B.add((.5,1.2,.12),(ox,y+oy,1.4),kmat('#f2c230',.5))
+        elif k==3:  # Trampolin
+            cyl(2.2,.15,(ox,y+oy,1.2),kmat('#222228',.6),v=24); cyl(2.35,.18,(ox,y+oy,1.22),kmat('#2f7ee8',.5),v=24)
+            for a in range(4): B.add((.12,.12,1.2),(ox+1.9*math.cos(a*1.57),y+oy+1.9*math.sin(a*1.57),.6),kmat('#888890',.4))
+        elif k==4:  # Waescheleine
+            for dy in (-3,3): B.add((.12,.12,2.8),(ox,y+oy+dy,1.4),kmat('#888890',.4))
+            B.add((.04,6,.04),(ox,y+oy,2.7),kmat('#f4f4f4',.5))
+            for i in range(4): B.add((.06,.9,1.0),(ox,y+oy-2+i*1.3,2.2),kmat(rr.choice(['#ff4fa0','#2ec4f0','#ffd23c','#ffffff']),.7))
+        elif k==5:  # Grill
+            cyl(.6,.5,(ox,y+oy,1.6),kmat('#222228',.4),v=14)
+            for a in range(3): B.add((.08,.08,1.4),(ox+.4*math.cos(a*2.1),y+oy+.4*math.sin(a*2.1),.7),kmat('#222228',.4))
+        elif k==6:  # Sandkasten
+            for dy in (-1.4,1.4): B.add((3,.25,.4),(ox,y+oy+dy,.2),kmat('#9a6a3a',.8))
+            for dx in (-1.4,1.4): B.add((.25,3,.4),(ox+dx,y+oy,.2),kmat('#9a6a3a',.8))
+            B.add((2.6,2.6,.15),(ox,y+oy,.2),kmat('#f2dc9a',.9)); B.add((.5,.5,.5),(ox+.5,y+oy+.3,.45),kmat('#e0303a',.5))
+    B.build('yard')
+
 def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
     ground(col='#5cc83a'); sky(kind); sunny_road(y0,y1,cross=(90,170))
     if kind=='night':
@@ -918,6 +999,9 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
             if any(abs(yy+.5-h)<1.6 for h in houses): continue
             Bf.add((.15,.3,1.6),(fx,yy+.5,.8),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,1.15),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,.5),wf)
         Bf.build('fence')
+    street_life(y0,y1)
+    for s_ in (-1,1):
+        for h in houses[::2] if s_<0 else houses[1::2]: yard_life(s_*(SUNNY_ROAD+16.5),h+12,s_,int(h*5+s_))
     for k in range(6): place('car',random.choice(CARS),(random.choice((-4,4)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))),s=.8)
     hills()
     for k in range(40): lp_tree(random.uniform(-260,260),random.uniform(280,520),random.uniform(1.5,2.5),seed=k)
