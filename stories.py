@@ -852,30 +852,65 @@ def hills(cy=600,n=7):
     for k in range(n):
         o=ico(1,(random.uniform(-500,500),cy+random.uniform(0,300),-20),kmat(random.choice(['#7ccf4e','#6abf45','#8ad85a']),.9)); o.scale=(random.uniform(150,260),random.uniform(100,160),random.uniform(50,85))
         bpy.ops.object.shade_smooth()
+def lp_blob(loc,r,col,parent=None):
+    """eckige Low-Poly-Kugel (flach schattiert) fuer Baumkronen/Wolken/Bueche"""
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=r,location=loc); o=bpy.context.object; o.data.materials.append(col)
+    bpy.ops.object.shade_flat(); o.rotation_euler=(random.uniform(0,6),random.uniform(0,6),random.uniform(0,6))
+    if parent: o.parent=parent
+    return o
+def lp_tree(x,y,s=1.0,seed=1):
+    rr=random.Random(seed); g1=kmat('#5fca3a',.8); g2=kmat('#48b02e',.8); bark=kmat('#6a4228',.9)
+    B=Batch(); B.add((.55*s,.55*s,4.2*s),(x,y,2.1*s),bark); B.build('trunk')
+    for k in range(rr.randint(4,6)):
+        lp_blob((x+rr.uniform(-1.3,1.3)*s,y+rr.uniform(-1.3,1.3)*s,(4.6+rr.uniform(0,2.2))*s),rr.uniform(1.4,2.1)*s,rr.choice([g1,g1,g2]))
+def lp_bush(x,y,s=1.0):
+    for k in range(3): lp_blob((x+random.uniform(-.6,.6)*s,y+random.uniform(-.6,.6)*s,.7*s),random.uniform(.7,1.0)*s,kmat(random.choice(['#4fbf34','#3ea52a']),.8))
+SUNNY_ROAD=8.0   # halbe Strassenbreite (2 Spuren)
+def cloudmat():
+    """rein weisse Wolke: leuchtet selbst, nimmt kein gruenes Licht vom Boden an"""
+    if 'cloud' in _KM: return _KM['cloud']
+    m=bpy.data.materials.new('cloud'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value=(1,1,1,1); b.inputs['Emission Color'].default_value=(1,1,1,1); b.inputs['Emission Strength'].default_value=2.2
+    _KM['cloud']=m; return m
+def sunny_road(y0,y1,cross=()):
+    B=Batch(); asph=kmat('#3b3d46',.85); line=kmat('#f4f4f4',.6); curb=kmat('#8d8d97',.7); walk=kmat('#a9a9b3',.85)
+    L=y1-y0; cy=(y0+y1)/2
+    B.add((SUNNY_ROAD*2,L,.2),(0,cy,.1),asph)
+    yy=y0
+    while yy<y1: B.add((.35,3.2,.04),(0,yy+1.6,.22),line); yy+=7
+    for s_ in (-1,1): B.add((.6,L,.45),(s_*(SUNNY_ROAD+.3),cy,.22),curb); B.add((4.4,L,.4),(s_*(SUNNY_ROAD+2.8),cy,.2),walk)
+    for cz in cross:
+        for k in range(-6,7): B.add((1.0,4.0,.04),(k*1.25,cz,.22),line)
+    B.build('road')
 def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
-    ground(col='#79c84f'); sky(kind); road_y(0,y0,y1,cross)
+    ground(col='#5cc83a'); sky(kind); sunny_road(y0,y1,cross=(90,170))
     if kind=='night':
         for s_ in (-1,1):
-            for yy in range(y0+10,y1,30): lamp(s_*(ROADW/2+6),yy)
-    side=kmat('#d9d4cc',.8)
+            for yy in range(y0+10,y1,30): lamp(s_*(SUNNY_ROAD+4.5),yy)
+    houses=[]
     for s_ in (-1,1):
-        box((6,y1-y0,.3),(s_*(ROADW/2+11),(y0+y1)/2,.18),cobble('#cfc8bd',2.2),bev=0)
         yy=y0+6; k=0
         while yy<y1:
-            hx=s_*(ROADW/2+23); pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3)); 
-            picket(s_*(ROADW/2+15),s_*(ROADW/2+15),yy,0) if False else None
-            if k%2==0: round_tree(s_*(ROADW/2+17),yy+8,1.0,seed=int(yy))
-            for f in range(3): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','plant_bush']),(s_*(ROADW/2+18+random.uniform(0,3)),yy+random.uniform(-4,4),0),random.uniform(0,6),s=.35)
-            yy+=20; k+=1
-        B=Batch(); w=kmat('#ffffff',.5)
+            hx=s_*(SUNNY_ROAD+5+4+7); houses.append(yy)
+            pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3),sc=1.0)
+            box((1.6,(SUNNY_ROAD+11)-(SUNNY_ROAD+5),.06),(s_*(SUNNY_ROAD+8.6),yy,.2),kmat('#d8d0c4',.8),bev=0,rot=(0,0,R(90)))
+            if k%2==0: lp_tree(s_*(SUNNY_ROAD+6.4),yy+8,.9,seed=int(yy*3+s_))
+            else: lp_bush(s_*(SUNNY_ROAD+6.2),yy+7)
+            for f in range(2): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA']),(s_*(SUNNY_ROAD+11.5),yy+random.uniform(-6,-3),0),random.uniform(0,6),s=.3)
+            yy+=16; k+=1
+        fx=s_*(SUNNY_ROAD+11.8); Bf=Batch(); wf=kmat('#ffffff',.5)
         for yy in range(int(y0),int(y1)):
-            if yy%1==0: B.add((.15,.35,1.8),(s_*(ROADW/2+14.5),yy+.5,.9),w)
-        B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,1.25),w); B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,.55),w); B.build('fence')
-    street_details(0,y0,y1)
-    hills(); clouds(140,n=24,spread=400,center=(0,300))
+            if any(abs(yy+.5-h)<2.2 for h in houses): continue
+            Bf.add((.15,.3,1.6),(fx,yy+.5,.8),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,1.15),wf); Bf.add((.1,1.0,.16),(fx,yy+.5,.5),wf)
+        Bf.build('fence')
+    for k in range(6): place('car',random.choice(CARS),(random.choice((-4,4)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))),s=.8)
+    hills()
+    for k in range(40): lp_tree(random.uniform(-260,260),random.uniform(280,520),random.uniform(1.5,2.5),seed=k)
+    for k in range(22):
+        cx,cy,cz=random.uniform(-300,300),random.uniform(150,500),random.uniform(90,150)
+        for j in range(5): lp_blob((cx+random.uniform(-12,12),cy+random.uniform(-4,4),cz+random.uniform(-3,3)),random.uniform(6,11),cloudmat())
     for o in bpy.data.objects:
-        if o.type=='MESH' and o.location.z>100: o.visible_shadow=False
-    for k in range(7): place('car',random.choice(CARS),(random.choice((-6.5,6.5)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))))
+        if o.type=='MESH' and o.location.z>60: o.visible_shadow=False
 
 # ---------- KEVIN (feste Hauptfigur) ----------
 KEVIN_LOOKS={
