@@ -30,8 +30,10 @@ MOVES.update({'K1':('glide',.25),'K2':('glide',.15),'K3':('glide',.15),'K4':('or
 MOVES.update({'L1':('glide',.25),'L2':('glide',.15),'L3':('glide',.15),'L4':('glide',.12),'L5':('glide',.15),'L6':('glide',.3),'L7':('glide',.2),'L8':('orbit',.3),'L9':('glide',.15),'L10':('glide',.12),'L11':('crane',.3),'L12':('glide',.2)})
 MOVES.update(json.loads(os.environ.get('MOVES','{}')))
 kind,amt=MOVES.get(ORIG,MOVES.get(BASE,('push',.3)))
+VMOVES={1:('push',.25),2:('orbit',.35),3:('crane',.2),4:('track',.3)}
+if CAMV in VMOVES and os.environ.get('VARMOVE','1')!='0': kind,amt=VMOVES[CAMV]
 amt*=float(os.environ.get('MOVE_BOOST',1.8))   # dynamischer: schnellere Fahrten
-SHAKE=float(os.environ.get('SHAKE',1.0)); D0=dirv.length
+SHAKE=max(float(os.environ.get('SHAKE',1.0)),float(os.environ.get('MINSHAKE',.6))); D0=dirv.length
 def eo(t): return 1-(1-t)**3            # schnell rein, weich aus
 def io(t): return t*t*(3-2*t)
 def rotz(v,a): return Vector((v.x*math.cos(a)-v.y*math.sin(a),v.x*math.sin(a)+v.y*math.cos(a),v.z))
@@ -48,6 +50,8 @@ def pose(f):
         g=.65*t+.35*e; fw=-dirv.normalized()*D0*amt*g; p=L+fw; tgt=look+fw*.5
     elif kind=='drone':  # Drohne sinkt langsam nach vorne ab
         g=.6*t+.4*e; p=L+Vector((0,D0*amt*g,-L.z*.55*g)); tgt=look+Vector((0,D0*amt*g*.5,0))
+    elif kind=='track':  # seitliche Fahrt an der Figur vorbei
+        rt=dirv.cross(Vector((0,0,1))).normalized(); p=L+rt*D0*amt*.5*(e-.5); tgt=look+rt*D0*amt*.15*(e-.5)
     elif kind=='up': p=L+Vector((0,-30*(1-e),45*(1-e)))
     else: p=L
     # Handkamera-Wackeln
@@ -69,8 +73,33 @@ try:
     print('SPEECH t0',SPEECH['t0'],len(SPEECH['words']))
 except Exception as ex: print('SPEECH aus',ex)
 face_handler()
+# Kamera folgt einer laufenden Hauptfigur (mode 'go'), damit sie nicht aus dem Bild laeuft
+FOLLOW=None
+for _P in PEOPLE:
+    if _P.get('mode')=='go' and _P.get('tag')=='held': FOLLOW=_P
+_fol0=None
+_lens0=c.data.lens
+_PW=[w['start']-SPEECH['t0'] for w in SPEECH['words'] if (w['text'].strip(' .,!?:;"').lower().startswith('hus') or any(ch.isdigit() for ch in w['text']))]
+def _punch(f):
+    t=f/FPS; m=1.0
+    for ws in _PW:
+        if 0<=t-ws<.5: m=max(m,1+.16*math.exp(-(t-ws)*6))
+    return m
 for f in range(N):
-    sc.frame_set(f+1); p,tgt=pose(f); c.location=p; q=(tgt-p).to_track_quat('-Z','Y').to_euler()
+    sc.frame_set(f+1); p,tgt=pose(f)
+    if FOLLOW is not None and os.environ.get('FOLLOW','1')!='0':
+        _w=FOLLOW['root'].matrix_world.translation.copy()
+        if _fol0 is None: sc.frame_set(1+int(N/2)); _fol0=FOLLOW['root'].matrix_world.translation.copy(); sc.frame_set(f+1); _w=FOLLOW['root'].matrix_world.translation.copy()
+        _d=_w-_fol0; _d.z=0; p=p+_d; tgt=tgt+_d
+    if p.z<.8: p.z=.8
+    if os.environ.get('UNBLOCK','1')!='0':   # Hindernis zwischen Figur und Kamera? Kamera davor setzen
+        _dg=bpy.context.evaluated_depsgraph_get(); _v=p-tgt; _L=_v.length
+        if _L>3:
+            _dn=_v/_L; _hit,_loc,_n,_i,_ob,_m=sc.ray_cast(_dg,tgt+_dn*2.5,_dn,distance=_L-2.5)
+            if _hit and _ob is not None and _ob.type=='MESH' and max(_ob.dimensions)>6 and _ob.name.split('.')[0] not in ('cloud','rain','confetti'): p=_loc-_dn*.4
+    c.data.lens=_lens0*_punch(f)
+    c.data.keyframe_insert('lens',frame=f+1)
+    c.location=p; q=(tgt-p).to_track_quat('-Z','Y').to_euler()
     q.rotate_axis('Z',R(1.2*SHAKE*math.sin(f*8/FPS*.7)+ROLL)); c.rotation_euler=q
     c.data.dof.focus_distance=(tgt-p).length
     c.keyframe_insert('location',frame=f+1); c.keyframe_insert('rotation_euler',frame=f+1)

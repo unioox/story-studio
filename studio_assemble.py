@@ -22,9 +22,14 @@ ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920'
        f'Style: H,{FONT},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,8,60,60,330,1',
        f'Style: W,{FONT},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,4,5,40,40,0,1', '',
        '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
+NUMW = {'null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','zwanzig','dreißig','vierzig','fünfzig','hundert','hundertsten','tausend','million','millionen','euro','kevin'}
+HL = {x.lower() for x in cfg.get('hl', [])} | NUMW; RED = {x.lower() for x in cfg.get('red', [])}
 for k, w in enumerate(W):
     txt = re.sub(r'[„“"–…\[\]]', '', w['text']).strip()
     if not txt: continue
+    key = re.sub(r'[^\wäöüß]', '', txt.lower())
+    col = '{\\c&H303BFF&}' if key in RED else ('{\\c&H00D5FF&}' if (key in HL or key.startswith('hus') or any(c.isdigit() for c in key)) else '')
+    txt = col + txt.upper()
     t0 = w['start']; t1 = max(w['end'], t0 + .18)
     if k+1 < len(W): t1 = min(max(t1, W[k+1]['start']), W[k+1]['start'])
     ass.append(f'Dialogue: 0,{ts(t0)},{ts(t1)},W,,0,0,0,,{{\\pos(540,1180)\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}{txt}')
