@@ -63,6 +63,9 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Passanten: Kenney „Blocky Characters“ (assets/blocky-characters, CC0) über kperson()/person(); Kevin bleibt unser eigenes Modell.
 - Nie Storys/Texte anderer Kanäle kopieren, nur das Format.
 
+## Zusammenarbeit
+- Kleine Fehler, die der Nutzer meldet: einfach beheben und sammeln, NICHT nach jedem Fix ein neues Video rendern und schicken. Neues Video erst, wenn mehrere Fixes drin sind oder der Nutzer es will.
+
 ## Qualitäts-Check vor dem Hochladen (Standbilder ansehen!)
 - Niemand schwebt (Stühle, Dächer, Betten), niemand steckt in Häusern/Zäunen/Objekten.
 - Gesichter zur Kamera, nichts verdeckt die Hauptfigur (clear_near / Kamera räumt Deko).
