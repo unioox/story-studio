@@ -50,6 +50,19 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Untertitel: Wort für Wort, GROSSBUCHSTABEN. Weiß normal; Gelb (#FFD500) für Namen, Zahlen, Pointe und jedes HUSS; Rot (#FF3B30) für Gefahr/Angst/Scheitern. Ca. jedes 5. Wort farbig.
 - Kein Text im 3D-Bild selbst (Schilder leer), alle Texte kommen im Schnitt dazu.
 
+## Was die erfolgreichsten Kanäle machen (gemessen, Dez 2026)
+- Länge: Top-Videos ca. 1:00–2:20 Min. TikTok-Creator-Rewards zahlen NUR für Videos über 1 Minute → Ziel 65–90 s.
+- Erste Sekunde: „In dieser Stadt …“ + eine Regel, die ALLE betrifft. Dann 3–5 lustige Folgen, ein Kind/Kevin bemerkt etwas, Wendung, oft wird der versteckte Grund hinter der Regel aufgedeckt. Die stärksten Storys haben ein Herz (Familie, Opfer, Freundschaft) – nicht nur Gags.
+- Ein riesiges, sofort verständliches Bild (Stadt auf einem Tier, Haus auf Rädern …) – das ist auch das Vorschaubild (ohne Text).
+- Schnitt hart am Anfang fast jedes Satzes (ca. alle 1–2 s), die Kamera steht NIE still, meist langsames Heranfahren.
+- Musik: ein einziger Loop, ca. 11 dB unter der Stimme (bei uns: Musik fügt der Nutzer in TikTok hinzu).
+- Untertitel: ein gelbes Wort auf fester Höhe, fette runde Schrift (Poppins Bold o. ä.), ca. 90 px bei 1080 breit.
+- Helle Beleuchtung (unsere alte Stadt war ein Drittel zu dunkel), keine Bewegungsunschärfe.
+- Vor jedem Render: Kontaktbogen (ein Standbild pro Einstellung) ansehen + Kollisionscheck (Kamera nicht in Gebäuden/Bäumen).
+- Gesichter: blinzeln und sprechen synchron zu den Wort-Zeitstempeln der Stimme.
+- Passanten: Kenney „Blocky Characters“ (assets/blocky-characters, CC0) über kperson()/person(); Kevin bleibt unser eigenes Modell.
+- Nie Storys/Texte anderer Kanäle kopieren, nur das Format.
+
 ## Qualitäts-Check vor dem Hochladen (Standbilder ansehen!)
 - Niemand schwebt (Stühle, Dächer, Betten), niemand steckt in Häusern/Zäunen/Objekten.
 - Gesichter zur Kamera, nichts verdeckt die Hauptfigur (clear_near / Kamera räumt Deko).

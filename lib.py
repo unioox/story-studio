@@ -166,7 +166,9 @@ def face_at(e,t):
     var='o'
     ph=(t-e['look'])%e['lgap']
     if t>e['look'] and ph<1.0: var=e['ldir']
-    if e['talk'] and int(t*8)%3==1: var='t'
+    if SPEECH['words']:
+        if (e['talk'] or e['tag']=='held') and mouth_open(t): var='t'
+    elif e['talk'] and int(t*8)%3==1: var='t'
     if (t-e['blink'])%e['bgap']<1.0/FPS and t>=e['blink']: var='b'
     return f'fx_{emo}_{var}.png'
 def face_update(scene,*a):
@@ -175,8 +177,25 @@ def face_update(scene,*a):
     for e in FACEREG:
         n=face_at(e,t)
         if e['cur']!=n: e['node'].image=_fimg(n); e['cur']=n
+SPEECH={'t0':0.0,'words':[]}
+def speech_at(t):
+    T=SPEECH['t0']+t
+    for i,w in enumerate(SPEECH['words']):
+        if w['start']<=T<w['end']+.04: return i,w,T-w['start']
+    return None,None,0
+def _ishuss(w): return w is not None and w['text'].strip(' .,!?:;"').lower().startswith('hus')
+def mouth_open(t):
+    i,w,on=speech_at(t)
+    if w is None: return False
+    if _ishuss(w): return on<.16
+    return (on*9.0)%1.0<.55
 def body_update(t):
     S=math.sin
+    wi,wcur,won=speech_at(t); mopen=mouth_open(t); huss=_ishuss(wcur)
+    def _alive(P):
+        try: P['root'].name; return True
+        except ReferenceError: return False
+    PEOPLE[:]=[P for P in PEOPLE if _alive(P)]
     for P in PEOPLE:
         r=P['root']; ob=[r]+P['arms']+P['legs']+[P['hd']]
         if P['base'] is None: P['base']=[(o.location.copy(),o.rotation_euler.copy()) for o in ob]
@@ -209,6 +228,19 @@ def body_update(t):
             for o,k in ((lL,1),(lR,-1),(aL,-1),(aR,1)): o.rotation_euler.x+=R(32)*k*S(t*8+ph)
             tc=float(os.environ.get('NFR',48))/FPS/2; rz=r.rotation_euler.z; sp=P.get('speed',4.0)
             r.location.x+=math.sin(rz)*sp*(t-tc); r.location.y+=-math.cos(rz)*sp*(t-tc); r.location.z+=.15*abs(S(t*8+ph))
+        talker=P.get('talk') or P.get('tag')=='held'
+        if 'mouth' in P: P['mouth'].scale.z=1.0 if (talker and mopen) else .05
+        if talker and wcur is not None and m in ('idle','talk','wave'):
+            if huss:   # HUSS! beide Arme hoch, Huepfer
+                k=S(math.pi*min(1.0,won/.26)); aL.rotation_euler.x+=R(-140)*k; aR.rotation_euler.x+=R(-140)*k
+                r.location.z+=.7*k; hd.rotation_euler.x+=R(-10)*k
+            else:      # Geste auf jedes Wort (abwechselnd links/rechts), Nicken
+                imp=math.exp(-won*4.5); arm_=aR if wi%2==0 else aL
+                arm_.rotation_euler.x+=R(-60)*imp*(1 if wi%3 else 1.4); arm_.rotation_euler.y+=R(15)*imp*(1 if arm_ is aR else -1)
+                hd.rotation_euler.x+=R(9)*imp; r.location.z+=.12*imp*(wi%4==0)
+        elif m=='idle' and not talker:   # Passanten lebendiger: Gewicht verlagern, umschauen, ab und zu gestikulieren
+            ph=P['ph']; r.rotation_euler.z+=R(6)*S(t*.8+ph); r.location.z+=.05*abs(S(t*2.2+ph))
+            g=max(0.0,S(t*1.3+ph*3))**8; aR.rotation_euler.x+=R(-70)*g; hd.rotation_euler.z+=R(18)*S(t*.9+ph)
     for (rp,P,anchor) in ROPES:
         r=P; M=Matrix.LocRotScale(r.location,r.rotation_euler,r.scale)
         if r.parent: M=r.parent.matrix_world@M
@@ -219,7 +251,59 @@ def face_handler():
     for h in list(H):
         if getattr(h,'__name__','')=='face_update': H.remove(h)
     H.append(face_update)
+
+# ---------- Kenney "Blocky Characters" als Passanten (CC0) ----------
+KCH_DIR=None
+KCH_NORMAL=list('abcefijkmnq')          # normale Stadtbewohner
+KCH_FUN=list('dghloprk')                # Roboter, Zombie, Pirat ... (nur fuer Spass)
+KSTASH={}
+USE_KCH=os.environ.get('KCH','1')!='0'
+def _kch_proto(ch):
+    if ch in KSTASH: return KSTASH[ch]
+    f=None
+    for base in (A+'blocky-characters/Models/GLB format/', D+'/assets/blocky-characters/Models/GLB format/'):
+        if os.path.exists(base+f'character-{ch}.glb'): f=base+f'character-{ch}.glb'; break
+    if not f: KSTASH[ch]=None; return None
+    before=set(bpy.data.objects); bacts=set(bpy.data.actions)
+    bpy.ops.import_scene.gltf(filepath=f)
+    new=[o for o in bpy.data.objects if o not in before]
+    col=bpy.data.collections.get('kstash') or bpy.data.collections.new('kstash')
+    for o in new:
+        o.animation_data_clear()
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+        if o.type=='MESH':
+            for m in o.data.materials:
+                if m and m.use_nodes:
+                    for n in m.node_tree.nodes:
+                        if n.type=='TEX_IMAGE': n.interpolation='Closest'
+                    b=m.node_tree.nodes.get('Principled BSDF')
+                    if b: b.inputs['Roughness'].default_value=.6
+    for a in list(bpy.data.actions):
+        if a not in bacts: bpy.data.actions.remove(a)
+    KSTASH[ch]=[o for o in new if o.parent is None][0]
+    return KSTASH[ch]
+def _kcopy(o,parent,M):
+    c=o.copy(); bpy.context.scene.collection.objects.link(c); c.parent=parent; c.rotation_mode='XYZ'; M[o.name.split('.')[0]]=c
+    for ch in o.children: _kcopy(ch,c,M)
+    return c
+_MOUTH=None
+def kperson(loc,rotz=0,ch=None,s=1,arm=(0,0),legs=(0,0),tag='',talk=False,parent=None,mode='idle'):
+    ch=ch or random.choice(KCH_NORMAL); pr=_kch_proto(ch)
+    if pr is None: return None
+    global _MOUTH
+    if _MOUTH is None: _MOUTH=mat('#3a1418',.6)
+    root=empty(loc,(0,0,rotz),parent); root.scale=(s,s,s)
+    M={}; top=_kcopy(pr,root,M); top.location=(0,0,0); top.scale=(1.9,1.9,1.9)
+    aL,aR=M['arm-right'],M['arm-left']; lL,lR=M['leg-right'],M['leg-left']; hd=M['head']
+    aL.rotation_euler.x=R(arm[0]); aR.rotation_euler.x=R(arm[1]); lL.rotation_euler.x=R(legs[0]); lR.rotation_euler.x=R(legs[1])
+    mo=box((.22,.02,.1),(0,-.408,.2),_MOUTH,bev=.02,parent=hd); mo.scale.z=.05
+    PEOPLE.append(dict(root=root,arms=[aL,aR],legs=[lL,lR],hd=hd,mode=mode,ph=random.random()*6.28,base=None,tag=tag or 'crowd',talk=talk,mouth=mo,kch=ch))
+    return root
 def person(loc,rotz=0,shirt=None,pants=None,face=None,hair=None,hat=None,skin=None,arm=(0,0),mustache=False,pony=False,hold=None,s=1,legs=(0,0),hold_obj=None,tag="",talk=False,parent=None,mode='idle'):
+    if USE_KCH and not (shirt or hat or mustache or pony or hold or hold_obj or (face and str(face).endswith('.png')) or tag=='held' or pants or hair or skin):
+        k=kperson(loc,rotz,s=s,arm=arm,legs=legs,tag=tag,talk=talk,parent=parent,mode=mode)
+        if k: return k
     if not shirt: shirt=random.choice(SH)
     root=empty(loc,(0,0,rotz),parent); root.scale=(s,s,s)
     sk=mat(skin or random.choice(SKINS),.55); sh=mat(shirt[1],.75); pa=mat(pants or random.choice(['#3a5a9a','#2a2a30','#5a4a3a','#4a6a8a']),.8); shoe=mat('#f2f2f2',.5)
@@ -258,7 +342,7 @@ def person(loc,rotz=0,shirt=None,pants=None,face=None,hair=None,hat=None,skin=No
     hd=empty((0,0,3.8),(0,0,0),root)
     for o in set(root.children)-before-{hd}:
         o.parent=hd; o.matrix_parent_inverse=Matrix.Translation((0,0,-3.8))
-    PEOPLE.append(dict(root=root,arms=arms,legs=legl,hd=hd,mode=mode,ph=random.random()*6.28,base=None))
+    PEOPLE.append(dict(root=root,arms=arms,legs=legl,hd=hd,mode=mode,ph=random.random()*6.28,base=None,tag=tag or 'p',talk=talk))
     return root
 def crowd(n,xr,yr,rot=(-35,35),faces=None,**kw):
     out=[]; tg=kw.pop('tag','crowd')

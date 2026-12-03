@@ -60,6 +60,14 @@ ROLL=float(os.environ.get('ROLL',0))
 # Gesichter-Zeitplan pro Szene: {tag: [(sekunde, emotion), ...]} – z.B. FTL='{"held":[[0,"neutral"],[1.2,"schock"]]}'
 if os.environ.get('FTLFILE') and not os.environ.get('FTL'): os.environ['FTL']=json.dumps(json.load(open(os.environ['FTLFILE'])).get(ORIG,{}))
 if os.environ.get('FTL'): FACE_TL.update({k:[tuple(x) for x in v] for k,v in json.loads(os.environ['FTL']).items()})
+# Lippen/Gesten synchron zur Stimme: Startzeit dieser Einstellung aus shots.json (OUTD = vX/scN)
+try:
+    _vd=os.path.dirname(OUTD); _b=os.path.basename(OUTD)
+    if os.environ.get('T0'): SPEECH['t0']=float(os.environ['T0'])
+    elif _b.startswith('sc') and _b[2:].isdigit(): SPEECH['t0']=json.load(open(_vd+'/shots.json',encoding='utf-8'))[int(_b[2:])]['t0']
+    SPEECH['words']=json.load(open(os.environ.get('TIMING') or _vd+'/timing.json',encoding='utf-8'))['words']
+    print('SPEECH t0',SPEECH['t0'],len(SPEECH['words']))
+except Exception as ex: print('SPEECH aus',ex)
 face_handler()
 for f in range(N):
     sc.frame_set(f+1); p,tgt=pose(f); c.location=p; q=(tgt-p).to_track_quat('-Z','Y').to_euler()

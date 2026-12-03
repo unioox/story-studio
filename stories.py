@@ -1157,8 +1157,11 @@ def tower(x,y,n,col,lean=0.0,seed=1,face=0):
 def clear_near(pts,r=7):
     """räumt Deko (Bänke, Schirme, Bäume, Passanten ...) rund um Kamera und Figuren weg"""
     keep={'tower','rain','hut'}
+    ks=bpy.data.collections.get('kstash'); ks=set(ks.all_objects) if ks else set()
     for o in list(bpy.data.objects):
-        if o.parent is not None or o.type in ('CAMERA','LIGHT') or o.name.split('.')[0] in keep: continue
+        try:
+            if o.parent is not None or o.type in ('CAMERA','LIGHT') or o.name.split('.')[0] in keep or o in ks: continue
+        except ReferenceError: continue
         if o.instance_type=='COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('roadroad'): continue
         if o.location.z>30: continue
         for (x,y) in pts:
@@ -1403,6 +1406,11 @@ elif SHOT=='L12':  # Kevin schlaeft, Buergermeister traegt Zeitungen aus
     p=kevin((-15.5,46,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-13,44,9),4)
     p_=person((-6,52,.3),R(180),**MAYOR,face='traurig',mode='go',arm=(-40,0)); PEOPLE[-1]['speed']=2.5
     cam((-5,36,11),(-15.5,47,3),lens=26,fst=6)
+elif SHOT=='KT':  # Test: Lippen + Gesten + Kenney-Figuren
+    sunny_town(); clear_near([(-2,40),(4,42)],8)
+    kevin((-2,40,.3),R(-15),face='froh')
+    kperson((4.5,42,.3),R(30),ch='q',talk=True); kperson((8,45,.3),R(20),ch='e')
+    cam((1.5,27,5.2),(2,41.5,4.4),lens=30,fst=3)
 
 if SHOT[0] in 'GHI': tex_handler()
 render(OUT,samples=int(os.environ.get('SAMPLES','28')),pct=int(os.environ.get('PCT','50')))
