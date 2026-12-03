@@ -871,6 +871,7 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
         for yy in range(int(y0),int(y1)):
             if yy%1==0: B.add((.15,.35,1.8),(s_*(ROADW/2+14.5),yy+.5,.9),w)
         B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,1.25),w); B.add((.12,y1-y0,.2),(s_*(ROADW/2+14.5),(y0+y1)/2,.55),w); B.build('fence')
+    street_details(0,y0,y1)
     hills(); clouds(140,n=24,spread=400,center=(0,300))
     for o in bpy.data.objects:
         if o.type=='MESH' and o.location.z>100: o.visible_shadow=False
@@ -917,7 +918,13 @@ class Batch:
             for f in {f for v in r['verts'] for f in v.link_faces}: f.material_index=mi
         me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
         for m in mats: me.materials.append(m)
-        o=bpy.data.objects.new(name,me); bpy.context.collection.objects.link(o); return o
+        o=bpy.data.objects.new(name,me); bpy.context.collection.objects.link(o)
+        if name in ('house','tower','fence','trunk'):
+            m=o.modifiers.new('rund','BEVEL'); m.width=.09 if name!='fence' else .04; m.segments=2; m.limit_method='ANGLE'
+            me.shade_smooth() if hasattr(me,'shade_smooth') else None
+            try: o.modifiers.new('normals','WEIGHTED_NORMAL').keep_sharp=True
+            except Exception: pass
+        return o
 def tower(x,y,n,col,lean=0.0,seed=1,face=0):
     """wackeliger Huss-Turm: n Stockwerke, jedes leicht versetzt (ein einziges Objekt)"""
     rr=random.Random(seed); w=9.0; win=kmat('#ffcf7a',.3,emit=3.5); dk=kmat('#3a3040',.6); body=kmat(col,.65); trim=kmat('#f4ece0',.6)
@@ -998,6 +1005,7 @@ def town_k(lean=0.0,hut_extra=0,skip_hut=False):
             for yy in range(-50,320,14):
                 round_tree(s_*(ROADW/2+12.5),yy,.8,seed=int(yy*3+s_))
                 for f in range(2): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','plant_bush']),(s_*(ROADW/2+10.5),yy+random.uniform(3,10),0),random.uniform(0,6),s=.3)
+        street_details(0,-60,330)
         hills(); clouds(160,n=26,spread=420,center=(0,250))
         for o in bpy.data.objects:
             if o.type=='MESH' and o.location.z>120: o.visible_shadow=False
