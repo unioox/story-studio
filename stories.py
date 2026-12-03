@@ -870,7 +870,7 @@ def cloudmat():
     """rein weisse Wolke: leuchtet selbst, nimmt kein gruenes Licht vom Boden an"""
     if 'cloud' in _KM: return _KM['cloud']
     m=bpy.data.materials.new('cloud'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value=(1,1,1,1); b.inputs['Emission Color'].default_value=(1,1,1,1); b.inputs['Emission Strength'].default_value=2.2
+    b.inputs['Base Color'].default_value=(.05,.05,.05,1); b.inputs['Emission Color'].default_value=(1,1,1,1); b.inputs['Emission Strength'].default_value=3.2
     _KM['cloud']=m; return m
 def sunny_road(y0,y1,cross=()):
     B=Batch(); asph=kmat('#3b3d46',.85); line=kmat('#f4f4f4',.6); curb=kmat('#8d8d97',.7); walk=kmat('#a9a9b3',.85)
