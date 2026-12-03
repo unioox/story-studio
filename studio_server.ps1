@@ -65,7 +65,11 @@ function Jobs-Hash($v) { try { return (Get-FileHash (Join-Path $v.dir 'jobs.txt'
 function Start-Render($name, $fast) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
   $hf = Join-Path $v.dir '.jobs_hash'; $h = Jobs-Hash $v; $old = if (Test-Path $hf) { Get-Content $hf -Raw } else { '' }
-  if ($old.Trim() -ne $h -and $v.have -gt 0) { Msg 'Video wurde geaendert - alte Bilder werden geloescht ...'; Reset-Video $v; $v = Find-Video $name }
+  $stale = $false
+  if ($old) { $stale = ($old.Trim() -ne $h) }
+  else { for ($k = 0; $k -lt $v.jobs.Count; $k++) { if ((FrameCount (Join-Path $v.dir "sc$k")) -gt $v.jobs[$k].N) { $stale = $true } }
+         if (Test-Path (Join-Path $v.dir "sc$($v.jobs.Count)")) { $stale = $true } }
+  if ($stale -and $v.have -gt 0) { Msg 'Video wurde geaendert - alte Bilder werden geloescht ...'; Reset-Video $v; $v = Find-Video $name }
   Set-Content $hf $h -NoNewline
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
   $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
