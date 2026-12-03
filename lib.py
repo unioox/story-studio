@@ -449,13 +449,34 @@ def grade_dusk(scene):
     hs=nt.nodes.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value=1.08; nt.links.new(mx.outputs[0],hs.inputs['Image'])
     gl=nt.nodes.new('CompositorNodeGlare'); gl.glare_type='FOG_GLOW'; gl.threshold=.9; gl.size=7; gl.mix=-.6; nt.links.new(hs.outputs['Image'],gl.inputs['Image'])
     co=nt.nodes.new('CompositorNodeComposite'); nt.links.new(gl.outputs['Image'],co.inputs['Image'])
+def use_eevee(scene,samples=None):
+    """Eevee (Next) in hoher Qualitaet: weiche Schatten, Raytracing, viele Durchgaenge"""
+    scene.render.engine='BLENDER_EEVEE_NEXT'; e=scene.eevee
+    e.taa_render_samples=int(samples or os.environ.get('EEVEE_SAMP',64))
+    for k,v in (('use_shadows',True),('shadow_ray_count',3),('shadow_step_count',12),('use_raytracing',True),('ray_tracing_method','SCREEN'),
+                ('use_gtao',True),('gtao_distance',2.0),('use_shadow_jitter_viewport',True),('volumetric_tile_size','4'),('use_bloom',False)):
+        try: setattr(e,k,v)
+        except Exception: pass
+    try: e.ray_tracing_options.resolution_scale='1'; e.ray_tracing_options.use_denoise=True; e.fast_gi_method='GLOBAL_ILLUMINATION'; e.use_fast_gi=True
+    except Exception: pass
+    # Eevee rechnet indirektes Licht schwaecher -> Belichtung/Farbe angleichen
+    scene['eevee_gain']=1
+    if scene.world and scene.world.node_tree:
+        for n in scene.world.node_tree.nodes:
+            if n.type=='BACKGROUND' and n.inputs['Strength'].default_value<2: n.inputs['Strength'].default_value*=1.8
+    for o in bpy.data.objects:
+        if o.type=='LIGHT':
+            try: o.data.shadow_soft_size=max(o.data.shadow_soft_size,.25); o.data.use_shadow_jitter=True
+            except Exception: pass
 def render(out,samples=32,pct=50):
     grade(sc)
     clear_cam()
     if FACEREG or PEOPLE: sc.frame_current=int(float(os.environ.get('STILL_T',2.5))*FPS)+1; face_update(sc)
     sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=samples; sc.cycles.use_denoising=True; sc.cycles.max_bounces=4
+    if os.environ.get('ENGINE','').upper()=='EEVEE': use_eevee(sc,32)
     sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=pct
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'
     if NIGHT: sc.view_settings.exposure=.4
     if MOOD=='sunny' and not NIGHT: sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
+    if os.environ.get('ENGINE','').upper()=='EEVEE': sc.view_settings.exposure+=.9
     os.makedirs(os.path.dirname(out),exist_ok=True); sc.render.filepath=out; bpy.ops.render.render(write_still=True); print('RENDER OK',out)

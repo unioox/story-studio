@@ -66,10 +66,12 @@ if os.environ.get('GPU'):
     for d in pr.devices: d.use=(d.type!='CPU')
     sc.cycles.device='GPU'
 sc.cycles.device=sc.cycles.device; sc.cycles.samples=int(os.environ.get('SAMP',10)); sc.cycles.use_denoising=True; sc.cycles.max_bounces=3; sc.render.use_persistent_data=True
+if os.environ.get('ENGINE','').upper()=='EEVEE': use_eevee(sc)
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(os.environ.get('PCT',67))
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'; grade(sc)
 if NIGHT: sc.view_settings.exposure=.4
 if os.environ.get('MOOD')=='sunny' and not NIGHT: sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
+if os.environ.get('ENGINE','').upper()=='EEVEE': sc.view_settings.exposure+=.9
 os.makedirs(OUTD,exist_ok=True); sc.render.filepath=OUTD+'/f_'; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=92
 sc.render.use_overwrite=False   # nach Abbruch: fertige Frames überspringen
 bpy.ops.render.render(animation=True); print('ANIM OK',ORIG,N)

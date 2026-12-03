@@ -50,10 +50,10 @@ function Blender-Path { if (Test-Path 'C:\blender-4.2\blender.exe') { return 'C:
   foreach ($b in (Join-Path $R 'blender'), (Join-Path $TOOLS 'blender')) { $d = Get-ChildItem $b -Directory -Filter 'blender-4.2*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\blender.exe")) { return "$($d.FullName)\blender.exe" } }; return $null }
 function FF-Path { $f = Get-ChildItem $TOOLS -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { return $f.FullName }; return $null }
 function Zeit($s) { if ($s -lt 0) { return '' }; $t = [TimeSpan]::FromSeconds([math]::Round($s)); if ($t.TotalHours -ge 1) { return '{0} Std {1} Min' -f [int][math]::Floor($t.TotalHours), $t.Minutes }; if ($t.TotalMinutes -ge 1) { return '{0} Min' -f $t.Minutes }; return '{0} s' -f $t.Seconds }
-function Start-Render($name) {
+function Start-Render($name, $fast) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
-  $script:J = @{ v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
+  $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
   $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; Step
 }
 function Step {
@@ -77,7 +77,7 @@ function Next-Scene {
   if ($j.i -ge $v.jobs.Count) { $j.phase = 'assemble'; Assemble; return }
   $s = $v.jobs[$j.i]; $out = Join-Path $v.dir "sc$($j.i)"; New-Item -ItemType Directory -Force $out | Out-Null
   $env:RBX = $R; $env:FPS = '24'; $env:SHAKE = '0'; $env:MOOD = $v.mood; $env:SAMP = '16'; $env:PCT = '67'; $env:FTLFILE = Join-Path $v.dir 'ftl.json'
-  $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]
+  $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'
   $j.log = Join-Path $v.dir "log$($j.i).txt"; $j.t0 = Get-Date; $S.phase = 'Rendern'
   $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '-P', "`"$R\anim.py`"" -RedirectStandardOutput $j.log -RedirectStandardError "$($j.log).err" -WindowStyle Hidden -PassThru; $j.phase = 'scene'
 }
@@ -128,7 +128,7 @@ while ($L.IsListening) {
       '/' { Send $ctx ([IO.File]::ReadAllText((Join-Path $R 'studio.html'), [Text.Encoding]::UTF8)) 'text/html; charset=utf-8' }
       '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
       '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
-      '/api/render' { Start-Render $q['v']; Send $ctx '{"ok":true}' }
+      '/api/render' { Start-Render $q['v'] ($q['fast'] -eq '1'); Send $ctx '{"ok":true}' }
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/sync' { if (-not $script:J) { Do-Sync }; Send $ctx '{"ok":true}' }
       '/api/open' { $v = Find-Video $q['v']; if ($v -and (Test-Path $v.mp4)) { Start-Process $v.mp4 }; Send $ctx '{"ok":true}' }

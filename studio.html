@@ -50,6 +50,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
 .go{font-size:22px;padding:18px 34px;border-radius:18px;color:#08130c;background:linear-gradient(135deg,#3cf08f,#1fb766);border:0;box-shadow:0 10px 30px rgba(47,210,122,.35)}
 .go:hover{background:linear-gradient(135deg,#5bffa5,#22c46f)}
 .stop{color:#fff;background:rgba(255,90,106,.18);border-color:rgba(255,90,106,.45)}
+.fast{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--gold);cursor:pointer}.fast input{width:18px;height:18px;accent-color:#ffc83d}
 .copy{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .copy .row{display:flex;gap:10px;align-items:flex-start}
 .copy p{flex:1;font-size:15px;line-height:1.45;font-weight:700;white-space:pre-wrap}
@@ -85,6 +86,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
       <div class="rinfo"><b id="rhead">Bereit</b><div id="rsub"></div></div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn go" id="go" onclick="render()">▶ RENDERN</button>
+        <label class="fast"><input type="checkbox" id="fast"> ⚡ Schnell (Eevee)</label>
         <div style="display:flex;gap:8px"><button class="btn stop" id="stop" onclick="api('stop')" style="flex:1">■ Stopp</button><button class="btn" id="open" onclick="api('open',sel)" style="flex:1">▶ Ansehen</button></div>
       </div>
     </div>
@@ -105,7 +107,7 @@ try{sel=localStorage.getItem('sel')}catch(e){}
 const $=id=>document.getElementById(id);
 const BAD={neu:'NEU',halb:'HALB FERTIG',bilder:'BILDER FERTIG',fertig:'FERTIG ✓'};
 async function api(a,v){await fetch('/api/'+a+(v?'?v='+encodeURIComponent(v):'')).catch(()=>{});setTimeout(loadVideos,400)}
-function render(){if(sel){api('render',sel);$('s2').classList.add('on')}}
+function render(){if(!sel)return;try{localStorage.setItem('fast',$('fast').checked?'1':'0')}catch(e){};fetch('/api/render?v='+encodeURIComponent(sel)+($('fast').checked?'&fast=1':'')).then(()=>setTimeout(loadVideos,400));$('s2').classList.add('on')}
 async function loadVideos(){try{const r=await (await fetch('/api/videos')).json();V=r.videos||[];$('where').textContent='Speicherort: '+r.where;
  if(!V.find(v=>v.name===sel))sel=V.length?V[0].name:null;drawList();drawSel()}catch(e){}}
 function drawList(){$('list').innerHTML=V.map(v=>`<div class="vid ${v.name===sel?'sel':''}" onclick="pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}"><div style="min-width:0;flex:1"><b>${v.title}</b><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div><small>${v.have} / ${v.total} Bilder</small></div></div>`).join('')||'<div style="padding:14px;color:var(--dim)">Noch keine Videos.</div>'}
@@ -129,5 +131,6 @@ async function poll(){try{ST=await (await fetch('/api/state')).json()}catch(e){S
  if(ST.done&&!T.done){T.done=1;loadVideos()} if(!ST.done)T.done=0}
 function cp(k,b){const v=V.find(x=>x.name===sel);if(!v)return;const txt=k==='cap'?v.caption:k==='pin'?v.pin:k==='tags'?v.hashtags:v.caption+'\n\n'+v.hashtags;
  navigator.clipboard.writeText(txt).then(()=>{const o=b.textContent;b.textContent='✓ Kopiert';b.classList.add('ok');$('s3').classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1500)})}
+try{$('fast').checked=localStorage.getItem('fast')==='1'}catch(e){}
 loadVideos();poll();setInterval(poll,1500);setInterval(loadVideos,8000);
 </script></body></html>
