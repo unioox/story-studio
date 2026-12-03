@@ -47,7 +47,7 @@ function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $n = Sync-Online; $z 
 # ---------- Render-Ablauf (Zustandsmaschine, wird regelmaessig angestossen) ----------
 $J = $null
 function Blender-Path { if (Test-Path 'C:\blender-4.2\blender.exe') { return 'C:\blender-4.2\blender.exe' }
-  foreach ($b in (Join-Path $R 'blender'), (Join-Path $TOOLS 'blender')) { $d = Get-ChildItem $b -Directory -Filter 'blender-4.2*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\blender.exe")) { return "$($d.FullName)\blender.exe" } }; return $null }
+  foreach ($b in (Join-Path $R 'blender'), (Join-Path $TOOLS 'blender'), "$env:USERPROFILE\Desktop\Blender_LEER\blender") { $d = Get-ChildItem $b -Directory -Filter 'blender-4.2*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\blender.exe")) { return "$($d.FullName)\blender.exe" } }; return $null }
 function FF-Path { $f = Get-ChildItem $TOOLS -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { return $f.FullName }; return $null }
 function Zeit($s) { if ($s -lt 0) { return '' }; $t = [TimeSpan]::FromSeconds([math]::Round($s)); if ($t.TotalHours -ge 1) { return '{0} Std {1} Min' -f [int][math]::Floor($t.TotalHours), $t.Minutes }; if ($t.TotalMinutes -ge 1) { return '{0} Min' -f $t.Minutes }; return '{0} s' -f $t.Seconds }
 function Start-Render($name, $fast) {
@@ -62,7 +62,9 @@ function Step {
     'start' { $B = Blender-Path; if ($B) { $j.B = $B; $j.phase = 'scene'; Next-Scene } else { Msg 'Blender 4.2 wird einmalig geladen (350 MB) ...'; $S.phase = 'Blender laden'; $dst = Join-Path $TOOLS 'blender'; New-Item -ItemType Directory -Force $dst | Out-Null
         $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$dst\b.zip`" https://download.blender.org/release/Blender4.2/blender-4.2.23-windows-x64.zip && tar.exe -xf `"$dst\b.zip`" -C `"$dst`" && del `"$dst\b.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_blender' } }
     'dl_blender' { if ($j.p.HasExited) { $j.phase = 'start'; Step } }
-    'scene' { if ($j.p.HasExited) {
+    'scene' { if (-not $j.p) { Fail 'Blender laeuft nicht.'; return }
+      if (-not (Test-Path $j.log) -and ((Get-Date) - $j.t0).TotalMinutes -gt 3) { Fail ("Blender startet nicht ({0}). Schick Claude ein Foto." -f $j.B); return }
+      if ($j.p.HasExited) {
         if (Select-String -Path $j.log -Pattern 'ANIM OK' -Quiet) { New-Item -ItemType File -Force (Join-Path $v.dir "sc$($j.i)\done") | Out-Null; $j.i++; $j.g = 0; Next-Scene }
         elseif ($j.g -lt 2) { $j.g++; Next-Scene } else { Fail ("Fehler in Szene {0} - schick Claude die Datei {1}\log{2}.txt" -f ($j.i + 1), $v.name, $j.i) } }
       else { Progress } }
@@ -70,6 +72,11 @@ function Step {
     'assemble' { if ($j.p.HasExited) { if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
+}
+function Run-Hidden($exe, $args2, $log) {
+  # startet ein Programm unsichtbar und schreibt alles in $log (robuster als Start-Process -Redirect...)
+  $line = '/c ""' + $exe + '" ' + $args2 + ' > "' + $log + '" 2>&1"'
+  try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; return $null }
 }
 function Next-Scene {
   $j = $script:J; $v = $j.v
@@ -80,7 +87,8 @@ function Next-Scene {
   $env:SHOT = $s.Shot; $env:NFR = "$($s.N)"; $env:OUTD = $out; $env:GPU = $j.gpus[$j.g]; $env:ENGINE = $(if ($j.fast) { 'EEVEE' } else { '' }); $env:KEVIN = 'a'
   $ee = ReadJson (Join-Path $R 'eevee.json'); foreach ($k in 'EE_SUN', 'EE_FILL', 'EE_WORLD', 'EE_EXP', 'EEVEE_SAMP') { if ($ee -and $ee.$k) { Set-Item "env:$k" "$($ee.$k)" } else { Remove-Item "env:$k" -ErrorAction SilentlyContinue } }
   $j.log = Join-Path $v.dir "log$($j.i).txt"; $j.t0 = Get-Date; $S.phase = 'Rendern'
-  $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '-P', "`"$R\anim.py`"" -RedirectStandardOutput $j.log -RedirectStandardError "$($j.log).err" -WindowStyle Hidden -PassThru; $j.phase = 'scene'
+  $j.p = Run-Hidden $j.B ('-b -P "' + $R + '\anim.py"') $j.log; $j.phase = 'scene'
+  if (-not $j.p) { Fail ("Blender konnte nicht gestartet werden ({0}). Schick Claude ein Foto." -f $j.B) }
 }
 function Assemble {
   $j = $script:J; $v = $j.v; $ff = FF-Path
@@ -88,9 +96,11 @@ function Assemble {
       $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\ff.zip`" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip && tar.exe -xf `"$TOOLS\ff.zip`" -C `"$TOOLS`" && del `"$TOOLS\ff.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_ff'; return }
     Fail 'ffmpeg konnte nicht geladen werden.'; return }
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
-  $j.p = Start-Process -FilePath $j.B -ArgumentList '-b', '--python-exit-code', '1', '-P', "`"$R\studio_assemble.py`"", '--', "`"$($v.dir)`"", "`"$ff`"", "`"$($v.mp4)`"" -RedirectStandardOutput $alog -RedirectStandardError "$alog.err" -WindowStyle Hidden -PassThru; $j.phase = 'assemble'
+  $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $v.mp4 + '"') $alog; $j.phase = 'assemble'
+  if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
 }
 function Progress {
+  if ($S.err) { return }
   $j = $script:J; $v = $j.v; $all = 0; for ($k = 0; $k -lt $v.jobs.Count; $k++) { $all += FrameCount (Join-Path $v.dir "sc$k") }
   $made = $all - $j.start; $el = ((Get-Date) - $j.begin).TotalSeconds; $per = if ($made -gt 2) { $el / $made } else { -1 }
   $S.pct = [math]::Round(100 * $all / [math]::Max(1, $v.total), 1); $S.scene = $j.i + 1; $S.scenes = $v.jobs.Count
