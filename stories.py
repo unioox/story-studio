@@ -814,7 +814,8 @@ PASTEL=['#ff4fa0','#ff8f2e','#2ec4f0','#ffd23c','#6ad655','#9a64ff','#3f74ff','#
 ROOFC=['#c8303c','#2a3f9a','#34343f','#e06a2a','#6a2fb0']; SHUT=['#e0407a','#2f7ee8','#2a9a5a','#8a4ae0','#e8a42a','#ffffff']
 def pastel_house(x,y,rotz=0,seed=1,floors=2,w=12.0,d=10.0,sc=1.35):
     rr=random.Random(seed); B=Batch(); wall=siding(rr.choice(PASTEL)); trim=kmat('#ffffff',.5); roof=kmat(rr.choice(ROOFC),.6); sh=kmat(rr.choice(SHUT),.5)
-    glass=kmat('#8fd0ff',.15); door=kmat(rr.choice(SHUT[:5]),.45); dark=kmat('#3a3036',.7); h=4.4*floors
+    import lib as _L
+    glass=kmat('#ffcf7a',.3,emit=4) if _L.NIGHT else kmat('#8fd0ff',.15); door=kmat(rr.choice(SHUT[:5]),.45); dark=kmat('#3a3036',.7); h=4.4*floors
     B.add((w,d,h),(0,0,h/2),wall)
     for cx in (-1,1):
         for cy in (-1,1): B.add((.45,.45,h),(cx*w/2,cy*d/2,h/2),trim)
@@ -851,8 +852,11 @@ def hills(cy=600,n=7):
     for k in range(n):
         o=ico(1,(random.uniform(-500,500),cy+random.uniform(0,300),-20),kmat(random.choice(['#7ccf4e','#6abf45','#8ad85a']),.9)); o.scale=(random.uniform(150,260),random.uniform(100,160),random.uniform(50,85))
         bpy.ops.object.shade_smooth()
-def sunny_town(y0=-60,y1=260,cross=()):
-    ground(col='#79c84f'); sky('day'); road_y(0,y0,y1,cross)
+def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
+    ground(col='#79c84f'); sky(kind); road_y(0,y0,y1,cross)
+    if kind=='night':
+        for s_ in (-1,1):
+            for yy in range(y0+10,y1,30): lamp(s_*(ROADW/2+6),yy)
     side=kmat('#d9d4cc',.8)
     for s_ in (-1,1):
         box((6,y1-y0,.3),(s_*(ROADW/2+11),(y0+y1)/2,.18),cobble('#cfc8bd',2.2),bev=0)
@@ -1087,6 +1091,87 @@ elif SHOT=='S1':  # Test: Straßenblick wie im Vorbild
 elif SHOT=='S2':  # Test: Drohne über der Straße
     sunny_town(); crowd(10,(-6,6),(20,120),rot=(-180,180),faces=['froh','lachen'])
     cam((0,-40,60),(0,90,0),lens=24,fst=20)
+
+
+# ---------- STORY L: Schlafen kostet Geld ----------
+MAYOR=dict(shirt=SH[3],pants='#1e2030',hat='top',skin='#ffe8d0',mustache=True,tag='mayor')
+def lying(p,z=1.6):  # Person liegt auf dem Ruecken
+    p.rotation_euler=(R(-90),0,p.rotation_euler.z); p.location.z=z
+def gold_bed(x,y,rotz=0):
+    r=empty((x,y,0),(0,0,rotz)); g=kmat('#f2c230',.25); 
+    box((7,11,1.2),(0,0,1.2),g,bev=.2,parent=r); box((6.6,10.4,1.0),(0,0,2.2),kmat('#ffffff',.6),bev=.3,parent=r)
+    box((7.4,1,5),(0,5.6,3),g,bev=.3,parent=r); box((7.4,1,3),(0,-5.6,2),g,bev=.3,parent=r)
+    box((5,2,.8),(0,4,3),kmat('#ffffff',.6),bev=.35,parent=r); box((6.8,6.5,.6),(0,-1.2,2.9),kmat('#c8203a',.6),bev=.25,parent=r)
+    for cx in (-3.5,3.5): ico(.6,(cx,5.6,5.8),g,parent=r)
+    return r
+def zzz(loc,s=3): plane((s,s),loc,(R(90),0,0),imat('l_zzz.png',alpha=True,emit_self=.6))
+def moneybag(x,y,s=1):
+    o=ico(1.3*s,(x,y,1.2*s),kmat('#b08850',.8)); o.scale=(1,1,.9); cyl(.35*s,.8*s,(x,y,2.5*s),kmat('#b08850',.8)); box((1.2*s,.1,1.2*s),(x,y-1.3*s,1.3*s),kmat('#2a8a3a',.5),bev=.05)
+def coin_pile(x,y,r=6,n=900,h=7):
+    base=cyl(.6,.15,(x,y,-50),kmat('#ffc828',.25),v=16)
+    for _ in range(n):
+        a=random.uniform(0,6.28); d=random.uniform(0,1)**.7*r; z=max(0,h*(1-d/r))*random.uniform(.7,1)
+        o=base.copy(); bpy.context.collection.objects.link(o); o.location=(x+d*math.cos(a),y+d*math.sin(a),z+.1); o.rotation_euler=(random.uniform(-.8,.8),random.uniform(-.8,.8),0)
+def alarm_clock(x,y,s=1):
+    r=empty((x,y,0)); c=cyl(3*s,1.6*s,(0,0,4*s),kmat('#e8403a',.4),rot=(R(90),0,0),parent=r)
+    plane((5*s,5*s),(0,-.85*s,4*s),(R(90),0,0),imat('l_uhr.png',emit_self=.3),parent=r)
+    for sx in (-1.8,1.8): ico(1.1*s,(sx*s,0,7.2*s),kmat('#f2c230',.25),parent=r)
+    for sx in (-1.8,1.8): box((.4*s,.4*s,1.6*s),(sx*s,0,.8*s),kmat('#333333',.4),parent=r)
+    return r
+if SHOT=='L1':  # Hook: Schild 1 Stunde Schlaf = 1 Euro
+    sunny_town(); billboard('l_schild.png',(0,60,13),(16,9),0,emit=1.0)
+    for x in (-6,6): cyl(.4,10,(x,60.8,5),kmat('#444450',.4))
+    crowd(8,(-9,9),(40,50),rot=(150,210),faces=['staunen','schock'])
+    cam((3,24,5),(0,60,11),lens=26,fst=8)
+elif SHOT=='L2':  # Buergermeister schlaeft 12 Stunden, reich
+    sunny_town(); clear_near([(-20,40),(-14,34),(-10,30)],10); gold_bed(-19,42,R(90))
+    p=person((-19,42,0),R(90),**MAYOR,face='fx_ruhig_b.png'); lying(p,3.6)
+    for k in range(5): moneybag(-24+k*2.2,35,.9)
+    zzz((-15,40,10),4); cam((-11,34,13),(-19,42,4),lens=26,fst=5)
+elif SHOT=='L3':  # Baecker mit Augenringen
+    sunny_town(); clear_near([(17,37),(12,34),(8,31)],8)
+    person((17,37,.3),R(-110),shirt=('s_baecker.png','#f4f4f0'),hat='bald',face='f_muede.png',arm=(-90,0),hold_obj=lambda a: place('food','loaf-baguette',(0,-.4,-2.0),R(90),s=.45,parent=a))
+    cyl(.62,1.3,(0,0,1.85),kmat('#ffffff',.6),parent=PEOPLE[-1]['hd'])
+    cam((10,31.5,5),(18,38,4.6),lens=34,fst=3)
+elif SHOT=='L4':  # Oma schlaeft beim Stricken auf der Veranda
+    sunny_town(); clear_near([(-20,60),(-14,56),(-10,52)],10)
+    place('fur','loungeChair',(-20,61,0),R(110),s=1.3)
+    oma((-20,61,.9),R(110),face='fx_ruhig_b.png',arm=(-60,-60),legs=(-80,-80)); ico(.6,(-18.8,60.4,3.1),kmat('#e0407a',.7)); zzz((-18,59,8),3)
+    cam((-11,53,5),(-20,61,4),lens=30,fst=3)
+elif SHOT=='L5':  # Kevin: null Euro, bleibt wach
+    sunny_town(); clear_near([(-14,30),(-12,24)],10)
+    kevin((-14,30,.3),R(-10),face='traurig',arm=(-80,0),hold_obj=lambda a: box((1,.4,.7),(0,-.6,-2.2),kmat('#6a4428',.7),bev=.1,parent=a))
+    cam((-12.6,22,4.8),(-14,30,4.2),lens=34,fst=2.5)
+elif SHOT=='L6':  # Nacht: Follow-Aufruf
+    sunny_town(kind='night'); clear_near([(1,22),(0,26),(4,20),(-4,20)],9); kevin((0,30,.3),R(200),face='staunen')
+    area((3,24,8),(0,30,4),900,4,(1,.85,.6)); cam((2.5,19,4),(0,60,8),lens=24,fst=6)
+elif SHOT=='L7':  # Zeitungen austragen
+    sunny_town(kind='night'); clear_near([(-9,40),(-2,30),(-5,35)],9); area((-4,34,8),(-8,40,3),900,4,(1,.85,.6))
+    kevin((-8,40,.3),R(160),face='froh',arm=(-30,-120),mode='walk')
+    for k in range(6): box((.9,.6,.3),(-12-random.uniform(0,4),42+k*1.3,2+random.uniform(0,4)),kmat('#f4f4f0',.6),bev=.05,rot=(random.uniform(0,3),random.uniform(0,3),0))
+    cam((-2,30,4.5),(-9,42,4),lens=28,fst=4)
+elif SHOT=='L8':  # Katze vom Dach retten
+    sunny_town(kind='night'); top=19.2
+    kevin((-34,70,top),R(80),face='froh',arm=(-90,0)); cat((-32.5,69,top+.2),R(90),'#f2a33a')
+    area((-26,64,top+6),(-33,70,top),1200,4,(1,.85,.6)); cam((-25,63,top+3),(-33.5,70,top+2.5),lens=30,fst=4)
+elif SHOT=='L9':  # Wecker reparieren
+    sunny_town(kind='night'); clear_near([(-14,50),(-10,44)],8); alarm_clock(-16,52,1.2)
+    kevin((-11.5,48,.3),R(60),face='froh',arm=(-90,-30),hold_obj=lambda a: box((.3,.3,1.6),(0,-.3,-2.3),kmat('#9aa0a8',.3),bev=.05,parent=a))
+    cam((-6,40,5),(-14,50,5),lens=28,fst=4)
+elif SHOT=='L10':  # Schlafrechnung 2000 Euro
+    sunny_town(); clear_near([(-14,40),(-11,34)],9)
+    person((-14,40,.3),R(-10),**MAYOR,face='schock',arm=(-80,-80))
+    plane((2.0,2.6),(-13.0,38.4,2.6),(R(90),0,R(-8)),imat('l_rechnung.png',emit_self=.4))
+    cam((-12.8,31.5,4.8),(-14,39,4.3),lens=32,fst=2.5)
+elif SHOT=='L11':  # Kevin auf dem Muenzberg
+    sunny_town(); clear_near([(0,60)],14); coin_pile(0,60,9,1400,8)
+    kevin((0,60,8.3),R(-5),face='lachen',arm=(-150,-150),mode='wave'); confetti(0,60,8,24,400,10)
+    cam((2,40,7),(0,60,10),lens=28,fst=6)
+elif SHOT=='L12':  # Kevin schlaeft, Buergermeister traegt Zeitungen aus
+    sunny_town(kind='sunset'); clear_near([(-19,42),(-12,36)],10); gold_bed(-19,42,R(90))
+    p=kevin((-19,42,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-17,40,9),4)
+    person((-9,52,.3),R(200),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
+    cam((-9,32,12),(-16,46,4),lens=26,fst=6)
 
 if SHOT[0] in 'GHI': tex_handler()
 render(OUT,samples=int(os.environ.get('SAMPLES','28')),pct=int(os.environ.get('PCT','50')))

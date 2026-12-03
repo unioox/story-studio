@@ -457,5 +457,5 @@ def render(out,samples=32,pct=50):
     sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=pct
     sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'
     if NIGHT: sc.view_settings.exposure=.4
-    if MOOD=='sunny': sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
+    if MOOD=='sunny' and not NIGHT: sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
     os.makedirs(os.path.dirname(out),exist_ok=True); sc.render.filepath=out; bpy.ops.render.render(write_still=True); print('RENDER OK',out)

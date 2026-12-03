@@ -17,6 +17,7 @@ MOVES.update({'H1':('push',.3),'H1b':('push',.3),'H2':('push',.3),'H2b':('push',
 MOVES.update({'I1':('drone',.45),'I2':('glide',.15),'I3':('glide',.3),'I4':('glide',.35),'I5':('orbit',.35),'I6':('glide',.1),'I7':('glide',.15),'I8':('glide',.2),'I9':('glide',.35),'I10':('glide',.3),'I11':('glide',.25)})
 MOVES.update({'C1':('drone',.3),'C2':('glide',.2),'C3':('glide',.25),'C4':('glide',.2),'C5':('glide',.25),'C6':('glide',.12),'C7':('glide',.25),'C8':('glide',.2),'C9':('glide',.15),'C10':('glide',.3)})
 MOVES.update({'K1':('glide',.25),'K2':('glide',.15),'K3':('glide',.15),'K4':('orbit',.35),'K5':('glide',.2),'K6':('glide',.1),'K7':('crane',.3),'K8':('glide',.2),'K9':('glide',.2),'K10':('crane',.25),'K11':('glide',.15),'K12':('glide',.25),'K13':('glide',.12)})
+MOVES.update({'L1':('glide',.25),'L2':('glide',.15),'L3':('glide',.15),'L4':('glide',.12),'L5':('glide',.15),'L6':('glide',.3),'L7':('glide',.2),'L8':('orbit',.3),'L9':('glide',.15),'L10':('glide',.12),'L11':('crane',.3),'L12':('glide',.2)})
 MOVES.update(json.loads(os.environ.get('MOVES','{}')))
 kind,amt=MOVES.get(ORIG,MOVES.get(BASE,('push',.3)))
 SHAKE=float(os.environ.get('SHAKE',1.0)); D0=dirv.length
@@ -68,7 +69,7 @@ sc.cycles.device=sc.cycles.device; sc.cycles.samples=int(os.environ.get('SAMP',1
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(os.environ.get('PCT',67))
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Punchy'; grade(sc)
 if NIGHT: sc.view_settings.exposure=.4
-if os.environ.get('MOOD')=='sunny': sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
+if os.environ.get('MOOD')=='sunny' and not NIGHT: sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=-2.7
 os.makedirs(OUTD,exist_ok=True); sc.render.filepath=OUTD+'/f_'; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=92
 sc.render.use_overwrite=False   # nach Abbruch: fertige Frames überspringen
 bpy.ops.render.render(animation=True); print('ANIM OK',ORIG,N)
