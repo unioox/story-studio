@@ -36,7 +36,9 @@ function Sync-Online {
   $tmp = Join-Path $env:TEMP 'story-studio-sync'; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $tmp | Out-Null
   & curl.exe -L -s -f -o "$tmp\s.zip" $REPO_ZIP; if ($LASTEXITCODE -ne 0) { return -1 }
   & tar.exe -xf "$tmp\s.zip" -C $tmp; $src = Get-ChildItem $tmp -Directory | Select-Object -First 1; if (-not $src) { return -1 }
-  $before = @((Get-Videos).name); & robocopy.exe $src.FullName $R /E /NFL /NDL /NJH /NJS /NP | Out-Null
+  $before = @((Get-Videos).name); $h0 = (Get-FileHash (Join-Path $R 'studio_server.ps1') -Algorithm MD5).Hash
+  & robocopy.exe $src.FullName $R /E /NFL /NDL /NJH /NJS /NP | Out-Null
+  if ((Get-FileHash (Join-Path $R 'studio_server.ps1') -Algorithm MD5).Hash -ne $h0) { $script:RESTART = $true }
   Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; return @((Get-Videos).name | Where-Object { $before -notcontains $_ }).Count
 }
 $S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
@@ -52,8 +54,19 @@ function Blender-Path { if (Test-Path 'C:\blender-4.2\blender.exe') { return 'C:
   foreach ($b in (Join-Path $R 'blender'), (Join-Path $TOOLS 'blender'), "$env:USERPROFILE\Desktop\Blender_LEER\blender") { $d = Get-ChildItem $b -Directory -Filter 'blender-4.2*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\blender.exe")) { return "$($d.FullName)\blender.exe" } }; return $null }
 function FF-Path { $f = Get-ChildItem $TOOLS -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { return $f.FullName }; return $null }
 function Zeit($s) { if ($s -lt 0) { return '' }; $t = [TimeSpan]::FromSeconds([math]::Round($s)); if ($t.TotalHours -ge 1) { return '{0} Std {1} Min' -f [int][math]::Floor($t.TotalHours), $t.Minutes }; if ($t.TotalMinutes -ge 1) { return '{0} Min' -f $t.Minutes }; return '{0} s' -f $t.Seconds }
+function Reset-Video($v) {
+  Get-ChildItem $v.dir -Directory -Filter 'sc*' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+  Get-ChildItem $v.dir -Filter 'log*.txt*' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+  foreach ($f in 'clips', 'video_raw.mp4', 'subs.ass', 'assemble_log.txt') { Remove-Item (Join-Path $v.dir $f) -Recurse -Force -ErrorAction SilentlyContinue }
+  if (Test-Path $v.mp4) { Remove-Item $v.mp4 -Force -ErrorAction SilentlyContinue }
+  LogIt "RESET $($v.name)"
+}
+function Jobs-Hash($v) { try { return (Get-FileHash (Join-Path $v.dir 'jobs.txt') -Algorithm MD5).Hash } catch { return '' } }
 function Start-Render($name, $fast) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
+  $hf = Join-Path $v.dir '.jobs_hash'; $h = Jobs-Hash $v; $old = if (Test-Path $hf) { Get-Content $hf -Raw } else { '' }
+  if ($old.Trim() -ne $h -and $v.have -gt 0) { Msg 'Video wurde geaendert - alte Bilder werden geloescht ...'; Reset-Video $v; $v = Find-Video $name }
+  Set-Content $hf $h -NoNewline
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
   $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
   $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; LogIt "RENDER $name fast=$fast blender=$(Blender-Path)"; Step
@@ -129,12 +142,13 @@ function Thumb($v, $live = $false) {
   $p = Join-Path $v.dir 'vorschau.jpg'; if (Test-Path $p) { return $p }; return $null
 }
 $lastPing = Get-Date; $lastSync = Get-Date '2000-01-01'
-Open-App
+if ($args -notcontains 'noopen') { Open-App }
 while ($L.IsListening) {
   $task = $L.GetContextAsync()
   while (-not $task.Wait(700)) {
     try { Step } catch { $S.err = "$_"; LogIt ("FEHLER: $_ | " + $_.InvocationInfo.PositionMessage) }
     if (-not $script:J -and ((Get-Date) - $lastSync).TotalMinutes -ge 15) { $lastSync = Get-Date; Do-Sync }
+    if ($script:RESTART -and -not $script:J) { LogIt 'UPDATE: Studio startet neu'; $L.Stop(); Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', "`"$R\studio_server.ps1`"", 'noopen' -WindowStyle Hidden; exit }
     if (-not $script:J -and ((Get-Date) - $lastPing).TotalSeconds -gt 45) { $L.Stop(); break }
   }
   if (-not $L.IsListening) { break }
@@ -146,6 +160,7 @@ while ($L.IsListening) {
       '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
       '/api/render' { Start-Render $q['v'] ($q['fast'] -eq '1'); Send $ctx '{"ok":true}' }
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
+      '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/sync' { if (-not $script:J) { Do-Sync }; Send $ctx '{"ok":true}' }
       '/api/open' { $v = Find-Video $q['v']; if ($v -and (Test-Path $v.mp4)) { Start-Process $v.mp4 }; Send $ctx '{"ok":true}' }
       '/api/folder' { Start-Process explorer.exe $FERTIG; Send $ctx '{"ok":true}' }
