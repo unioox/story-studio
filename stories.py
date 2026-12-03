@@ -1170,8 +1170,9 @@ elif SHOT=='L11':  # Kevin auf dem Muenzberg
 elif SHOT=='L12':  # Kevin schlaeft, Buergermeister traegt Zeitungen aus
     sunny_town(kind='sunset'); clear_near([(-19,42),(-12,36)],10); gold_bed(-19,42,R(90))
     p=kevin((-19,42,0),R(90),face='fx_ruhig_b.png'); lying(p,3.6); zzz((-17,40,9),4)
-    person((-9,52,.3),R(200),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
-    cam((-9,32,12),(-16,46,4),lens=26,fst=6)
+    person((-11,50,.3),R(160),**MAYOR,face='traurig',mode='walk',arm=(-40,0))
+    for k in range(3): box((.9,.6,.3),(-11.8,49.2,2.2+k*.35),kmat('#f4f4f0',.6),bev=.05)
+    cam((-14.5,37,10),(-18,43,3.5),lens=30,fst=5)
 
 if SHOT[0] in 'GHI': tex_handler()
 render(OUT,samples=int(os.environ.get('SAMPLES','28')),pct=int(os.environ.get('PCT','50')))
