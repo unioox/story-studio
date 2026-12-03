@@ -968,7 +968,37 @@ def yard_life(x,y,s_,seed):
     B.build('yard')
 
 
+HILLS=[]
+TREE_PROTOS=[]
+def tree_protos():
+    """4 Musterbaeume als Sammlung -> viele schnelle Kopien"""
+    if TREE_PROTOS: return TREE_PROTOS
+    for i,(shape,cols) in enumerate((('rund',('#5fca3a','#48b02e')),('rund',('#4fb53a','#3e9a2c')),('tanne',('#2f8a3a','#256f30')),('rund',('#7ad24a','#5fb83a')))):
+        c=bpy.data.collections.new(f'baum{i}'); before=set(bpy.data.objects)
+        bark=kmat('#6a4228',.9); g1=kmat(cols[0],.8); g2=kmat(cols[1],.8)
+        if shape=='tanne':
+            cyl(.35,2.0,(0,0,1.0),bark,v=6)
+            for k,(r,z) in enumerate(((2.2,2.6),(1.7,4.2),(1.1,5.6))):
+                bpy.ops.mesh.primitive_cone_add(vertices=6,radius1=r,depth=2.4,location=(0,0,z)); o=bpy.context.object; o.data.materials.append(g1 if k%2 else g2); bpy.ops.object.shade_flat()
+        else:
+            cyl(.3,3.6,(0,0,1.8),bark,v=6)
+            for k in range(4): lp_blob((random.uniform(-.9,.9),random.uniform(-.9,.9),4.2+random.uniform(0,1.6)),random.uniform(1.2,1.7),g1 if k%3 else g2)
+        for o in set(bpy.data.objects)-before:
+            for uc in list(o.users_collection): uc.objects.unlink(o)
+            c.objects.link(o); o.location.x+=0
+        TREE_PROTOS.append(c)
+    return TREE_PROTOS
+def tree_inst(x,y,z=0,sc=1.0):
+    e=bpy.data.objects.new('bauminst',None); e.instance_type='COLLECTION'; e.instance_collection=random.choice(tree_protos())
+    bpy.context.collection.objects.link(e); e.location=(x,y,z); e.scale=(sc,sc,sc); e.rotation_euler=(0,0,random.uniform(0,6)); return e
+def hill_z(x,y):
+    z=0
+    for (hx,hy,rx,ry,h) in HILLS:
+        d=((x-hx)/rx)**2+((y-hy)/ry)**2
+        if d<1: z=max(z,h*math.sqrt(1-d)-h*.35)
+    return z
 def lp_hill(x,y,rx,ry,h,col):
+    HILLS.append((x,y,rx,ry,h))
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(x,y,-h*.35)); o=bpy.context.object
     o.scale=(rx,ry,h); o.data.materials.append(col); bpy.ops.object.shade_flat(); o.visible_shadow=False; return o
 def landscape(y_end=260):
@@ -989,10 +1019,20 @@ def landscape(y_end=260):
         x=-700
         while x<700:
             rx=rr.uniform(*rxr); lp_hill(x,yr+rr.uniform(-30,30),rx,rr.uniform(60,90),rr.uniform(hmin,hmax),kmat(col,.95)); x+=rx*1.1
-    # Waldstuecke auf den vorderen Huegeln
-    for c in range(12):
-        cx=rr.uniform(-450,450); cy=y_end+rr.uniform(120,260)
-        for t in range(rr.randint(5,10)): lp_tree(cx+rr.uniform(-25,25),cy+rr.uniform(-15,15),rr.uniform(2.2,3.2),seed=c*31+t)
+    # viele Baeume: Waldstuecke, Baumreihen an den Feldern, verstreut auf Huegeln
+    for c in range(26):
+        cx=rr.uniform(-520,520); cy=y_end+rr.uniform(150,560)
+        for t in range(rr.randint(10,22)):
+            x=cx+rr.uniform(-35,35); y=cy+rr.uniform(-22,22); tree_inst(x,y,hill_z(x,y)-.5,rr.uniform(2.4,3.6))
+    for j in range(4):
+        fy=y_end+18+j*46
+        for x in range(-280,281,9):
+            if abs(x)<30: continue
+            tree_inst(x+rr.uniform(-2,2),fy+rr.uniform(-1.5,1.5),0,rr.uniform(1.8,2.6))
+    for t in range(260):
+        x=rr.uniform(-650,650); y=y_end+rr.uniform(140,700); tree_inst(x,y,hill_z(x,y)-.5,rr.uniform(2.2,3.8))
+    for s_ in (-1,1):  # Baumreihe hinter den Haeusern
+        for yy in range(-60,int(y_end),7): tree_inst(s_*rr.uniform(48,60),yy+rr.uniform(-2,2),0,rr.uniform(1.6,2.4))
     # Berge ganz hinten mit Schnee
     for m in range(9):
         mx=-800+m*200+rr.uniform(-40,40); my=y_end+900+rr.uniform(-80,80); mh=rr.uniform(220,360)
