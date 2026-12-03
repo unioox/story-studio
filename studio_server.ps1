@@ -110,7 +110,7 @@ function Progress {
 }
 function Fail($t) { $S.err = $t; Msg $t; $S.phase = 'Fehler'; End-Job }
 function End-Job { $script:J = $null; $S.busy = $false }
-function Stop-Job { $j = $script:J; if ($j -and $j.p -and -not $j.p.HasExited) { try { $j.p.Kill() } catch {} }; Msg 'Gestoppt. Beim naechsten Rendern geht es an der Stelle weiter.'; $S.phase = ''; End-Job }
+function Stop-Job { $j = $script:J; if ($j -and $j.p -and -not $j.p.HasExited) { try { & taskkill.exe /T /F /PID $j.p.Id | Out-Null } catch {} }; Msg 'Gestoppt. Beim naechsten Rendern geht es an der Stelle weiter.'; $S.phase = ''; End-Job }
 
 # ---------- HTTP ----------
 function Send($ctx, $body, $type = 'application/json; charset=utf-8', $code = 200) {
