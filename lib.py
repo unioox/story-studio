@@ -178,6 +178,7 @@ def face_update(scene,*a):
         n=face_at(e,t)
         if e['cur']!=n: e['node'].image=_fimg(n); e['cur']=n
 SPEECH={'t0':0.0,'words':[]}
+MOVERS=[]   # (objekt, startpunkt, geschwindigkeit) - fahrende Autos usw.
 def speech_at(t):
     T=SPEECH['t0']+t
     for i,w in enumerate(SPEECH['words']):
@@ -196,6 +197,10 @@ def body_update(t):
         try: P['root'].name; return True
         except ReferenceError: return False
     PEOPLE[:]=[P for P in PEOPLE if _alive(P)]
+    _tc=float(os.environ.get('NFR',48))/FPS/2
+    for M in list(MOVERS):
+        try: M[0].location=M[1]+M[2]*(t-_tc)
+        except ReferenceError: MOVERS.remove(M)
     for P in PEOPLE:
         r=P['root']; ob=[r]+P['arms']+P['legs']+[P['hd']]
         if P['base'] is None: P['base']=[(o.location.copy(),o.rotation_euler.copy()) for o in ob]

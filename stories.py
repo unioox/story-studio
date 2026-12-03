@@ -1081,7 +1081,13 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
     street_life(y0,y1)
     for s_ in (-1,1):
         for h in houses[::2] if s_<0 else houses[1::2]: yard_life(s_*(SUNNY_ROAD+16.5),h+12,s_,int(h*5+s_))
-    for k in range(6): place('car',random.choice(CARS),(random.choice((-4,4)),random.uniform(y0+10,y1-10),0),random.choice((0,R(180))),s=.8)
+    for k in range(7):   # Autos FAHREN (rechts: +Y, links: -Y)
+        lane=random.choice((-4,4)); cy=random.uniform(y0+10,y1-10)
+        c_=place('car',random.choice(CARS),(lane,cy,0),R(180) if lane>0 else 0,s=.8)
+        if kind!='night' or k<3: MOVERS.append((c_,c_.location.copy(),Vector((0,(1 if lane>0 else -1)*random.uniform(7,11),0))))
+    for k in range(16):  # Fussgaenger laufen auf dem Gehweg hin und her
+        sd=random.choice((-1,1)); d_=random.choice((-1,1)); wy=random.uniform(y0+15,min(y1-10,140))
+        if kperson((sd*(SUNNY_ROAD+2.8+random.uniform(-1,1)),wy,.4),0 if d_<0 else R(180),mode='go'): PEOPLE[-1]['speed']=random.uniform(2.0,3.2)
     landscape(y1)
     for k in range(22):
         cx,cy,cz=random.uniform(-300,300),random.uniform(150,500),random.uniform(90,150)

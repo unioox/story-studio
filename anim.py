@@ -78,6 +78,7 @@ FOLLOW=None
 for _P in PEOPLE:
     if _P.get('mode')=='go' and _P.get('tag')=='held': FOLLOW=_P
 _fol0=None
+_MOVOBJ={m[0] for m in MOVERS}
 _lens0=c.data.lens
 _PW=[w['start']-SPEECH['t0'] for w in SPEECH['words'] if (w['text'].strip(' .,!?:;"').lower().startswith('hus') or any(ch.isdigit() for ch in w['text']))]
 def _punch(f):
@@ -104,7 +105,7 @@ for f in range(N):
     c.data.dof.focus_distance=(tgt-p).length
     c.keyframe_insert('location',frame=f+1); c.keyframe_insert('rotation_euler',frame=f+1)
     for o in list(bpy.data.objects):   # nichts darf der Kamerafahrt im Weg stehen
-        if o.instance_type=='COLLECTION' and o.parent is None and (o.location-p).length<9 and not o.instance_collection.name.startswith('roadroad'): bpy.data.objects.remove(o)
+        if o.instance_type=='COLLECTION' and o.parent is None and o not in _MOVOBJ and (o.location-p).length<9 and not o.instance_collection.name.startswith('roadroad'): bpy.data.objects.remove(o)
 if BASE=='A7':  # Lehrer rutscht
     import bpy
 sc.frame_start=1; sc.frame_end=N

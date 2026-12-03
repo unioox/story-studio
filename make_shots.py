@@ -22,7 +22,7 @@ for i, x in enumerate(S):
         if t == fine[-1] and t - merged[-1] < MIND and len(merged) > 1: merged[-1] = t; continue
         merged.append(t)
     for j, (a, b) in enumerate(zip(merged, merged[1:])):
-        v = CYCLE[(i + j) % len(CYCLE)] if j else 0
+        v = [1, 2, 4, 3][(i + j) % 4] if j else 0
         shots.append({'shot': x['shot'], 'var': v, 't0': round(a, 3), 't1': round(b, 3)})
         jobs.append(f"{x['shot']} {round((b-a)*24)+2} {v}")
 open(f'{P}/jobs.txt', 'w').write('\n'.join(jobs) + '\n')
