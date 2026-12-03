@@ -41,6 +41,8 @@ function Sync-Online {
 }
 $S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
 function Msg($t) { $S.msg = $t }
+$LOGF = Join-Path $R 'studio_log.txt'
+function LogIt($t) { try { Add-Content -Path $LOGF -Value ("{0}  {1}" -f (Get-Date -Format 'HH:mm:ss'), $t) -Encoding UTF8 } catch {} }
 function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $n = Sync-Online; $z = Import-Neu
   if ($n -lt 0) { Msg 'Online-Ordner nicht erreichbar - zeige lokale Videos.' } elseif ($n + $z -gt 0) { Msg ("{0} neue(s) Video(s) da!" -f ($n + $z)); $S.newv = $n + $z } else { Msg ("Alles aktuell - zuletzt geprueft {0} Uhr." -f (Get-Date -Format 'HH:mm')) } }
 
@@ -54,7 +56,7 @@ function Start-Render($name, $fast) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
   $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
-  $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; Step
+  $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; LogIt "RENDER $name fast=$fast blender=$(Blender-Path)"; Step
 }
 function Step {
   $j = $script:J; if (-not $j) { return }; $v = $j.v
@@ -76,7 +78,8 @@ function Step {
 function Run-Hidden($exe, $args2, $log) {
   # startet ein Programm unsichtbar und schreibt alles in $log (robuster als Start-Process -Redirect...)
   $line = '/c ""' + $exe + '" ' + $args2 + ' > "' + $log + '" 2>&1"'
-  try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; return $null }
+  LogIt "START: cmd.exe $line"
+  try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; LogIt $S.err; return $null }
 }
 function Next-Scene {
   $j = $script:J; $v = $j.v
@@ -108,7 +111,7 @@ function Progress {
   $S.eta = if ($per -gt 0) { Zeit (($v.total - $all) * $per + 60) } else { '' }; $S.spf = if ($per -gt 0) { '{0:N1}' -f $per } else { '' }
   Msg $(if ($S.cur -eq 0) { "Szene $($S.scene) wird aufgebaut ... " + (Zeit ((Get-Date) - $j.t0).TotalSeconds) } else { "Szene $($S.scene) von $($S.scenes)  -  Bild $($S.cur) von $($S.curN)" })
 }
-function Fail($t) { $S.err = $t; Msg $t; $S.phase = 'Fehler'; End-Job }
+function Fail($t) { if ($S.err) { $t = "$t  (Grund: $($S.err))" }; LogIt "FAIL: $t"; $S.err = $t; Msg $t; $S.phase = 'Fehler'; End-Job }
 function End-Job { $script:J = $null; $S.busy = $false }
 function Stop-Job { $j = $script:J; if ($j -and $j.p -and -not $j.p.HasExited) { try { & taskkill.exe /T /F /PID $j.p.Id | Out-Null } catch {} }; Msg 'Gestoppt. Beim naechsten Rendern geht es an der Stelle weiter.'; $S.phase = ''; End-Job }
 
@@ -128,7 +131,7 @@ Open-App
 while ($L.IsListening) {
   $task = $L.GetContextAsync()
   while (-not $task.Wait(700)) {
-    try { Step } catch { $S.err = "$_" }
+    try { Step } catch { $S.err = "$_"; LogIt ("FEHLER: $_ | " + $_.InvocationInfo.PositionMessage) }
     if (-not $script:J -and ((Get-Date) - $lastSync).TotalMinutes -ge 15) { $lastSync = Get-Date; Do-Sync }
     if (-not $script:J -and ((Get-Date) - $lastPing).TotalSeconds -gt 45) { $L.Stop(); break }
   }
