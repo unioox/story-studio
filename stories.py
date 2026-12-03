@@ -104,7 +104,7 @@ def pizza(loc,parent=None): r=empty(loc,(0,0,random.uniform(0,6)),parent); cyl(1
 def clouds(z,n=40,spread=300,center=(0,0)):
     for i in range(n):
         x=center[0]+random.uniform(-spread,spread); y=center[1]+random.uniform(-spread,spread)
-        for k in range(4): ico(random.uniform(8,16),(x+random.uniform(-14,14),y+random.uniform(-10,10),z+random.uniform(-3,5)),mat('#ffffff',.9))
+        for k in range(4): ico(random.uniform(8,16),(x+random.uniform(-14,14),y+random.uniform(-10,10),z+random.uniform(-3,5)),mat('#ffffff',.9,emit=.9 if MOOD=='sunny' else 0))
 def clear_area(x0,x1,y0,y1,only=None):
     for o in list(bpy.data.objects):
         if o.instance_type=='COLLECTION' and o.parent is None and not o.instance_collection.name.startswith('road') and x0<o.location.x<x1 and y0<o.location.y<y1 and (only is None or o.instance_collection.name.startswith(only)): bpy.data.objects.remove(o)
@@ -1047,7 +1047,7 @@ elif SHOT=='K12':  # Der Sturm: Türme wackeln
     area((0,60,140),(0,60,0),60000,40,(.7,.8,1))
     cam((4,-14,6),(0,80,55),lens=18,fst=12)
 elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
-    sky('day'); town_k(hut_extra=1); clear_near([(-14,64),(-10,57)],9)
+    sky('day'); town_k(hut_extra=1); clear_near([(-14,64),(-10,57),(-22,58),(-22,66)],9)
     person((-22.6,63.6,.3),R(80),**MAX,face='fies',arm=(-30,-30))
     crowd(16,(-21,-9),(68,80),rot=(150,220),faces=['angst','sorge','schock','staunen'])
     oma((-17,67,.3),R(150),face='staunen'); confetti(-16,64,3,20,800,10)
