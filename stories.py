@@ -1031,38 +1031,38 @@ elif SHOT=='K4':  # Oma wohnt über den Wolken
     cam((10,-26,top+10),(0,0,top-4),lens=26,fst=6)
 elif SHOT=='K5':  # Max in der Gartenhütte zwischen den Türmen
     sky('day'); town_k(); clear_near([(-21,62),(-14,58),(-9,55)],8)
-    person((-22.4,63,.3),R(80),**MAX,face='froh',arm=(-10,-10))
+    kevin((-22.4,63,.3),R(80),face='froh',arm=(-10,-10))
     cam((-11,57,4.2),(-24,64.5,6),lens=24,fst=5)
 elif SHOT=='K6':  # Brief vom Bürgermeister
     sky('day'); town_k(); clear_near([(-20,64),(-14,62)],7)
-    person((-22,64,.3),R(85),**MAX,face='schock',arm=(-80,-80))
+    kevin((-22,64,.3),R(85),face='schock',arm=(-80,-80))
     plane((2.0,2.6),(-20.2,61.4,3.6),(R(90),0,R(100)),imat('k_brief.png',emit_self=.5))
     person((-12,76,.3),R(160),shirt=SH[3],pants='#1e2030',hat='top',face='fies',skin='#ffe8d0',mustache=True,mode='walk')
     cam((-12.5,61.5,4.8),(-20.8,63.6,4.2),lens=28,fst=3)
 elif SHOT=='K7':  # Follow-Aufruf: Max schaut an den Türmen hoch
-    sky('day'); town_k(); person((-19,62,.3),R(-70),**MAX,face='boese')
+    sky('day'); town_k(); kevin((-19,62,.3),R(-70),face='boese')
     cam((-23,58,3),(10,74,70),lens=18,fst=10)
 elif SHOT=='K8':  # Huss 1: Rasen mähen
     sky('day'); town_k(); clear_near([(-17,94),(-10,84),(-14,90)],7)
     for k in range(8): box((3,26,.12),(-14-k*3,96,.62),kmat('#5aa83a' if k%2 else '#7ac85a',.85),bev=0)
-    person((-17,94,.3),R(175),**MAX,face='froh',arm=(-50,-50),mode='walk')
+    kevin((-17,94,.3),R(175),face='froh',arm=(-50,-50),mode='walk')
     m=empty((-17,91.2,.3)); box((2.4,1.6,1.0),(0,0,.8),kmat('#e8402a',.4),bev=.15,parent=m); [cyl(.35,.3,(sx,sy,.35),kmat('#222222',.5),rot=(0,R(90),0),parent=m) for sx in (-1.2,1.2) for sy in (-.6,.6)]
     for k in range(14): box((.12,.4,.05),(-17+random.uniform(-2,2),90+random.uniform(-2,1),random.uniform(.8,2.2)),kmat('#7ac85a',.8),bev=0,rot=(random.uniform(0,3),0,random.uniform(0,3)))
     cam((-10,84,4.5),(-18,94,3),lens=26,fst=3.5)
 elif SHOT=='K9':  # Huss 2: Hunde ausführen
-    sky('day'); town_k(); clear_near([(-12,114),(-6,104),(-9,110)],7); person((-12,118,.3),R(178),**MAX,face='lachen',arm=(-60,0),mode='walk')
+    sky('day'); town_k(); clear_near([(-12,114),(-6,104),(-9,110)],7); kevin((-12,118,.3),R(178),face='lachen',arm=(-60,0),mode='walk')
     for i,(dx,col) in enumerate(((-2.5,'#c8925a'),(0,'#f2f2f2'),(2.5,'#5a4a3a'))):
         dog((-12+dx,112-i*.6,.3),R(180),col=col,s=.8); rope((-13.4,116.3,2.4),(-12+dx,110.3-i*.6,1.9),'#d83a3a')
     cam((-6,104,4.5),(-12,116,3),lens=26,fst=4)
 elif SHOT=='K10':  # Huss 3: Omas Einkäufe in den 100. Stock
     sky('day'); town_k(); clear_near([(-17,141),(-10,136),(-4,132)],7); billboard('k_100.png',(-22.1,146,13),(5,3.3),R(90),emit=.9)
-    person((-17,141,.3),R(110),**MAX,face='angst',arm=(-80,-80),mode='walk')
+    kevin((-17,141,.3),R(110),face='angst',arm=(-80,-80),mode='walk')
     for k in range(5): place('fur','cardboardBoxClosed',(-15.6,141,2.6+k*1.05),random.uniform(-.2,.2),s=.9)
     cam((-4,132,4),(-22,146,40),lens=20,fst=8)
 elif SHOT=='K11':  # Sonntag: genau ein Stockwerk, alle lachen
     sky('day'); town_k(hut_extra=1); clear_near([(-12,62),(-6,56),(-3,50)],9)
     crowd(14,(-16,-6),(54,72),rot=(60,120),faces=['lachen','lachen','froh'])
-    person((-22.5,63,.3),R(80),**MAX,face='traurig')
+    kevin((-22.5,63,.3),R(80),face='traurig')
     cam((-3,50,6),(-25,65,7),lens=22,fst=6)
 elif SHOT=='K12':  # Der Sturm: Türme wackeln
     sky('night'); town_k(lean=1.0); rain(0,30,700,30,40)
@@ -1071,7 +1071,7 @@ elif SHOT=='K12':  # Der Sturm: Türme wackeln
     cam((4,-14,6),(0,80,55),lens=18,fst=12)
 elif SHOT=='K13':  # Alle vor meiner Tür – Wer hier wohnen will, muss hussen
     sky('day'); town_k(hut_extra=1); clear_near([(-14,64),(-10,57),(-22,58),(-22,66)],9)
-    person((-22.6,63.6,.3),R(80),**MAX,face='fies',arm=(-30,-30))
+    kevin((-22.6,63.6,.3),R(80),face='fies',arm=(-30,-30))
     crowd(16,(-21,-9),(68,80),rot=(150,220),faces=['angst','sorge','schock','staunen'])
     oma((-17,67,.3),R(150),face='staunen'); confetti(-16,64,3,20,800,10)
     cam((-10,57,5.5),(-24,65,5.5),lens=24,fst=4)
@@ -1086,7 +1086,7 @@ elif SHOT=='PF':  # Profilbild
     kevin((-13.5,30,.3),R(-8),face='lachen',arm=(-10,-155),mode='wave'); confetti(-13.5,30,6,14,250,7)
     cam((-12.9,22.5,5.3),(-13.5,30,4.6),lens=32,fst=2.2)
 elif SHOT=='S1':  # Test: Straßenblick wie im Vorbild
-    sunny_town(); person((-14,30,.3),R(20),**MAX,face='froh',arm=(-20,-150),mode='wave')
+    sunny_town(); kevin((-14,30,.3),R(20),face='froh',arm=(-20,-150),mode='wave')
     cam((-9,16,5),(-16,34,6),lens=26,fst=5)
 elif SHOT=='S2':  # Test: Drohne über der Straße
     sunny_town(); crowd(10,(-6,6),(20,120),rot=(-180,180),faces=['froh','lachen'])
