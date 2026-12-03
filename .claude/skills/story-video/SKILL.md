@@ -57,3 +57,4 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 
 ## Posten
 - Nutzer postet selbst (Handy, Frankfurter Proxy). Beste Zeit 17:30–19:00. KI-Kennzeichnung an.
+- Musik: Videos OHNE eigene Musik rendern. Nutzer legt in TikTok „Numbers – TEMPOREX“ drüber (Originalton 100 %, Musik 20–30 %). Geschützte Songs nie selbst einbauen.
