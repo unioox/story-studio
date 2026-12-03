@@ -810,8 +810,8 @@ def siding(col):
     ramp=nt.nodes.new('ShaderNodeValToRGB'); e=ramp.color_ramp.elements; c=hexc(col); e[0].position=.0; e[0].color=(*[v*.78 for v in c],1); e[1].position=.12; e[1].color=(*c,1)
     nt.links.new(wv.outputs['Fac'],ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.75
     _SM[col]=m; return m
-PASTEL=['#9fd3f7','#f7b8d2','#f8e38e','#b9e8a8','#cbb8f4','#ffc9a3','#f4f1ea','#a8e6df']
-ROOFC=['#d8434a','#4a64d6','#3d3d4c','#e0793a','#8a4ad8']; SHUT=['#e0407a','#2f7ee8','#2a9a5a','#8a4ae0','#e8a42a','#ffffff']
+PASTEL=['#ff4fa0','#ff8f2e','#2ec4f0','#ffd23c','#6ad655','#9a64ff','#3f74ff','#ff5a5a','#22d1b0','#f4f1ea']
+ROOFC=['#c8303c','#2a3f9a','#34343f','#e06a2a','#6a2fb0']; SHUT=['#e0407a','#2f7ee8','#2a9a5a','#8a4ae0','#e8a42a','#ffffff']
 def pastel_house(x,y,rotz=0,seed=1,floors=2,w=12.0,d=10.0,sc=1.35):
     rr=random.Random(seed); B=Batch(); wall=siding(rr.choice(PASTEL)); trim=kmat('#ffffff',.5); roof=kmat(rr.choice(ROOFC),.6); sh=kmat(rr.choice(SHUT),.5)
     glass=kmat('#8fd0ff',.15); door=kmat(rr.choice(SHUT[:5]),.45); dark=kmat('#3a3036',.7); h=4.4*floors
