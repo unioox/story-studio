@@ -979,14 +979,17 @@ def sunny_town(y0=-60,y1=260,cross=(),kind='day'):
             HS=1.65; hx=s_*(SUNNY_ROAD+12+5*HS+3.5); houses.append(yy)
             pastel_house(hx,yy,R(90) if s_<0 else R(-90),seed=int(yy*7+s_*3),sc=HS)
             # Steinweg zur Tuer
-            for k2 in range(5): box((1.3,1.6,.08),(s_*(SUNNY_ROAD+12.6+k2*1.7),yy+random.uniform(-.2,.2),.08),kmat('#c8c0b4',.85),bev=.05)
+            xa=SUNNY_ROAD+5.0; xb=hx*s_-11.5*HS/1.65; Lp=xb-xa
+            box((Lp,2.6,.12),(s_*(xa+Lp/2),yy,.12),cobble('#d6cbbb',3.0),bev=.03)
+            for e in (-1.4,1.4): box((Lp,.25,.18),(s_*(xa+Lp/2),yy+e,.14),kmat('#a89c8c',.8),bev=.03)
+            for e in (-1.7,1.7): box((.35,.35,2.0),(s_*(SUNNY_ROAD+11.8),yy+e,1.0),kmat('#ffffff',.5),bev=.05); ico(.28,(s_*(SUNNY_ROAD+11.8),yy+e,2.15),kmat('#ffffff',.5))
             # Briefkasten am Gehweg
             mb=s_*(SUNNY_ROAD+11.2); cyl(.12,2.4,(mb,yy+2.6,1.2),kmat('#6a4428',.8),v=8); box((.9,1.3,.8),(mb,yy+2.6,2.6),kmat(random.choice(['#e0303a','#2f7ee8','#2a9a5a']),.5),bev=.15)
             # Blumenbeet vor dem Haus
             for f in range(7): place('nat',random.choice(['flower_redA','flower_yellowA','flower_purpleA','flower_redB','flower_yellowB']),(s_*(SUNNY_ROAD+19+random.uniform(0,2.5)),yy+random.uniform(-8,8),0),random.uniform(0,6),s=.32)
             # Baum oder Buesche im Vorgarten
-            if k%2==0: lp_tree(s_*(SUNNY_ROAD+15.5),yy+10,1.35,seed=int(yy*3+s_))
-            else: lp_bush(s_*(SUNNY_ROAD+14.5),yy+9,1.4); lp_bush(s_*(SUNNY_ROAD+16.5),yy+11,1.1)
+            if k%2==0: lp_tree(s_*(SUNNY_ROAD+8.5),yy+8,1.35,seed=int(yy*3+s_))
+            else: lp_bush(s_*(SUNNY_ROAD+8),yy+7,1.4); lp_bush(s_*(SUNNY_ROAD+9.5),yy+9,1.1)
             # Muelltonnen / Fahrrad
             if k%3==0:
                 for t in (0,1.3): box((1.0,1.0,1.6),(s_*(SUNNY_ROAD+13),yy-4+t,.8),kmat(random.choice(['#2a6a3a','#3a4a8a','#5a5a60']),.6),bev=.12)
@@ -1227,6 +1230,8 @@ elif SHOT=='PF':  # Profilbild
     sunny_town(); clear_near([(-14,30),(-12,24),(-12,20)],10)
     kevin((-13.5,30,.3),R(-8),face='lachen',arm=(-10,-155),mode='wave'); confetti(-13.5,30,6,14,250,7)
     cam((-12.9,22.5,5.3),(-13.5,30,4.6),lens=32,fst=2.2)
+elif SHOT=='S3':  # Test: Wege zu den Haustueren
+    sunny_town(); cam((-4,20,7),(-22,40,3),lens=24,fst=12)
 elif SHOT=='S1':  # Test: Straßenblick wie im Vorbild
     sunny_town(); kevin((-14,30,.3),R(20),face='froh',arm=(-20,-150),mode='wave')
     cam((-9,16,5),(-16,34,6),lens=26,fst=5)
