@@ -76,7 +76,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     walker('dad', 50, 17.9, -1, 1.1); walker('ollie', 10, 17.4, -1, 0.9);
   }
   // ---- persistent set pieces
-  X.push(<Fence key="fence" p={LEO_FENCE} len={7} gap={1.1} />, <Church key="church" p={CHURCH} />, <Pond key="pond" p={POND} r={1.35} t={t} splash={n === 'dienstag' ? cl((t - 20.55) / 0.8) : 0} />,
+  X.push(<Fence key="fence" p={LEO_FENCE} len={7} gap={1.1} />, ...(['berge', 'riese', 'hungrig', 'nichts', 'heim', 'nureiner', 'hugo2', 'freunde'].includes(n) ? [] : [<Church key="church" p={CHURCH} />]), <Pond key="pond" p={POND} r={1.35} t={t} splash={n === 'dienstag' ? cl((t - 20.55) / 0.8) : 0} />,
     <Grill key="grill" p={GRILL} t={t} smoke={t < at('wanne') ? 1 : 0} />, <Pool key="pool" p={POOL} w={4.6} d={2.6} />, <RoadSign key="ab" p={[-62.6, 0, 5.2]} ry={Math.PI / 2} text="AUTOBAHN" />,
     <CellarDoor key="cel" p={CELLAR} open={n === 'keller' ? sm((t - at('keller') - 0.2) / 0.3) * (1 - sm((t - at('keller') - 1.4) / 0.3)) : 0} />);
   if (t >= at('wettwerfen') - 0.01 && !giantOn && n !== 'erbsen' && n !== 'hugobm') X.push(<Banner key="ban" p={[11, 6.6, 12.5]} w={9.2} text="WETTWERFEN" sub="HEUTE · GANZE STADT" />);
