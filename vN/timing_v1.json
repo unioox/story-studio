@@ -1,0 +1,1464 @@
+{
+ "scenes": [
+  {
+   "shot": "E1",
+   "t0": 0.0,
+   "t1": 1.551,
+   "text": "In dieser Stadt kauft niemand Haustiere."
+  },
+  {
+   "shot": "E2",
+   "t0": 1.644,
+   "t1": 4.542,
+   "text": "Man wirft Essen. Und was angerannt kommt, gehört dir."
+  },
+  {
+   "shot": "E3",
+   "t0": 4.802,
+   "t1": 6.659,
+   "text": "Je weiter du wirfst, desto besser das Tier."
+  },
+  {
+   "shot": "E4",
+   "t0": 6.826,
+   "t1": 9.186,
+   "text": "Ein Keks über den Zaun? Ein Meerschweinchen."
+  },
+  {
+   "shot": "E5",
+   "t0": 9.446,
+   "t1": 14.313,
+   "text": "Eine Brezel übers Kirchendach? Ein Pinguin. Der fährt jetzt die Brötchen vom Bäcker aus."
+  },
+  {
+   "shot": "E6",
+   "t0": 14.535,
+   "t1": 17.09,
+   "text": "Ein Döner über die Autobahn? Ein Krokodil."
+  },
+  {
+   "shot": "E7",
+   "t0": 17.442,
+   "t1": 21.158,
+   "text": "Meine Oma hat beim Grillfest ein Schnitzel geworfen. Es ist erst am Dienstag gelandet."
+  },
+  {
+   "shot": "E8",
+   "t0": 21.204,
+   "t1": 23.47,
+   "text": "Jetzt wohnt ein Nilpferd in ihrem Gartenteich."
+  },
+  {
+   "shot": "E9",
+   "t0": 23.777,
+   "t1": 27.641,
+   "text": "Und der Bürgermeister? Der hat seine Hochzeitstorte übers Meer geworfen."
+  },
+  {
+   "shot": "E10",
+   "t0": 27.781,
+   "t1": 29.759,
+   "text": "Seitdem schwimmt ein Wal in seinem Pool."
+  },
+  {
+   "shot": "E11",
+   "t0": 29.982,
+   "t1": 32.425,
+   "text": "Ich bin Kevin. Ich hab die schwächsten Arme der Stadt."
+  },
+  {
+   "shot": "E12",
+   "t0": 32.647,
+   "t1": 35.824,
+   "text": "Mein erster Wurf: eine Erbse. Einen Meter weit."
+  },
+  {
+   "shot": "E13",
+   "t0": 35.991,
+   "t1": 39.584,
+   "text": "Gekommen ist... eine Ameise. Sie heißt Hugo."
+  },
+  {
+   "shot": "E14",
+   "t0": 39.751,
+   "t1": 40.838,
+   "text": "Alle haben gelacht."
+  },
+  {
+   "shot": "E15",
+   "t0": 41.433,
+   "t1": 44.34,
+   "text": "Wer wissen will, was beim großen Wettwerfen passiert ist, folgt mir."
+  },
+  {
+   "shot": "E16",
+   "t0": 44.562,
+   "t1": 47.632,
+   "text": "Also hab ich trainiert. Huss, huss, huss. Liegestütze."
+  },
+  {
+   "shot": "E17",
+   "t0": 47.698,
+   "t1": 50.043,
+   "text": "Huss, huss, huss. Omas Wassermelonen schleppen."
+  },
+  {
+   "shot": "E18",
+   "t0": 50.09,
+   "t1": 52.928,
+   "text": "Huss, huss, huss. Den Pinguin tragen, wenn er müde ist."
+  },
+  {
+   "shot": "E19",
+   "t0": 53.021,
+   "t1": 56.996,
+   "text": "Dann kam das große Wettwerfen. Die ganze Stadt warf gleichzeitig ihr bestes Essen."
+  },
+  {
+   "shot": "E20",
+   "t0": 57.089,
+   "t1": 59.235,
+   "text": "Und hinter den Bergen ist etwas aufgewacht."
+  },
+  {
+   "shot": "E21",
+   "t0": 60.702,
+   "t1": 64.406,
+   "text": "Ein Riese. So hungrig, dass er die ganze Stadt aufessen wollte."
+  },
+  {
+   "shot": "E22",
+   "t0": 64.499,
+   "t1": 70.257,
+   "text": "Der Wal ist weggeschwommen. Das Krokodil hat sich im Keller versteckt. Das Nilpferd ist in Omas Badewanne gesprungen."
+  },
+  {
+   "shot": "E23",
+   "t0": 70.378,
+   "t1": 72.968,
+   "text": "Nur einer ist geblieben. Hugo."
+  },
+  {
+   "shot": "E24",
+   "t0": 73.891,
+   "t1": 77.894,
+   "text": "Und Hugo hat seine Freunde geholt. Zehn Millionen Ameisen."
+  },
+  {
+   "shot": "E25",
+   "t0": 78.654,
+   "t1": 82.452,
+   "text": "Sie haben jeden Krümel aus der Stadt getragen. Jede Pommes, jeden Keks, jede Torte."
+  },
+  {
+   "shot": "E26",
+   "t0": 82.545,
+   "t1": 85.36,
+   "text": "Der Riese hat nichts mehr gefunden. Und ist hungrig nach Hause gegangen."
+  },
+  {
+   "shot": "E27",
+   "t0": 86.099,
+   "t1": 89.498,
+   "text": "Seitdem wirft die ganze Stadt nur noch Erbsen. Einen Meter weit."
+  },
+  {
+   "shot": "E28",
+   "t0": 89.665,
+   "t1": 92.36,
+   "text": "Und Hugo? Hugo ist jetzt Bürgermeister."
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.093
+  },
+  {
+   "text": "dieser",
+   "start": 0.121,
+   "end": 0.298
+  },
+  {
+   "text": "Stadt",
+   "start": 0.334,
+   "end": 0.502
+  },
+  {
+   "text": "kauft",
+   "start": 0.53,
+   "end": 0.706
+  },
+  {
+   "text": "niemand",
+   "start": 0.734,
+   "end": 0.957
+  },
+  {
+   "text": "Haustiere.",
+   "start": 1.003,
+   "end": 1.551
+  },
+  {
+   "text": "Man",
+   "start": 1.644,
+   "end": 1.755
+  },
+  {
+   "text": "wirft",
+   "start": 1.793,
+   "end": 1.969
+  },
+  {
+   "text": "Essen.",
+   "start": 2.025,
+   "end": 2.462
+  },
+  {
+   "text": "Und",
+   "start": 2.684,
+   "end": 2.823
+  },
+  {
+   "text": "was",
+   "start": 2.861,
+   "end": 2.982
+  },
+  {
+   "text": "angerannt",
+   "start": 3.046,
+   "end": 3.465
+  },
+  {
+   "text": "kommt,",
+   "start": 3.502,
+   "end": 3.752
+  },
+  {
+   "text": "gehört",
+   "start": 3.79,
+   "end": 4.068
+  },
+  {
+   "text": "dir.",
+   "start": 4.096,
+   "end": 4.542
+  },
+  {
+   "text": "Je",
+   "start": 4.802,
+   "end": 4.894
+  },
+  {
+   "text": "weiter",
+   "start": 4.932,
+   "end": 5.136
+  },
+  {
+   "text": "du",
+   "start": 5.164,
+   "end": 5.22
+  },
+  {
+   "text": "wirfst,",
+   "start": 5.266,
+   "end": 5.526
+  },
+  {
+   "text": "desto",
+   "start": 5.563,
+   "end": 5.768
+  },
+  {
+   "text": "besser",
+   "start": 5.823,
+   "end": 6.037
+  },
+  {
+   "text": "das",
+   "start": 6.074,
+   "end": 6.186
+  },
+  {
+   "text": "Tier.",
+   "start": 6.251,
+   "end": 6.659
+  },
+  {
+   "text": "Ein",
+   "start": 6.826,
+   "end": 6.975
+  },
+  {
+   "text": "Keks",
+   "start": 7.031,
+   "end": 7.226
+  },
+  {
+   "text": "über",
+   "start": 7.273,
+   "end": 7.394
+  },
+  {
+   "text": "den",
+   "start": 7.412,
+   "end": 7.495
+  },
+  {
+   "text": "Zaun?",
+   "start": 7.542,
+   "end": 7.942
+  },
+  {
+   "text": "Ein",
+   "start": 8.136,
+   "end": 8.294
+  },
+  {
+   "text": "Meerschweinchen.",
+   "start": 8.35,
+   "end": 9.186
+  },
+  {
+   "text": "Eine",
+   "start": 9.446,
+   "end": 9.613
+  },
+  {
+   "text": "Brezel",
+   "start": 9.659,
+   "end": 10.013
+  },
+  {
+   "text": "übers",
+   "start": 10.068,
+   "end": 10.254
+  },
+  {
+   "text": "Kirchendach?",
+   "start": 10.31,
+   "end": 10.942
+  },
+  {
+   "text": "Ein",
+   "start": 11.248,
+   "end": 11.378
+  },
+  {
+   "text": "Pinguin.",
+   "start": 11.434,
+   "end": 12.046
+  },
+  {
+   "text": "Der",
+   "start": 12.27,
+   "end": 12.39
+  },
+  {
+   "text": "fährt",
+   "start": 12.436,
+   "end": 12.603
+  },
+  {
+   "text": "jetzt",
+   "start": 12.65,
+   "end": 12.798
+  },
+  {
+   "text": "die",
+   "start": 12.818,
+   "end": 12.882
+  },
+  {
+   "text": "Brötchen",
+   "start": 12.929,
+   "end": 13.291
+  },
+  {
+   "text": "vom",
+   "start": 13.338,
+   "end": 13.458
+  },
+  {
+   "text": "Bäcker",
+   "start": 13.514,
+   "end": 13.774
+  },
+  {
+   "text": "aus.",
+   "start": 13.82,
+   "end": 14.313
+  },
+  {
+   "text": "Ein",
+   "start": 14.535,
+   "end": 14.656
+  },
+  {
+   "text": "Döner",
+   "start": 14.702,
+   "end": 14.954
+  },
+  {
+   "text": "über",
+   "start": 15.0,
+   "end": 15.13
+  },
+  {
+   "text": "die",
+   "start": 15.149,
+   "end": 15.214
+  },
+  {
+   "text": "Autobahn?",
+   "start": 15.25,
+   "end": 15.929
+  },
+  {
+   "text": "Ein",
+   "start": 16.124,
+   "end": 16.235
+  },
+  {
+   "text": "Krokodil.",
+   "start": 16.282,
+   "end": 17.09
+  },
+  {
+   "text": "Meine",
+   "start": 17.442,
+   "end": 17.619
+  },
+  {
+   "text": "Oma",
+   "start": 17.656,
+   "end": 17.889
+  },
+  {
+   "text": "hat",
+   "start": 17.926,
+   "end": 18.018
+  },
+  {
+   "text": "beim",
+   "start": 18.056,
+   "end": 18.186
+  },
+  {
+   "text": "Grillfest",
+   "start": 18.242,
+   "end": 18.697
+  },
+  {
+   "text": "ein",
+   "start": 18.743,
+   "end": 18.818
+  },
+  {
+   "text": "Schnitzel",
+   "start": 18.854,
+   "end": 19.152
+  },
+  {
+   "text": "geworfen.",
+   "start": 19.189,
+   "end": 19.699
+  },
+  {
+   "text": "Es",
+   "start": 19.793,
+   "end": 19.914
+  },
+  {
+   "text": "ist",
+   "start": 19.96,
+   "end": 20.043
+  },
+  {
+   "text": "erst",
+   "start": 20.099,
+   "end": 20.21
+  },
+  {
+   "text": "am",
+   "start": 20.257,
+   "end": 20.313
+  },
+  {
+   "text": "Dienstag",
+   "start": 20.368,
+   "end": 20.684
+  },
+  {
+   "text": "gelandet.",
+   "start": 20.712,
+   "end": 21.158
+  },
+  {
+   "text": "Jetzt",
+   "start": 21.204,
+   "end": 21.399
+  },
+  {
+   "text": "wohnt",
+   "start": 21.418,
+   "end": 21.576
+  },
+  {
+   "text": "ein",
+   "start": 21.622,
+   "end": 21.715
+  },
+  {
+   "text": "Nilpferd",
+   "start": 21.762,
+   "end": 22.263
+  },
+  {
+   "text": "in",
+   "start": 22.31,
+   "end": 22.356
+  },
+  {
+   "text": "ihrem",
+   "start": 22.421,
+   "end": 22.606
+  },
+  {
+   "text": "Gartenteich.",
+   "start": 22.653,
+   "end": 23.47
+  },
+  {
+   "text": "Und",
+   "start": 23.777,
+   "end": 23.907
+  },
+  {
+   "text": "der",
+   "start": 23.935,
+   "end": 24.01
+  },
+  {
+   "text": "Bürgermeister?",
+   "start": 24.066,
+   "end": 25.152
+  },
+  {
+   "text": "Der",
+   "start": 25.375,
+   "end": 25.486
+  },
+  {
+   "text": "hat",
+   "start": 25.514,
+   "end": 25.589
+  },
+  {
+   "text": "seine",
+   "start": 25.616,
+   "end": 25.783
+  },
+  {
+   "text": "Hochzeitstorte",
+   "start": 25.821,
+   "end": 26.554
+  },
+  {
+   "text": "übers",
+   "start": 26.61,
+   "end": 26.778
+  },
+  {
+   "text": "Meer",
+   "start": 26.842,
+   "end": 27.0
+  },
+  {
+   "text": "geworfen.",
+   "start": 27.046,
+   "end": 27.641
+  },
+  {
+   "text": "Seitdem",
+   "start": 27.781,
+   "end": 28.142
+  },
+  {
+   "text": "schwimmt",
+   "start": 28.189,
+   "end": 28.44
+  },
+  {
+   "text": "ein",
+   "start": 28.514,
+   "end": 28.616
+  },
+  {
+   "text": "Wal",
+   "start": 28.672,
+   "end": 28.877
+  },
+  {
+   "text": "in",
+   "start": 28.932,
+   "end": 28.97
+  },
+  {
+   "text": "seinem",
+   "start": 29.016,
+   "end": 29.238
+  },
+  {
+   "text": "Pool.",
+   "start": 29.294,
+   "end": 29.759
+  },
+  {
+   "text": "Ich",
+   "start": 29.982,
+   "end": 30.13
+  },
+  {
+   "text": "bin",
+   "start": 30.186,
+   "end": 30.298
+  },
+  {
+   "text": "Kevin.",
+   "start": 30.354,
+   "end": 30.818
+  },
+  {
+   "text": "Ich",
+   "start": 30.91,
+   "end": 31.031
+  },
+  {
+   "text": "hab",
+   "start": 31.059,
+   "end": 31.142
+  },
+  {
+   "text": "die",
+   "start": 31.189,
+   "end": 31.254
+  },
+  {
+   "text": "schwächsten",
+   "start": 31.282,
+   "end": 31.654
+  },
+  {
+   "text": "Arme",
+   "start": 31.746,
+   "end": 31.914
+  },
+  {
+   "text": "der",
+   "start": 31.942,
+   "end": 32.025
+  },
+  {
+   "text": "Stadt.",
+   "start": 32.071,
+   "end": 32.425
+  },
+  {
+   "text": "Mein",
+   "start": 32.647,
+   "end": 32.786
+  },
+  {
+   "text": "erster",
+   "start": 32.842,
+   "end": 33.074
+  },
+  {
+   "text": "Wurf:",
+   "start": 33.13,
+   "end": 33.594
+  },
+  {
+   "text": "eine",
+   "start": 33.818,
+   "end": 34.05
+  },
+  {
+   "text": "Erbse.",
+   "start": 34.096,
+   "end": 34.607
+  },
+  {
+   "text": "Einen",
+   "start": 34.83,
+   "end": 35.09
+  },
+  {
+   "text": "Meter",
+   "start": 35.137,
+   "end": 35.369
+  },
+  {
+   "text": "weit.",
+   "start": 35.415,
+   "end": 35.824
+  },
+  {
+   "text": "Gekommen",
+   "start": 35.991,
+   "end": 36.334
+  },
+  {
+   "text": "ist...",
+   "start": 36.372,
+   "end": 36.743
+  },
+  {
+   "text": "eine",
+   "start": 37.41,
+   "end": 37.568
+  },
+  {
+   "text": "Ameise.",
+   "start": 37.634,
+   "end": 38.255
+  },
+  {
+   "text": "Sie",
+   "start": 38.609,
+   "end": 38.73
+  },
+  {
+   "text": "heißt",
+   "start": 38.766,
+   "end": 38.97
+  },
+  {
+   "text": "Hugo.",
+   "start": 39.026,
+   "end": 39.584
+  },
+  {
+   "text": "Alle",
+   "start": 39.751,
+   "end": 39.965
+  },
+  {
+   "text": "haben",
+   "start": 40.011,
+   "end": 40.234
+  },
+  {
+   "text": "gelacht.",
+   "start": 40.271,
+   "end": 40.838
+  },
+  {
+   "text": "Wer",
+   "start": 41.433,
+   "end": 41.582
+  },
+  {
+   "text": "wissen",
+   "start": 41.628,
+   "end": 41.842
+  },
+  {
+   "text": "will,",
+   "start": 41.878,
+   "end": 42.037
+  },
+  {
+   "text": "was",
+   "start": 42.055,
+   "end": 42.166
+  },
+  {
+   "text": "beim",
+   "start": 42.222,
+   "end": 42.362
+  },
+  {
+   "text": "großen",
+   "start": 42.408,
+   "end": 42.686
+  },
+  {
+   "text": "Wettwerfen",
+   "start": 42.724,
+   "end": 43.114
+  },
+  {
+   "text": "passiert",
+   "start": 43.151,
+   "end": 43.476
+  },
+  {
+   "text": "ist,",
+   "start": 43.55,
+   "end": 43.68
+  },
+  {
+   "text": "folgt",
+   "start": 43.708,
+   "end": 43.913
+  },
+  {
+   "text": "mir.",
+   "start": 43.978,
+   "end": 44.34
+  },
+  {
+   "text": "Also",
+   "start": 44.562,
+   "end": 44.878
+  },
+  {
+   "text": "hab",
+   "start": 44.925,
+   "end": 45.046
+  },
+  {
+   "text": "ich",
+   "start": 45.083,
+   "end": 45.185
+  },
+  {
+   "text": "trainiert.",
+   "start": 45.241,
+   "end": 45.826
+  },
+  {
+   "text": "Huss,",
+   "start": 45.918,
+   "end": 46.136
+  },
+  {
+   "text": "huss,",
+   "start": 46.159,
+   "end": 46.339
+  },
+  {
+   "text": "huss.",
+   "start": 46.354,
+   "end": 46.638
+  },
+  {
+   "text": "Liegestütze.",
+   "start": 46.898,
+   "end": 47.632
+  },
+  {
+   "text": "Huss,",
+   "start": 47.698,
+   "end": 47.863
+  },
+  {
+   "text": "huss,",
+   "start": 47.884,
+   "end": 48.043
+  },
+  {
+   "text": "huss.",
+   "start": 48.072,
+   "end": 48.418
+  },
+  {
+   "text": "Omas",
+   "start": 48.613,
+   "end": 48.92
+  },
+  {
+   "text": "Wassermelonen",
+   "start": 48.985,
+   "end": 49.57
+  },
+  {
+   "text": "schleppen.",
+   "start": 49.607,
+   "end": 50.043
+  },
+  {
+   "text": "Huss,",
+   "start": 50.09,
+   "end": 50.281
+  },
+  {
+   "text": "huss,",
+   "start": 50.311,
+   "end": 50.479
+  },
+  {
+   "text": "huss.",
+   "start": 50.501,
+   "end": 50.81
+  },
+  {
+   "text": "Den",
+   "start": 50.866,
+   "end": 51.024
+  },
+  {
+   "text": "Pinguin",
+   "start": 51.08,
+   "end": 51.497
+  },
+  {
+   "text": "tragen,",
+   "start": 51.544,
+   "end": 51.916
+  },
+  {
+   "text": "wenn",
+   "start": 51.944,
+   "end": 52.073
+  },
+  {
+   "text": "er",
+   "start": 52.12,
+   "end": 52.166
+  },
+  {
+   "text": "müde",
+   "start": 52.222,
+   "end": 52.528
+  },
+  {
+   "text": "ist.",
+   "start": 52.547,
+   "end": 52.928
+  },
+  {
+   "text": "Dann",
+   "start": 53.021,
+   "end": 53.207
+  },
+  {
+   "text": "kam",
+   "start": 53.253,
+   "end": 53.402
+  },
+  {
+   "text": "das",
+   "start": 53.448,
+   "end": 53.541
+  },
+  {
+   "text": "große",
+   "start": 53.578,
+   "end": 53.848
+  },
+  {
+   "text": "Wettwerfen.",
+   "start": 53.876,
+   "end": 54.507
+  },
+  {
+   "text": "Die",
+   "start": 54.767,
+   "end": 54.86
+  },
+  {
+   "text": "ganze",
+   "start": 54.888,
+   "end": 55.092
+  },
+  {
+   "text": "Stadt",
+   "start": 55.129,
+   "end": 55.315
+  },
+  {
+   "text": "warf",
+   "start": 55.352,
+   "end": 55.5
+  },
+  {
+   "text": "gleichzeitig",
+   "start": 55.547,
+   "end": 56.141
+  },
+  {
+   "text": "ihr",
+   "start": 56.179,
+   "end": 56.262
+  },
+  {
+   "text": "bestes",
+   "start": 56.3,
+   "end": 56.569
+  },
+  {
+   "text": "Essen.",
+   "start": 56.634,
+   "end": 56.996
+  },
+  {
+   "text": "Und",
+   "start": 57.089,
+   "end": 57.2
+  },
+  {
+   "text": "hinter",
+   "start": 57.228,
+   "end": 57.396
+  },
+  {
+   "text": "den",
+   "start": 57.424,
+   "end": 57.525
+  },
+  {
+   "text": "Bergen",
+   "start": 57.581,
+   "end": 57.98
+  },
+  {
+   "text": "ist",
+   "start": 58.055,
+   "end": 58.222
+  },
+  {
+   "text": "etwas",
+   "start": 58.278,
+   "end": 58.492
+  },
+  {
+   "text": "aufgewacht.",
+   "start": 58.556,
+   "end": 59.235
+  },
+  {
+   "text": "Ein",
+   "start": 60.702,
+   "end": 60.841
+  },
+  {
+   "text": "Riese.",
+   "start": 60.906,
+   "end": 61.444
+  },
+  {
+   "text": "So",
+   "start": 62.112,
+   "end": 62.252
+  },
+  {
+   "text": "hungrig,",
+   "start": 62.288,
+   "end": 62.613
+  },
+  {
+   "text": "dass",
+   "start": 62.632,
+   "end": 62.734
+  },
+  {
+   "text": "er",
+   "start": 62.78,
+   "end": 62.818
+  },
+  {
+   "text": "die",
+   "start": 62.846,
+   "end": 62.901
+  },
+  {
+   "text": "ganze",
+   "start": 62.939,
+   "end": 63.171
+  },
+  {
+   "text": "Stadt",
+   "start": 63.208,
+   "end": 63.412
+  },
+  {
+   "text": "aufessen",
+   "start": 63.468,
+   "end": 63.932
+  },
+  {
+   "text": "wollte.",
+   "start": 63.969,
+   "end": 64.406
+  },
+  {
+   "text": "Der",
+   "start": 64.499,
+   "end": 64.62
+  },
+  {
+   "text": "Wal",
+   "start": 64.666,
+   "end": 64.861
+  },
+  {
+   "text": "ist",
+   "start": 64.908,
+   "end": 64.992
+  },
+  {
+   "text": "weggeschwommen.",
+   "start": 65.028,
+   "end": 65.641
+  },
+  {
+   "text": "Das",
+   "start": 65.994,
+   "end": 66.115
+  },
+  {
+   "text": "Krokodil",
+   "start": 66.161,
+   "end": 66.691
+  },
+  {
+   "text": "hat",
+   "start": 66.737,
+   "end": 66.83
+  },
+  {
+   "text": "sich",
+   "start": 66.858,
+   "end": 66.969
+  },
+  {
+   "text": "im",
+   "start": 67.016,
+   "end": 67.053
+  },
+  {
+   "text": "Keller",
+   "start": 67.118,
+   "end": 67.313
+  },
+  {
+   "text": "versteckt.",
+   "start": 67.35,
+   "end": 67.833
+  },
+  {
+   "text": "Das",
+   "start": 68.0,
+   "end": 68.14
+  },
+  {
+   "text": "Nilpferd",
+   "start": 68.196,
+   "end": 68.669
+  },
+  {
+   "text": "ist",
+   "start": 68.707,
+   "end": 68.8
+  },
+  {
+   "text": "in",
+   "start": 68.846,
+   "end": 68.883
+  },
+  {
+   "text": "Omas",
+   "start": 68.948,
+   "end": 69.143
+  },
+  {
+   "text": "Badewanne",
+   "start": 69.208,
+   "end": 69.672
+  },
+  {
+   "text": "gesprungen.",
+   "start": 69.719,
+   "end": 70.257
+  },
+  {
+   "text": "Nur",
+   "start": 70.378,
+   "end": 70.527
+  },
+  {
+   "text": "einer",
+   "start": 70.592,
+   "end": 70.898
+  },
+  {
+   "text": "ist",
+   "start": 70.954,
+   "end": 71.093
+  },
+  {
+   "text": "geblieben.",
+   "start": 71.14,
+   "end": 71.725
+  },
+  {
+   "text": "Hugo.",
+   "start": 72.318,
+   "end": 72.968
+  },
+  {
+   "text": "Und",
+   "start": 73.891,
+   "end": 74.04
+  },
+  {
+   "text": "Hugo",
+   "start": 74.086,
+   "end": 74.439
+  },
+  {
+   "text": "hat",
+   "start": 74.578,
+   "end": 74.68
+  },
+  {
+   "text": "seine",
+   "start": 74.708,
+   "end": 74.884
+  },
+  {
+   "text": "Freunde",
+   "start": 74.932,
+   "end": 75.2
+  },
+  {
+   "text": "geholt.",
+   "start": 75.238,
+   "end": 75.767
+  },
+  {
+   "text": "Zehn",
+   "start": 76.074,
+   "end": 76.343
+  },
+  {
+   "text": "Millionen",
+   "start": 76.399,
+   "end": 76.965
+  },
+  {
+   "text": "Ameisen.",
+   "start": 77.086,
+   "end": 77.894
+  },
+  {
+   "text": "Sie",
+   "start": 78.654,
+   "end": 78.765
+  },
+  {
+   "text": "haben",
+   "start": 78.812,
+   "end": 78.997
+  },
+  {
+   "text": "jeden",
+   "start": 79.044,
+   "end": 79.229
+  },
+  {
+   "text": "Krümel",
+   "start": 79.276,
+   "end": 79.592
+  },
+  {
+   "text": "aus",
+   "start": 79.629,
+   "end": 79.722
+  },
+  {
+   "text": "der",
+   "start": 79.759,
+   "end": 79.833
+  },
+  {
+   "text": "Stadt",
+   "start": 79.861,
+   "end": 80.047
+  },
+  {
+   "text": "getragen.",
+   "start": 80.084,
+   "end": 80.641
+  },
+  {
+   "text": "Jede",
+   "start": 80.734,
+   "end": 80.911
+  },
+  {
+   "text": "Pommes,",
+   "start": 80.948,
+   "end": 81.254
+  },
+  {
+   "text": "jeden",
+   "start": 81.282,
+   "end": 81.449
+  },
+  {
+   "text": "Keks,",
+   "start": 81.505,
+   "end": 81.802
+  },
+  {
+   "text": "jede",
+   "start": 81.821,
+   "end": 81.979
+  },
+  {
+   "text": "Torte.",
+   "start": 82.025,
+   "end": 82.452
+  },
+  {
+   "text": "Der",
+   "start": 82.545,
+   "end": 82.676
+  },
+  {
+   "text": "Riese",
+   "start": 82.712,
+   "end": 82.861
+  },
+  {
+   "text": "hat",
+   "start": 82.889,
+   "end": 82.972
+  },
+  {
+   "text": "nichts",
+   "start": 83.01,
+   "end": 83.159
+  },
+  {
+   "text": "mehr",
+   "start": 83.196,
+   "end": 83.279
+  },
+  {
+   "text": "gefunden.",
+   "start": 83.298,
+   "end": 83.836
+  },
+  {
+   "text": "Und",
+   "start": 84.032,
+   "end": 84.143
+  },
+  {
+   "text": "ist",
+   "start": 84.189,
+   "end": 84.292
+  },
+  {
+   "text": "hungrig",
+   "start": 84.31,
+   "end": 84.561
+  },
+  {
+   "text": "nach",
+   "start": 84.598,
+   "end": 84.691
+  },
+  {
+   "text": "Hause",
+   "start": 84.709,
+   "end": 84.932
+  },
+  {
+   "text": "gegangen.",
+   "start": 84.969,
+   "end": 85.36
+  },
+  {
+   "text": "Seitdem",
+   "start": 86.099,
+   "end": 86.461
+  },
+  {
+   "text": "wirft",
+   "start": 86.508,
+   "end": 86.703
+  },
+  {
+   "text": "die",
+   "start": 86.721,
+   "end": 86.786
+  },
+  {
+   "text": "ganze",
+   "start": 86.832,
+   "end": 87.084
+  },
+  {
+   "text": "Stadt",
+   "start": 87.12,
+   "end": 87.344
+  },
+  {
+   "text": "nur",
+   "start": 87.39,
+   "end": 87.548
+  },
+  {
+   "text": "noch",
+   "start": 87.604,
+   "end": 87.752
+  },
+  {
+   "text": "Erbsen.",
+   "start": 87.845,
+   "end": 88.356
+  },
+  {
+   "text": "Einen",
+   "start": 88.449,
+   "end": 88.746
+  },
+  {
+   "text": "Meter",
+   "start": 88.792,
+   "end": 89.034
+  },
+  {
+   "text": "weit.",
+   "start": 89.09,
+   "end": 89.498
+  },
+  {
+   "text": "Und",
+   "start": 89.665,
+   "end": 89.805
+  },
+  {
+   "text": "Hugo?",
+   "start": 89.86,
+   "end": 90.408
+  },
+  {
+   "text": "Hugo",
+   "start": 90.948,
+   "end": 91.208
+  },
+  {
+   "text": "ist",
+   "start": 91.255,
+   "end": 91.338
+  },
+  {
+   "text": "jetzt",
+   "start": 91.394,
+   "end": 91.524
+  },
+  {
+   "text": "Bürgermeister.",
+   "start": 91.552,
+   "end": 92.36
+  }
+ ]
+}
