@@ -185,7 +185,7 @@ function Kit-Render {
   $env:VIDEO = $k.video; Remove-Item env:REMOTION_LOOK -ErrorAction SilentlyContinue
   $j.log = Join-Path $v.dir 'log0.txt'; $j.t0 = Get-Date; $S.phase = 'Rendern'; $j.i = 0
   LogIt "KIT $($k.video) Bilder $from-$($v.total - 1) gl=$($j.gls[$j.g]) parallel=$($j.conc[$j.g])"
-  $a = '"' + (Kit-Cli) + '" render src/index.ts Video "' + $out + '" --sequence --image-format=jpeg --jpeg-quality=92 --image-sequence-pattern="f_[frame].jpg" --timeout=300000 --concurrency=' + $j.conc[$j.g] + ' --gl=' + $j.gls[$j.g] + ' --frames=' + $from + '-' + ($v.total - 1)
+  $a = '"' + (Kit-Cli) + '" render src/index.ts Video "' + $out + '" --sequence --image-format=jpeg --jpeg-quality=92 --image-sequence-pattern="f_[frame].jpg" --muted --timeout=300000 --concurrency=' + $j.conc[$j.g] + ' --gl=' + $j.gls[$j.g] + ' --frames=' + $from + '-' + ($v.total - 1)
   $j.p = Run-Hidden (Join-Path $j.nd 'node.exe') $a $j.log $KIT; $j.phase = 'k_render'
   if (-not $j.p) { Fail 'Das Programm konnte nicht gestartet werden.' }
 }
