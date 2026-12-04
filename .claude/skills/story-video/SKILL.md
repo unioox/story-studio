@@ -1,6 +1,6 @@
 ---
 name: story-video
-description: Kevin-Huss-Videos (TikTok, 3D-Klötzchen-Look, Blender) planen, bauen und ins Story Studio stellen. Nutzen bei jeder Anfrage nach einem neuen Video, einer Story-Idee, Szenen, Standbildern, Stimme, Look/Details oder wenn ein gerendertes Video verbessert werden soll.
+description: Kevin-Huss-Videos (TikTok, 3D-Klötzchen-Look, Kit = Remotion/three.js, gerendert auf dem PC des Nutzers) planen, bauen und ins Story Studio stellen. Nutzen bei jeder Anfrage nach einem neuen Video, einer Story-Idee, Szenen, Standbildern, Stimme, Look/Details oder wenn ein gerendertes Video verbessert werden soll.
 ---
 
 # Story-Video (Kevin Huss) – feste Regeln
@@ -22,6 +22,49 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 6. Wendung, gern mit Oma / Rollentausch. Am Ende Frage im Bild für Kommentare.
 - Skript erst dem Nutzer zeigen (Tabelle Text | Bild), dann Stimme.
 - video.json: title, mood, hook (`|`=Zeilenumbruch, `*`=gelb), question, caption, **genau 5 Hashtags**, pin, post.
+
+## ★ SO WIRD JETZT GEBAUT (seit Dez 2026) – Kit + PC-Render
+- Szenen-Programm = „animated-shorts-kit“ (Remotion + three.js) in `/home/user/ask-kit/code` (lokales git). Fremder Code: NIE ins öffentliche Repo, nur als `kit.zip` (Ordner `kit/`, ohne node_modules) per Datei an den Nutzer → Ordner NEU im Studio.
+- Ein Video = `src/videos/NN_name/` (timeline.ts, takes.ts, set.tsx, look.ts, solids.ts, stage.ts, mouth.ts, props.tsx …) + Stimme `public/<dir>/voice.mp3`. Vorlage: `06_schlafen`, `07_essen`.
+- Studio-Ordner im Repo `vX/`: `story/` (Kopie von src/videos/NN), `voice.mp3`, `remotion.json` {video, voice, fps}, `jobs.txt` = `KIT <Bilder> 0` (Bilder = ceil(VOICE_END*30)), `video.json`, `timing.json`, `vorschau.jpg`. Ohne jobs.txt ist das Video im Studio unsichtbar.
+- **Gerendert wird auf dem PC des Nutzers** (ca. 5 Min für 35 s, ~12 Min für 90 s). Hier in der Cloud nur wenige Test-Standbilder (2–3 Min pro Bild!): `VIDEO=.. CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node src/engine/tools/stills_local.mjs $PWD src/index.ts Video <out> <frames>`.
+- Ablauf: Story → Stimme → Szenen → Gates (`npx tsx … src/engine/check/gates.ts`) → 1 Testbild pro Szene ansehen → ins Studio pushen → Nutzer rendert und schickt das Video → ich prüfe Bilder per ffmpeg und korrigiere.
+- Engine-Änderungen (src/engine/…) brauchen eine NEUE kit.zip für den Nutzer; reine Story-Änderungen kommen über „Neue Videos holen“.
+- Studio-Render (studio_server.ps1): `--muted` (Stimme macht ffmpeg), `--concurrency=2` (8 Tabs = Timeout beim 1. Bild), `--timeout=300000`, `--gl=angle`.
+
+## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
+**Text & Lesbarkeit**
+- Schilder mit Regel/Zahl mind. **1,7–2 s** zeigen (Kinder müssen lesen können). Nie nur 0,5 s.
+- Hände halten Zettel/Rechnungen nur an den **Rändern**; die wichtige Zahl („2.000 €“) frei und groß.
+- Untertitel: GROSS, Gelb = Namen/Zahlen/Huss, Rot = Gefahr; Wort für Wort.
+**Stimme & Tempo**
+- „Huss, huss, huss“ = **0,16 s pro Huss** (`ask-kit/tools/huss_tighten.py`, `shift` vor dem Rendern).
+- Pausen an großen Momenten (`add_pauses.py`), z. B. 1,3 s vor dem Riesen.
+- Über 1 Minute (Creator Rewards). 2,3–2,8 Wörter/s im Schnitt.
+**Autos**
+- RCar fährt in Richtung **lokal +x**: Fahrt nach +x → `ry=0`, nach −x → `ry=π`, nach +z → `ry=−π/2`, nach −z → `ry=π/2`. Nie quer fahren.
+- Fahrspuren: geparkte Autos stehen bei z≈9.45 (Story) und **z=15.5 (Kit, ferner Rand)** → fahrende Autos NUR auf **z 11.1 und 13.6**. Nie durch Autos/Objekte fahren.
+- Vor Großaufnahmen geparkte Autos aus dem Bild nehmen (sie blocken sonst den Vordergrund).
+**Orte & Kollisionen**
+- Gärten: nur Häuser ohne Auto in der Einfahrt nutzen (`houseInfo()` in suburb.tsx; Kit-Häuser vorne: x −50, −37, −25, −12.4 (Auto!), −0.4, 13.2, 25.2, 37.1, 50 (Auto!)).
+- Kit-Vorgärten haben Zäune: Kamera für Szenen im Garten **höher** (el 20–30°), sonst stehen Zaunlatten vor der Figur.
+- Laternen (z 8/17 bei x ±9, ±20, ±34) und Kirchturm nicht zwischen Kamera und Figur.
+**Kamera**
+- Immer in Bewegung; Hook = Drohnenflug über die Stadt (Horizont sichtbar), Froschperspektive (el −8 bis −14) auf Figuren, keine Whip-Pans, KICK-Zoom max 0.06.
+- Größe `EWS` rahmt das Ziel nur auf 20 % Bildhöhe → Kamera fliegt sehr weit weg. Für Riesen/Landschaft `FS` mit r ≈ 0.45·tan(fov/2)·Entfernung nehmen. Kamera muss innerhalb von ~800 m bleiben (Himmelskuppel r 820, far 1000).
+- Makro (Ameise): Kamera nicht auf Bodenhöhe (el ≥ 14°), sonst schneidet der Boden das Bild ab.
+- Gates müssen PASS sein; Ausnahmen nur mit Begründung in solids.ts.
+**Licht & Look** (Nutzer-Feedback)
+- Tag: tiefere Sonne, wenig Aufhelllicht (dunkle, lange Schatten), Himmelskuppel `SkyDome` (engine/kits/suburb/sky.tsx) in jeder Tag-Straßenszene. Nicht zu hell.
+- Innenräume tagsüber gedämpft und warm (rbxdayin v2), Zusatz-Punktlichter klein halten.
+- Nacht-Look ist gut so (Laternen, Schatten) – nicht ändern.
+- Figuren: Original-Kopfgröße (keine Würfelköpfe). Kevin: rote Cap verkehrt, oranger Hoodie mit K, Jeans. Bürgermeister: Anzug, rote Krawatte, Zylinder, Goldkette. Bäcker mit Augenringen.
+**Technik**
+- swiftshader (Cloud) macht manchmal „Kachel“-Bilder → `tools/tileonly.py` prüfen, betroffene Bilder neu. Auf dem PC (GPU) tritt das nicht auf.
+- Absolute Zeiten im Set/Takes vermeiden → immer relativ zu `R.<shot>` / `at('shot')`, damit Tempo-Änderungen nichts verschieben.
+- Nach jeder Änderung: story/ in vX kopieren, commit + push; dem Nutzer kurz sagen „Neue Videos holen → RENDERN“.
+
+## (ALT) Blender-Weg – nur noch für alte Videos vJ/vK/vL (archiviert)
 
 ## Stimme
 - ElevenLabs „Adam“ (pNInz6obpgDQGcFmaJgB), eleven_multilingual_v2, danach **1,25× (asetrate)** = Standard (`python3 gen_voice.py vX`).
