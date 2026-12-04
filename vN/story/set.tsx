@@ -282,7 +282,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     <Suburb night={false} />
     <SkyDome /><Woods /><Hills /><Clouds />
     {!['wettwerfen', 'alle', 'erbsen', 'hugobm', 'lachen', 'hungrig', 'walweg'].includes(n) && <><RCar p={[13.5, 0, 9.45]} ry={Math.PI} col="#d23b32" /><RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" /></>}
-    {traffic && !['baecker', 'wettwerfen', 'alle', 'erbsen', 'hugobm', 'lachen'].includes(n) && <RCar p={[-40 + 9 * (t % 9), 0, 11.4]} ry={0} col="#f2b632" />}
+    {traffic && !['baecker', 'wettwerfen', 'alle', 'erbsen', 'hugobm', 'lachen'].includes(n) && <RCar p={[-40 + 9 * (t % 9), 0, 11.1]} ry={0} col="#f2b632" />}
     {(n === 'doener' || n === 'kroko') && [0, 1, 2, 3, 4, 5].map((i) => { const dir = i % 2 ? 1 : -1, z = dir * (((t * 22 + i * 37) % 160) - 80); if (n === 'kroko' && z > -6 && z < 16) return null;
       return <RCar key={'ab' + i} p={[-68 + dir * 2.0, 0, z]} ry={dir > 0 ? -Math.PI / 2 : Math.PI / 2} col={['#e0302a', '#2f7ee8', '#f2b632', '#2aa860', '#f4f4f0', '#8a4fd8'][i]} />; })}
     {ppl.map((c, i) => <Roblox key={'p' + i + c.who} c={c} />)}
