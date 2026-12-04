@@ -63,9 +63,14 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Passanten: Kenney „Blocky Characters“ (assets/blocky-characters, CC0) über kperson()/person(); Kevin bleibt unser eigenes Modell.
 - Nie Storys/Texte anderer Kanäle kopieren, nur das Format.
 
+## Stadt-Look (Nutzer-Vorbild verstaendlichoder)
+- Häuser groß, dicht, 1–4 Stockwerke gemischt, verschiedene Dachformen (Walm, Sattel, steil, flach mit Rand, quer), knallige Pastellfarben (rosa, lila, hellblau, mint, gelb, pfirsich) mit bunten Dächern (rot, lila, blau, orange).
+- Die Stadt reicht im Hook bis zum Horizont: mehrere Parallelstraßen + grüne Hügel/Berge dahinter.
+
 ## Kamera (Nutzer: "die Kamera macht vieles aus")
 - Die Kamera ist IMMER in Bewegung (SensBlox: 75–90 % der Zeit): jede Einstellung mindestens Heranfahren, oft Kreisen/seitlich Mitfahren.
-- Hook = ein langer Drohnenflug hoch über die ganze Stadt, der in die Straße/zum Regel-Objekt runterstürzt.
+- Hook (erste 1,5–2 s) = EIN weicher Flug: hoch über der Stadt mit Horizont/Himmel, gleichmäßig nach vorne und sinkend, über der Straßenmitte (nie durch Häuser), landet auf Straßenhöhe am wichtigen Ort, dann harter Schnitt zur Figur.
+- Froschperspektive (Kamera unten, schaut hoch) für Macht/Gefahr (Bürgermeister, Monster) und Helden-Momente; regelmäßig einsetzen.
 - Ortswechsel/Tag-Nacht: Flug über die Stadt. Laufende Figuren: Kamera fliegt mit. Ende: Kamera steigt hoch über die Stadt.
 - Keine Reißschwenks ohne Grund (nur bei Würfen), Zoom-Ruck nur leicht.
 
