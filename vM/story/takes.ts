@@ -5,7 +5,7 @@ export const PROPS: Props = {};
 export const TAKES: Take[] = [
   {name: 'drone', why: 'HOOK: one long flight - high over the whole town, swooping down the street onto the sign', keys: [
     K(R.drone, ['pos:-10,3,12.5,16'], 'EWS', -84.5, 20, 52, {}),
-    K(R.drone + 0.02, ['pos:4,1.6,12.5,2.6'], 'WS', -85.5, 9, 48, {move: 'dolly', lead: 0.0, dur: 1.85})]},
+    K(R.drone + 0.02, ['pos:4,1.6,12.5,2.6'], 'WS', -85.5, 9, 48, {move: 'dolly', lead: 0.0, dur: 1.25})]},
   {name: 'sign', why: 'the rule is a sign in the world: worm-eye push-in', keys: [K(R.sign, ['pos:0,2.4,5.0,1.0'], 'MS', 12, -12, 46, {push: 1.12})]},
   {name: 'mayorbed', why: 'the mayor asleep under a gold blanket', keys: [K(R.mayorbed, ['pos:-0.6,0.85,8.0,0.55'], 'MS', 70, 52, 62, {push: 1.06, arc: 6})]},
   {name: 'reich', why: 'close on his sleeping face', keys: [K(R.reich, ['pos:-0.8,0.9,8.0,0.42'], 'CU', 90, 62, 50, {push: 1.14, arc: 8})]},

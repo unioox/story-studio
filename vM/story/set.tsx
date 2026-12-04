@@ -243,7 +243,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
       <MoreTown night={night} />
       {!night && <><SkyDome /><Clouds /></>}
       <RCar p={[13.5, 0, 9.45]} ry={Math.PI} col="#d23b32" /><RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />
-      {!night && <RCar p={[-40 + 9 * (t % 9), 0, 11.4]} ry={Math.PI / 2} col="#f2b632" />}{!night && <RCar p={[30 - 8 * (t % 8), 0, 14.6]} ry={-Math.PI / 2} col="#3fae6a" />}
+      {!night && <RCar p={[-40 + 9 * (t % 9), 0, 11.4]} ry={0} col="#f2b632" />}{!night && <RCar p={[30 - 8 * (t % 8), 0, 14.6]} ry={Math.PI} col="#3fae6a" />}
       <Sign p={[0, 0, 5.0]} />
       <Bench p={[-12, 0, 5.3]} />
       {(n === 'oma' || n === 'halb') && <mesh position={[-12, 0.62, 5.62]} castShadow><sphereGeometry args={[0.1, 16, 12]} /><meshStandardMaterial color="#e05a9a" roughness={0.9} /></mesh>}
