@@ -117,55 +117,55 @@
   {
    "shot": "E20",
    "t0": 57.089,
-   "t1": 59.235,
+   "t1": 58.685,
    "text": "Und hinter den Bergen ist etwas aufgewacht."
   },
   {
    "shot": "E21",
-   "t0": 60.702,
-   "t1": 64.406,
+   "t0": 60.152,
+   "t1": 63.856,
    "text": "Ein Riese. So hungrig, dass er die ganze Stadt aufessen wollte."
   },
   {
    "shot": "E22",
-   "t0": 64.499,
-   "t1": 70.257,
+   "t0": 63.949,
+   "t1": 69.707,
    "text": "Der Wal ist weggeschwommen. Das Krokodil hat sich im Keller versteckt. Das Nilpferd ist in Omas Badewanne gesprungen."
   },
   {
    "shot": "E23",
-   "t0": 70.378,
-   "t1": 72.968,
+   "t0": 69.828,
+   "t1": 71.618,
    "text": "Nur einer ist geblieben. Hugo."
   },
   {
    "shot": "E24",
-   "t0": 73.891,
-   "t1": 77.894,
+   "t0": 72.541,
+   "t1": 76.544,
    "text": "Und Hugo hat seine Freunde geholt. Zehn Millionen Ameisen."
   },
   {
    "shot": "E25",
-   "t0": 78.654,
-   "t1": 82.452,
+   "t0": 77.304,
+   "t1": 81.102,
    "text": "Sie haben jeden Krümel aus der Stadt getragen. Jede Pommes, jeden Keks, jede Torte."
   },
   {
    "shot": "E26",
-   "t0": 82.545,
-   "t1": 85.36,
+   "t0": 81.195,
+   "t1": 84.01,
    "text": "Der Riese hat nichts mehr gefunden. Und ist hungrig nach Hause gegangen."
   },
   {
    "shot": "E27",
-   "t0": 86.099,
-   "t1": 89.498,
+   "t0": 84.749,
+   "t1": 88.148,
    "text": "Seitdem wirft die ganze Stadt nur noch Erbsen. Einen Meter weit."
   },
   {
    "shot": "E28",
-   "t0": 89.665,
-   "t1": 92.36,
+   "t0": 88.315,
+   "t1": 91.01,
    "text": "Und Hugo? Hugo ist jetzt Bürgermeister."
   }
  ],
@@ -1032,433 +1032,433 @@
   },
   {
    "text": "Ein",
-   "start": 59.982,
-   "end": 60.121
+   "start": 59.432,
+   "end": 59.571
   },
   {
    "text": "Riese.",
-   "start": 60.186,
-   "end": 60.724
+   "start": 59.636,
+   "end": 60.174
   },
   {
    "text": "So",
-   "start": 61.392,
-   "end": 61.532
+   "start": 60.842,
+   "end": 60.982
   },
   {
    "text": "hungrig,",
-   "start": 61.568,
-   "end": 61.893
+   "start": 61.018,
+   "end": 61.343
   },
   {
    "text": "dass",
-   "start": 61.912,
-   "end": 62.014
+   "start": 61.362,
+   "end": 61.464
   },
   {
    "text": "er",
-   "start": 62.06,
-   "end": 62.098
+   "start": 61.51,
+   "end": 61.548
   },
   {
    "text": "die",
-   "start": 62.126,
-   "end": 62.181
+   "start": 61.576,
+   "end": 61.631
   },
   {
    "text": "ganze",
-   "start": 62.219,
-   "end": 62.451
+   "start": 61.669,
+   "end": 61.901
   },
   {
    "text": "Stadt",
-   "start": 62.488,
-   "end": 62.692
+   "start": 61.938,
+   "end": 62.142
   },
   {
    "text": "aufessen",
-   "start": 62.748,
-   "end": 63.212
+   "start": 62.198,
+   "end": 62.662
   },
   {
    "text": "wollte.",
-   "start": 63.249,
-   "end": 63.686
+   "start": 62.699,
+   "end": 63.136
   },
   {
    "text": "Der",
-   "start": 63.779,
-   "end": 63.9
+   "start": 63.229,
+   "end": 63.35
   },
   {
    "text": "Wal",
-   "start": 63.946,
-   "end": 64.141
+   "start": 63.396,
+   "end": 63.591
   },
   {
    "text": "ist",
-   "start": 64.188,
-   "end": 64.272
+   "start": 63.638,
+   "end": 63.722
   },
   {
    "text": "weggeschwommen.",
-   "start": 64.308,
-   "end": 64.921
+   "start": 63.758,
+   "end": 64.371
   },
   {
    "text": "Das",
-   "start": 65.274,
-   "end": 65.395
+   "start": 64.724,
+   "end": 64.845
   },
   {
    "text": "Krokodil",
-   "start": 65.441,
-   "end": 65.971
+   "start": 64.891,
+   "end": 65.421
   },
   {
    "text": "hat",
-   "start": 66.017,
-   "end": 66.11
+   "start": 65.467,
+   "end": 65.56
   },
   {
    "text": "sich",
-   "start": 66.138,
-   "end": 66.249
+   "start": 65.588,
+   "end": 65.699
   },
   {
    "text": "im",
-   "start": 66.296,
-   "end": 66.333
+   "start": 65.746,
+   "end": 65.783
   },
   {
    "text": "Keller",
-   "start": 66.398,
-   "end": 66.593
+   "start": 65.848,
+   "end": 66.043
   },
   {
    "text": "versteckt.",
-   "start": 66.63,
-   "end": 67.113
+   "start": 66.08,
+   "end": 66.563
   },
   {
    "text": "Das",
-   "start": 67.28,
-   "end": 67.42
+   "start": 66.73,
+   "end": 66.87
   },
   {
    "text": "Nilpferd",
-   "start": 67.476,
-   "end": 67.949
+   "start": 66.926,
+   "end": 67.399
   },
   {
    "text": "ist",
-   "start": 67.987,
-   "end": 68.08
+   "start": 67.437,
+   "end": 67.53
   },
   {
    "text": "in",
-   "start": 68.126,
-   "end": 68.163
+   "start": 67.576,
+   "end": 67.613
   },
   {
    "text": "Omas",
-   "start": 68.228,
-   "end": 68.423
+   "start": 67.678,
+   "end": 67.873
   },
   {
    "text": "Badewanne",
-   "start": 68.488,
-   "end": 68.952
+   "start": 67.938,
+   "end": 68.402
   },
   {
    "text": "gesprungen.",
-   "start": 68.999,
-   "end": 69.537
+   "start": 68.449,
+   "end": 68.987
   },
   {
    "text": "Nur",
-   "start": 69.658,
-   "end": 69.807
+   "start": 69.108,
+   "end": 69.257
   },
   {
    "text": "einer",
-   "start": 69.872,
-   "end": 70.178
+   "start": 69.322,
+   "end": 69.628
   },
   {
    "text": "ist",
-   "start": 70.234,
-   "end": 70.373
+   "start": 69.684,
+   "end": 69.823
   },
   {
    "text": "geblieben.",
-   "start": 70.42,
-   "end": 71.005
+   "start": 69.87,
+   "end": 70.455
   },
   {
    "text": "Hugo.",
-   "start": 71.598,
-   "end": 72.248
+   "start": 70.648,
+   "end": 71.298
   },
   {
    "text": "Und",
-   "start": 73.171,
-   "end": 73.32
+   "start": 71.821,
+   "end": 71.97
   },
   {
    "text": "Hugo",
-   "start": 73.366,
-   "end": 73.719
+   "start": 72.016,
+   "end": 72.369
   },
   {
    "text": "hat",
-   "start": 73.858,
-   "end": 73.96
+   "start": 72.508,
+   "end": 72.61
   },
   {
    "text": "seine",
-   "start": 73.988,
-   "end": 74.164
+   "start": 72.638,
+   "end": 72.814
   },
   {
    "text": "Freunde",
-   "start": 74.212,
-   "end": 74.48
+   "start": 72.862,
+   "end": 73.13
   },
   {
    "text": "geholt.",
-   "start": 74.518,
-   "end": 75.047
+   "start": 73.168,
+   "end": 73.697
   },
   {
    "text": "Zehn",
-   "start": 75.354,
-   "end": 75.623
+   "start": 74.004,
+   "end": 74.273
   },
   {
    "text": "Millionen",
-   "start": 75.679,
-   "end": 76.245
+   "start": 74.329,
+   "end": 74.895
   },
   {
    "text": "Ameisen.",
-   "start": 76.366,
-   "end": 77.174
+   "start": 75.016,
+   "end": 75.824
   },
   {
    "text": "Sie",
-   "start": 77.934,
-   "end": 78.045
+   "start": 76.584,
+   "end": 76.695
   },
   {
    "text": "haben",
-   "start": 78.092,
-   "end": 78.277
+   "start": 76.742,
+   "end": 76.927
   },
   {
    "text": "jeden",
-   "start": 78.324,
-   "end": 78.509
+   "start": 76.974,
+   "end": 77.159
   },
   {
    "text": "Krümel",
-   "start": 78.556,
-   "end": 78.872
+   "start": 77.206,
+   "end": 77.522
   },
   {
    "text": "aus",
-   "start": 78.909,
-   "end": 79.002
+   "start": 77.559,
+   "end": 77.652
   },
   {
    "text": "der",
-   "start": 79.039,
-   "end": 79.113
+   "start": 77.689,
+   "end": 77.763
   },
   {
    "text": "Stadt",
-   "start": 79.141,
-   "end": 79.327
+   "start": 77.791,
+   "end": 77.977
   },
   {
    "text": "getragen.",
-   "start": 79.364,
-   "end": 79.921
+   "start": 78.014,
+   "end": 78.571
   },
   {
    "text": "Jede",
-   "start": 80.014,
-   "end": 80.191
+   "start": 78.664,
+   "end": 78.841
   },
   {
    "text": "Pommes,",
-   "start": 80.228,
-   "end": 80.534
+   "start": 78.878,
+   "end": 79.184
   },
   {
    "text": "jeden",
-   "start": 80.562,
-   "end": 80.729
+   "start": 79.212,
+   "end": 79.379
   },
   {
    "text": "Keks,",
-   "start": 80.785,
-   "end": 81.082
+   "start": 79.435,
+   "end": 79.732
   },
   {
    "text": "jede",
-   "start": 81.101,
-   "end": 81.259
+   "start": 79.751,
+   "end": 79.909
   },
   {
    "text": "Torte.",
-   "start": 81.305,
-   "end": 81.732
+   "start": 79.955,
+   "end": 80.382
   },
   {
    "text": "Der",
-   "start": 81.825,
-   "end": 81.956
+   "start": 80.475,
+   "end": 80.606
   },
   {
    "text": "Riese",
-   "start": 81.992,
-   "end": 82.141
+   "start": 80.642,
+   "end": 80.791
   },
   {
    "text": "hat",
-   "start": 82.169,
-   "end": 82.252
+   "start": 80.819,
+   "end": 80.902
   },
   {
    "text": "nichts",
-   "start": 82.29,
-   "end": 82.439
+   "start": 80.94,
+   "end": 81.089
   },
   {
    "text": "mehr",
-   "start": 82.476,
-   "end": 82.559
+   "start": 81.126,
+   "end": 81.209
   },
   {
    "text": "gefunden.",
-   "start": 82.578,
-   "end": 83.116
+   "start": 81.228,
+   "end": 81.766
   },
   {
    "text": "Und",
-   "start": 83.312,
-   "end": 83.423
+   "start": 81.962,
+   "end": 82.073
   },
   {
    "text": "ist",
-   "start": 83.469,
-   "end": 83.572
+   "start": 82.119,
+   "end": 82.222
   },
   {
    "text": "hungrig",
-   "start": 83.59,
-   "end": 83.841
+   "start": 82.24,
+   "end": 82.491
   },
   {
    "text": "nach",
-   "start": 83.878,
-   "end": 83.971
+   "start": 82.528,
+   "end": 82.621
   },
   {
    "text": "Hause",
-   "start": 83.989,
-   "end": 84.212
+   "start": 82.639,
+   "end": 82.862
   },
   {
    "text": "gegangen.",
-   "start": 84.249,
-   "end": 84.64
+   "start": 82.899,
+   "end": 83.29
   },
   {
    "text": "Seitdem",
-   "start": 85.379,
-   "end": 85.741
+   "start": 84.029,
+   "end": 84.391
   },
   {
    "text": "wirft",
-   "start": 85.788,
-   "end": 85.983
+   "start": 84.438,
+   "end": 84.633
   },
   {
    "text": "die",
-   "start": 86.001,
-   "end": 86.066
+   "start": 84.651,
+   "end": 84.716
   },
   {
    "text": "ganze",
-   "start": 86.112,
-   "end": 86.364
+   "start": 84.762,
+   "end": 85.014
   },
   {
    "text": "Stadt",
-   "start": 86.4,
-   "end": 86.624
+   "start": 85.05,
+   "end": 85.274
   },
   {
    "text": "nur",
-   "start": 86.67,
-   "end": 86.828
+   "start": 85.32,
+   "end": 85.478
   },
   {
    "text": "noch",
-   "start": 86.884,
-   "end": 87.032
+   "start": 85.534,
+   "end": 85.682
   },
   {
    "text": "Erbsen.",
-   "start": 87.125,
-   "end": 87.636
+   "start": 85.775,
+   "end": 86.286
   },
   {
    "text": "Einen",
-   "start": 87.729,
-   "end": 88.026
+   "start": 86.379,
+   "end": 86.676
   },
   {
    "text": "Meter",
-   "start": 88.072,
-   "end": 88.314
+   "start": 86.722,
+   "end": 86.964
   },
   {
    "text": "weit.",
-   "start": 88.37,
-   "end": 88.778
+   "start": 87.02,
+   "end": 87.428
   },
   {
    "text": "Und",
-   "start": 88.945,
-   "end": 89.085
+   "start": 87.595,
+   "end": 87.735
   },
   {
    "text": "Hugo?",
-   "start": 89.14,
-   "end": 89.688
+   "start": 87.79,
+   "end": 88.338
   },
   {
    "text": "Hugo",
-   "start": 90.228,
-   "end": 90.488
+   "start": 88.878,
+   "end": 89.138
   },
   {
    "text": "ist",
-   "start": 90.535,
-   "end": 90.618
+   "start": 89.185,
+   "end": 89.268
   },
   {
    "text": "jetzt",
-   "start": 90.674,
-   "end": 90.804
+   "start": 89.324,
+   "end": 89.454
   },
   {
    "text": "Bürgermeister.",
-   "start": 90.832,
-   "end": 91.64
+   "start": 89.482,
+   "end": 90.29
   }
  ]
 }

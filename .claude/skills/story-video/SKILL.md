@@ -52,6 +52,9 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 **Kamera**
 - Immer in Bewegung; Hook = Drohnenflug über die Stadt (Horizont sichtbar), Froschperspektive (el −8 bis −14) auf Figuren, keine Whip-Pans, KICK-Zoom max 0.06.
 - Größe `EWS` rahmt das Ziel nur auf 20 % Bildhöhe → Kamera fliegt sehr weit weg. Für Riesen/Landschaft `FS` mit r ≈ 0.45·tan(fov/2)·Entfernung nehmen. Kamera muss innerhalb von ~800 m bleiben (Himmelskuppel r 820, far 1000).
+- Schnelle Figuren/Tiere (rennen, fliegen): Kamera WEITER (WS statt FS/MS), Kamera-Fahrt so schnell wie das Tier (dur ≤ Laufzeit), letzte Einstellung zielt genau auf den Endpunkt. Nie am Ende halb aus dem Bild.
+- Geworfenes Essen: Kamera fliegt hinterher (mehrere dolly-Keys entlang der Flugbahn, smooth 2).
+- Bodenhöhe: Gehweg 0,12 m, Rasen 0,08 m, Straße 0 → alles mit `gy(x,z)` anheben (Figuren, Tiere, Ameisen, Erbsen), sonst stecken Füße im Boden.
 - Makro (Ameise): Kamera nicht auf Bodenhöhe (el ≥ 14°), sonst schneidet der Boden das Bild ab.
 - Gates müssen PASS sein; Ausnahmen nur mit Begründung in solids.ts.
 **Licht & Look** (Nutzer-Feedback)

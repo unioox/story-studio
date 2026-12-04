@@ -1,6 +1,7 @@
 // 07 ESSEN WERFEN: blocky animals, food and set pieces (Roblox-toy look: chunky boxes, bright colours, big cartoon eyes).
 import React from 'react';
 import * as THREE from 'three';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 type V3 = [number, number, number];
 const M: React.FC<{c: string; r?: number; m?: number; e?: string; ei?: number}> = ({c, r = 0.7, m = 0, e, ei = 0}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 const B: React.FC<{p: V3; s: V3; c: string; r?: V3; rough?: number}> = ({p, s, c, r = [0, 0, 0], rough}) => <mesh position={p} rotation={r} castShadow receiveShadow><boxGeometry args={s} /><M c={c} r={rough} /></mesh>;
@@ -102,11 +103,26 @@ export const Ant: React.FC<{p: V3; ry?: number; t: number; walk?: number; s?: nu
   </group>);
 };
 /** the ant army: n instanced simple ants on paths. pos(i, t) -> [x, z, heading] or null */
-export const AntSwarm: React.FC<{n: number; t: number; pos: (i: number, t: number) => [number, number, number] | null; s?: number}> = ({n, t, pos, s = 1}) => {
-  const mesh = React.useMemo(() => { const g = new THREE.BoxGeometry(0.05, 0.04, 0.16); const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({color: '#120a06', roughness: 0.35}), n); m.castShadow = true; m.frustumCulled = false; return m; }, [n]);
+/** the ant army: n instanced ants that look like Hugo (3 body parts, white eyes, legs, antennae). pos(i, t) -> [x, z, heading] or null.
+ *  ground(x, z) = floor height there (sidewalk 0.12 etc.) */
+let _antGeo: THREE.BufferGeometry | null = null;
+function antGeo() {
+  if (_antGeo) return _antGeo;
+  const parts: THREE.BufferGeometry[] = [], col = (g: THREE.BufferGeometry, c: string) => { const cc = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = cc.r; a[i * 3 + 1] = cc.g; a[i * 3 + 2] = cc.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
+  const ball = (x: number, y: number, z: number, sx: number, sy: number, sz: number, c: string, seg = 10) => { const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)); g.scale(sx, sy, sz); g.translate(x, y, z); parts.push(col(g, c)); };
+  const BR = '#4a2a1a';
+  ball(0, 0.06, -0.09, 0.05, 0.045, 0.07, BR); ball(0, 0.065, 0, 0.03, 0.028, 0.04, BR); ball(0, 0.085, 0.065, 0.045, 0.042, 0.04, BR);
+  for (const x of [-0.02, 0.02]) { ball(x, 0.1, 0.095, 0.017, 0.017, 0.012, '#ffffff', 8); ball(x, 0.1, 0.105, 0.008, 0.008, 0.006, '#111111', 6); }
+  for (const sd of [-1, 1]) { for (const z of [0.05, 0, -0.05]) { const g = new THREE.BoxGeometry(0.075, 0.006, 0.006); g.rotateZ(sd * 0.5); g.translate(sd * 0.04, 0.035, z); parts.push(col(g, BR)); }
+    const a = new THREE.BoxGeometry(0.005, 0.06, 0.005); a.rotateX(-0.5); a.rotateZ(sd * 0.35); a.translate(sd * 0.022, 0.14, 0.085); parts.push(col(a, BR)); }
+  const g = mergeGeometries(parts.map((p) => p.toNonIndexed()), false)!; g.computeVertexNormals(); return (_antGeo = g);
+}
+export const AntSwarm: React.FC<{n: number; t: number; pos: (i: number, t: number) => [number, number, number] | null; s?: number; ground?: (x: number, z: number) => number}> = ({n, t, pos, s = 1, ground}) => {
+  const mesh = React.useMemo(() => { const m = new THREE.InstancedMesh(antGeo(), new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.35}), n); m.castShadow = true; m.frustumCulled = false; return m; }, [n]);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), ax = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), sc = new THREE.Vector3(s, s, s), zero = new THREE.Vector3(0, 0, 0);
   for (let i = 0; i < n; i++) { const p = pos(i, t);
-    if (!p) { m4.compose(v.set(0, -50, 0), q, zero); } else { q.setFromAxisAngle(ax, p[2]); m4.compose(v.set(p[0], 0.03 * s + Math.abs(Math.sin(t * 20 + i)) * 0.004 * s, p[1]), q, sc); }
+    if (!p) { m4.compose(v.set(0, -50, 0), q, zero); } else { q.setFromAxisAngle(ax, p[2]); m4.compose(v.set(p[0], (ground ? ground(p[0], p[1]) : 0) + 0.004 + Math.abs(Math.sin(t * 20 + i)) * 0.004 * s, p[1]), q, sc); }
     mesh.setMatrixAt(i, m4); }
   mesh.instanceMatrix.needsUpdate = true;
   return <primitive object={mesh} />;
@@ -126,10 +142,27 @@ export const Doner: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], 
   <mesh position={[0.13, 0.0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.065, 0.065, 0.03, 14]} /><M c="#8a4a2a" /></mesh>
   <mesh position={[0.15, 0.03, 0]}><boxGeometry args={[0.03, 0.04, 0.1]} /><M c="#5aa83c" /></mesh><mesh position={[0.15, -0.02, 0.02]}><boxGeometry args={[0.03, 0.03, 0.06]} /><M c="#e0302a" /></mesh>
 </group>);
-export const Schnitzel: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], s = 1}) => (<group position={p} rotation={r} scale={s}>
-  <mesh castShadow scale={[0.2, 0.025, 0.14]}><sphereGeometry args={[1, 18, 10]} /><M c="#d89a3a" r={0.95} /></mesh>
-  <mesh position={[0.08, 0.02, 0.04]}><boxGeometry args={[0.05, 0.012, 0.03]} /><M c="#f2e85a" /></mesh>
-</group>);
+let _schGeo: THREE.BufferGeometry | null = null, _schMat: THREE.Material | null = null;
+/** a real Wiener schnitzel: irregular cutlet shape, golden breadcrumb crust (texture + bumps), lemon slice + parsley */
+export const Schnitzel: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], s = 1}) => {
+  if (!_schGeo) { const sh = new THREE.Shape(); const N = 28;
+    for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, rr = 1 + 0.12 * Math.sin(a * 3 + 1) + 0.07 * Math.sin(a * 7) - (a > 4.2 && a < 5.0 ? 0.18 * Math.sin((a - 4.2) / 0.8 * Math.PI) : 0);
+      const x = Math.cos(a) * 0.2 * rr, y = Math.sin(a) * 0.13 * rr; if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y); }
+    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.012, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.01, bevelSegments: 3, curveSegments: 4});
+    g.rotateX(-Math.PI / 2); g.center(); const pa = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i); pa.setY(i, pa.getY(i) + 0.006 * Math.sin(x * 60) * Math.cos(z * 70) + 0.01 * Math.sin(x * 9)); }
+    g.computeVertexNormals(); const uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.2 + 0.5, uv.getY(i) * 2.2 + 0.5);
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x2 = c.getContext('2d')!; x2.fillStyle = '#d99a3c'; x2.fillRect(0, 0, 256, 256);
+    let sd = 3; const rn = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 2600; i++) { const v = rn(); x2.fillStyle = v < 0.35 ? '#b86e22' : v < 0.7 ? '#f0c060' : v < 0.85 ? '#8f4f16' : '#fbe09a'; const r2 = 1 + rn() * 3; x2.beginPath(); x2.arc(rn() * 256, rn() * 256, r2, 0, 7); x2.fill(); }
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+    _schGeo = g; _schMat = new THREE.MeshStandardMaterial({map: tx, roughness: 0.85, bumpMap: tx, bumpScale: 0.004}); }
+  return (<group position={p} rotation={r} scale={s}>
+    <mesh geometry={_schGeo!} material={_schMat!} castShadow />
+    <group position={[0.07, 0.022, 0.03]} rotation={[0.08, 0, 0.05]}><mesh><cylinderGeometry args={[0.035, 0.035, 0.008, 20]} /><M c="#f2e04a" r={0.4} /></mesh><mesh position={[0, 0.002, 0]}><cylinderGeometry args={[0.028, 0.028, 0.009, 20]} /><M c="#fbf4c8" r={0.4} /></mesh></group>
+    {[[0.02, 0.05], [0.035, 0.06], [0.01, 0.065]].map(([x, z], i) => <mesh key={i} position={[x, 0.024, z]} scale={0.012}><sphereGeometry args={[1, 8, 6]} /><M c="#3f9a2a" /></mesh>)}
+  </group>);
+};
 export const Cake: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], s = 1}) => (<group position={p} rotation={r} scale={s}>
   {[[0.3, 0.18, 0.09], [0.22, 0.16, 0.26], [0.14, 0.14, 0.41]].map(([rr, h, y], i) => <group key={i}>
     <mesh position={[0, y, 0]} castShadow><cylinderGeometry args={[rr, rr, h, 28]} /><M c="#fbf6ee" r={0.6} /></mesh>
@@ -164,17 +197,46 @@ export const Fence: React.FC<{p: V3; len: number; gap?: number}> = ({p, len, gap
   for (let i = 0; i <= n; i++) { const x = -len / 2 + i * len / n; if (gap && Math.abs(x) < gap / 2) continue; out.push(<B key={i} p={[x, 0.5, 0]} s={[0.12, 1.0, 0.05]} c="#fbfaf5" rough={0.6} />); }
   return (<group position={p}>{out}{[0.3, 0.75].map((y) => gap ? [-1, 1].map((sd) => <B key={y + ':' + sd} p={[sd * (len + gap) / 4, y, -0.04]} s={[(len - gap) / 2, 0.08, 0.03]} c="#f0ede4" />) : <B key={y} p={[0, y, -0.04]} s={[len, 0.08, 0.03]} c="#f0ede4" />)}</group>);
 };
-export const Church: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => {
-  const roof = '#c8402a';
+const stainMat = (() => { let m: THREE.Material | null = null; return () => m ?? (m = canvasMat(128, 256, (g) => { g.fillStyle = '#e8e0c8'; g.fillRect(0, 0, 128, 256);
+  g.beginPath(); g.moveTo(10, 250); g.lineTo(10, 64); g.arc(64, 64, 54, Math.PI, 0); g.lineTo(118, 250); g.closePath(); g.fillStyle = '#2a3a8a'; g.fill();
+  const cs = ['#d84a3a', '#3a8ad8', '#f2c230', '#4ab860', '#a85ad8']; for (let y = 20; y < 250; y += 26) for (let x = 16; x < 112; x += 24) { g.fillStyle = cs[(x + y) % 5]; g.globalAlpha = 0.85; g.fillRect(x, y, 20, 22); }
+  g.globalAlpha = 1; g.strokeStyle = '#3a3020'; g.lineWidth = 4; g.beginPath(); g.moveTo(64, 10); g.lineTo(64, 250); g.moveTo(10, 140); g.lineTo(118, 140); g.stroke(); })); })();
+const roseMat = (() => { let m: THREE.Material | null = null; return () => m ?? (m = canvasMat(256, 256, (g) => { g.translate(128, 128); g.fillStyle = '#2a3a8a'; g.beginPath(); g.arc(0, 0, 124, 0, 7); g.fill();
+  const cs = ['#d84a3a', '#3a8ad8', '#f2c230', '#4ab860']; for (let k = 0; k < 12; k++) { g.rotate(Math.PI / 6); g.fillStyle = cs[k % 4]; g.beginPath(); g.ellipse(0, -70, 20, 46, 0, 0, 7); g.fill(); }
+  g.fillStyle = '#f2c230'; g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fill(); g.strokeStyle = '#e8e0c8'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 122, 0, 7); g.stroke(); })); })();
+const doorMat = (() => { let m: THREE.Material | null = null; return () => m ?? (m = canvasMat(256, 384, (g) => { g.fillStyle = '#f6f1e6'; g.fillRect(0, 0, 256, 384);
+  g.beginPath(); g.moveTo(16, 384); g.lineTo(16, 128); g.arc(128, 128, 112, Math.PI, 0); g.lineTo(240, 384); g.closePath(); g.fillStyle = '#6a3a1c'; g.fill();
+  g.strokeStyle = '#4a2610'; g.lineWidth = 6; for (let x = 40; x < 230; x += 26) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x, 384); g.stroke(); }
+  g.strokeStyle = '#c8a050'; g.lineWidth = 8; g.beginPath(); g.moveTo(128, 30); g.lineTo(128, 384); g.stroke(); [176, 300].forEach((y) => { g.beginPath(); g.moveTo(16, y); g.lineTo(240, y); g.stroke(); });
+  g.fillStyle = '#ffd040'; [108, 148].forEach((x) => { g.beginPath(); g.arc(x, 240, 9, 0, 7); g.fill(); }); })); })();
+/** village church: nave with gable roof, stained-glass arched windows, rose window, arched double door with lamps, steps,
+ *  tower with clock, open belfry + bell, spire, golden cross. Front (tower) faces +z. */
+export const Church: React.FC<{p: V3; ry?: number; t?: number}> = ({p, ry = 0, t = 0}) => {
+  const roof = '#c8402a', wall = '#f6f1e6', trim = '#d8cfba';
+  const gable = React.useMemo(() => { const s = new THREE.Shape(); s.moveTo(-4, 0); s.lineTo(4, 0); s.lineTo(0, 3.6); s.closePath(); const g = new THREE.ExtrudeGeometry(s, {depth: 11.6, bevelEnabled: false}); g.translate(0, 0, -5.8); return g; }, []);
+  const bell = Math.sin(t * 3) * 0.25;
   return (<group position={p} rotation={[0, ry, 0]}>
-    <B p={[0, 3.2, 0]} s={[7, 6.4, 11]} c="#f6f1e6" rough={0.8} />
-    <mesh position={[0, 6.4, 0]} rotation={[0, 0, 0]} castShadow scale={[3.9, 3.2, 5.8]}><cylinderGeometry args={[0, 1, 1, 4, 1]} /><M c={roof} /></mesh>
-    <B p={[0, 7.5, 6.2]} s={[3.2, 15, 3.2]} c="#f6f1e6" rough={0.8} />
-    <mesh position={[0, 17.5, 6.2]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[2.4, 5, 4]} /><M c={roof} /></mesh>
-    <B p={[0, 20.6, 6.2]} s={[0.15, 1.2, 0.15]} c="#ffc93a" /><B p={[0, 20.8, 6.2]} s={[0.7, 0.15, 0.15]} c="#ffc93a" />
-    <mesh position={[0, 12.2, 7.82]}><circleGeometry args={[0.9, 28]} /><M c="#fbfbf4" /></mesh>
-    <B p={[0, 1.3, 7.82]} s={[1.6, 2.6, 0.06]} c="#7a4a2a" />
-    {[-2.4, 2.4].map((x) => [1, -2, -5].map((z) => <B key={x + ':' + z} p={[x > 0 ? 3.52 : -3.52, 3.6, z]} s={[0.05, 2.6, 1.0]} c="#7fbfe8" />))}
+    <B p={[0, 3.2, 0]} s={[7, 6.4, 11]} c={wall} rough={0.8} />
+    <mesh geometry={gable} position={[0, 6.4, 0]} castShadow receiveShadow><M c={roof} r={0.6} /></mesh>
+    <mesh position={[0, 6.4, 0]} castShadow><boxGeometry args={[8.1, 0.18, 11.7]} /><M c="#fbfaf5" /></mesh>
+    {[-3.51, 3.51].map((x) => [3, 0, -3].map((z) => <mesh key={x + ':' + z} position={[x, 3.4, z]} rotation={[0, x > 0 ? Math.PI / 2 : -Math.PI / 2, 0]} material={stainMat()}><planeGeometry args={[1.1, 2.6]} /></mesh>))}
+    {[-3.5, 3.5].map((x) => [4.6, 1.5, -1.5, -4.6].map((z) => <B key={'bt' + x + z} p={[x * 1.02, 2.6, z]} s={[0.3, 5.2, 0.4]} c={trim} />))}
+    <mesh position={[0, 7.3, 5.82]} material={roseMat()}><circleGeometry args={[1.1, 32]} /></mesh>
+    <B p={[0, 9.5, 6.4]} s={[3.6, 19, 3.6]} c={wall} rough={0.8} />
+    {[3.2, 9.4, 15.5].map((y) => <B key={'band' + y} p={[0, y, 6.4]} s={[3.75, 0.2, 3.75]} c={trim} />)}
+    <mesh position={[0, 1.5, 8.22]} material={doorMat()}><planeGeometry args={[2.2, 3.1]} /></mesh>
+    {[-1.35, 1.35].map((x) => <group key={'lamp' + x} position={[x, 2.3, 8.3]}><B p={[0, 0, -0.05]} s={[0.08, 0.3, 0.12]} c="#222" /><mesh position={[0, 0.25, 0.08]}><boxGeometry args={[0.2, 0.3, 0.2]} /><M c="#fff2c0" e="#ffd880" ei={0.8} /></mesh><B p={[0, 0.43, 0.08]} s={[0.26, 0.06, 0.26]} c="#222" /></group>)}
+    {[0, 1, 2].map((i) => <B key={'st' + i} p={[0, 0.1 + i * 0.12, 8.95 + 0.9 - i * 0.3]} s={[3.2 - i * 0.4, 0.24 + i * 0.24, 0.6 + i * 0.3]} c="#c8c4ba" />)}
+    <mesh position={[0, 12.4, 8.22]}><circleGeometry args={[0.85, 32]} /><M c="#fbfbf4" /></mesh>
+    <mesh position={[0, 12.4, 8.21]}><ringGeometry args={[0.85, 0.98, 32]} /><M c="#c8a050" m={0.5} /></mesh>
+    <B p={[0, 12.6, 8.25]} s={[0.07, 0.5, 0.02]} c="#222" /><B p={[0.18, 12.4, 8.25]} r={[0, 0, 1.2]} s={[0.06, 0.4, 0.02]} c="#222" />
+    {[[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]].map(([x, z], i) => <B key={'pil' + i} p={[x, 17.3, 6.4 + z]} s={[0.5, 3.2, 0.5]} c={wall} />)}
+    <B p={[0, 15.7, 6.4]} s={[3.6, 0.3, 3.6]} c={trim} /><B p={[0, 19.0, 6.4]} s={[3.9, 0.3, 3.9]} c={trim} />
+    <group position={[0, 18.3, 6.4]} rotation={[bell, 0, 0]}><mesh position={[0, -0.6, 0]} castShadow><cylinderGeometry args={[0.35, 0.75, 1.0, 20, 1, true]} /><meshStandardMaterial color="#c8902a" metalness={0.8} roughness={0.3} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, -0.1, 0]}><sphereGeometry args={[0.36, 16, 8, 0, 6.3, 0, Math.PI / 2]} /><M c="#c8902a" m={0.8} r={0.3} /></mesh><mesh position={[0, -1.15, 0]}><sphereGeometry args={[0.12, 10, 8]} /><M c="#8a6020" m={0.6} /></mesh></group>
+    <mesh position={[0, 22.4, 6.4]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[2.75, 6.5, 4]} /><M c={roof} r={0.6} /></mesh>
+    <B p={[0, 26.3, 6.4]} s={[0.16, 1.5, 0.16]} c="#ffc93a" /><B p={[0, 26.6, 6.4]} s={[0.8, 0.16, 0.16]} c="#ffc93a" />
+    <mesh position={[0, 25.6, 6.4]}><sphereGeometry args={[0.16, 12, 8]} /><M c="#ffc93a" m={0.6} r={0.3} /></mesh>
   </group>);
 };
 export const Pond: React.FC<{p: V3; r: number; t: number; splash?: number}> = ({p, r, t, splash = 0}) => (<group position={p}>
@@ -238,4 +300,74 @@ export const CellarDoor: React.FC<{p: V3; open: number}> = ({p, open}) => (<grou
 export const Table: React.FC<{p: V3; ry?: number; items?: string[]}> = ({p, ry = 0, items = []}) => (<group position={p} rotation={[0, ry, 0]}>
   <B p={[0, 0.75, 0]} s={[2.0, 0.06, 0.8]} c="#f2f2ee" />{[[-0.9, -0.3], [0.9, -0.3], [-0.9, 0.3], [0.9, 0.3]].map(([x, z], i) => <B key={i} p={[x, 0.37, z]} s={[0.05, 0.74, 0.05]} c="#888" />)}
   {items.map((k, i) => <Food key={i} k={k} p={[-0.7 + i * 0.35, 0.82, 0]} s={0.8} />)}
+</group>);
+
+/** a proper little cat (about 45 cm): rounded body, head with ears + big eyes + pink nose + whiskers, tabby stripes, curled tail, running legs */
+export const Cat: React.FC<{p: V3; ry?: number; t: number; run?: boolean; s?: number}> = ({p, ry = 0, t, run = false, s = 1}) => {
+  const ph = run ? t * 16 : 0, bob = run ? Math.abs(Math.sin(ph)) * 0.025 : 0, fur = '#f0a050', dark = '#c46a24', cream = '#fbe6c8';
+  return (<group position={[p[0], p[1] + bob, p[2]]} rotation={[0, ry, 0]} scale={s}>
+    <Ball p={[0, 0.2, 0]} s={[0.11, 0.1, 0.19]} c={fur} rough={0.85} />
+    <Ball p={[0, 0.17, 0.03]} s={[0.09, 0.07, 0.14]} c={cream} rough={0.9} />
+    {[-0.08, 0, 0.08].map((z) => <B key={'st' + z} p={[0, 0.295, z]} s={[0.12, 0.012, 0.03]} c={dark} />)}
+    <group position={[0, 0.32, 0.19]} rotation={[run ? 0.15 : 0, 0, 0]}>
+      <Ball p={[0, 0, 0]} s={[0.095, 0.085, 0.085]} c={fur} rough={0.85} />
+      <Ball p={[0, -0.03, 0.06]} s={[0.05, 0.035, 0.035]} c={cream} />
+      {[-1, 1].map((sd) => <mesh key={'ear' + sd} position={[sd * 0.05, 0.085, -0.005]} rotation={[0, 0, -sd * 0.25]} castShadow><coneGeometry args={[0.035, 0.07, 4]} /><M c={fur} /></mesh>)}
+      {[-1, 1].map((sd) => <mesh key={'ei' + sd} position={[sd * 0.05, 0.082, 0.008]} rotation={[0, 0, -sd * 0.25]}><coneGeometry args={[0.02, 0.045, 4]} /><M c="#f4a8b0" /></mesh>)}
+      {[-0.035, 0.035].map((x) => <Eye key={'e' + x} p={[x, 0.015, 0.07]} s={0.022} blink={blinkAt(t, 7)} />)}
+      <B p={[0, -0.012, 0.094]} s={[0.018, 0.012, 0.01]} c="#e86a80" />
+      {[-1, 1].map((sd) => [0.008, -0.008].map((dy) => <B key={'w' + sd + dy} p={[sd * 0.06, -0.02 + dy, 0.075]} r={[0, sd * 0.15, sd * dy * 8]} s={[0.07, 0.002, 0.002]} c="#ffffff" />))}
+    </group>
+    {[[-0.06, 0.12], [0.06, 0.12], [-0.06, -0.12], [0.06, -0.12]].map(([x, z], i) => { const a = run ? Math.sin(ph + (i % 2 ? Math.PI : 0) + (i > 1 ? 1.2 : 0)) * 0.6 : 0;
+      return <group key={'l' + i} position={[x, 0.15, z]} rotation={[a, 0, 0]}><B p={[0, -0.07, 0]} s={[0.045, 0.14, 0.05]} c={fur} /><B p={[0, -0.14, 0.012]} s={[0.05, 0.025, 0.065]} c={cream} /></group>; })}
+    {[0, 1, 2, 3, 4, 5].map((i) => { const u = i / 5, a = 0.6 + u * 1.6 + Math.sin(t * 4) * 0.2 * u; return <Ball key={'tl' + i} p={[Math.sin(t * 3 + u * 2) * 0.03 * u, 0.24 + Math.sin(a) * 0.18 * u, -0.18 - Math.cos(a) * 0.12 * u - u * 0.04]} s={0.024} c={i > 3 ? dark : fur} seg={8} />; })}
+  </group>);
+};
+/** the mayor's garden furniture: table + chairs + parasol, two loungers, flower beds */
+export const GardenSet: React.FC<{p: V3}> = ({p}) => (<group position={p}>
+  <mesh position={[0, 0.74, 0]} castShadow><cylinderGeometry args={[0.6, 0.6, 0.05, 24]} /><M c="#fbfaf5" /></mesh>
+  <B p={[0, 0.37, 0]} s={[0.08, 0.72, 0.08]} c="#888" />
+  {[0, 1, 2, 3].map((k) => { const a = k * Math.PI / 2 + 0.4, x = Math.cos(a) * 0.95, z = Math.sin(a) * 0.95; return <group key={k} position={[x, 0, z]} rotation={[0, -a - Math.PI / 2, 0]}>
+    <B p={[0, 0.45, 0]} s={[0.45, 0.05, 0.45]} c="#2f7ee8" /><B p={[0, 0.75, -0.2]} s={[0.45, 0.55, 0.05]} c="#2f7ee8" />{[[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].map(([lx, lz], i) => <B key={i} p={[lx, 0.22, lz]} s={[0.04, 0.45, 0.04]} c="#ddd" />)}</group>; })}
+  <B p={[0, 1.3, 0]} s={[0.05, 2.6, 0.05]} c="#ddd" />
+  <mesh position={[0, 2.5, 0]} castShadow><coneGeometry args={[1.5, 0.55, 8, 1, true]} /><meshStandardMaterial color="#e0302a" roughness={0.7} side={THREE.DoubleSide} /></mesh>
+  {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <mesh key={'pr' + k} position={[Math.cos(k * 0.785) * 1.38, 2.22, Math.sin(k * 0.785) * 1.38]}><boxGeometry args={[0.3, 0.12, 0.02]} /><M c={k % 2 ? '#ffffff' : '#e0302a'} /></mesh>)}
+</group>);
+export const Lounger: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
+  <B p={[0, 0.3, 0]} s={[0.7, 0.08, 1.4]} c="#fbfaf5" /><B p={[0, 0.55, -0.6]} r={[-0.6, 0, 0]} s={[0.7, 0.08, 0.6]} c="#fbfaf5" />
+  <B p={[0, 0.36, 0.1]} s={[0.62, 0.05, 1.2]} c="#f2b632" />{[[-0.3, -0.6], [0.3, -0.6], [-0.3, 0.6], [0.3, 0.6]].map(([x, z], i) => <B key={i} p={[x, 0.13, z]} s={[0.05, 0.26, 0.05]} c="#bbb" />)}
+</group>);
+export const Hedge: React.FC<{p: V3; len: number; h?: number; ry?: number}> = ({p, len, h = 0.8, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
+  <mesh position={[0, h / 2, 0]} castShadow receiveShadow><boxGeometry args={[len, h, 0.6]} /><M c="#3f9a3a" r={0.95} /></mesh>
+  {Array.from({length: Math.max(2, Math.round(len / 0.7))}, (_, i) => <mesh key={i} position={[-len / 2 + 0.35 + i * 0.7, h, 0]} scale={[0.4, 0.22, 0.34]} castShadow><sphereGeometry args={[1, 10, 8]} /><M c={i % 2 ? '#4fb043' : '#3f9a3a'} r={0.95} /></mesh>)}
+</group>);
+export const FlowerBed: React.FC<{p: V3; len: number}> = ({p, len}) => (<group position={p}>
+  <B p={[0, 0.06, 0]} s={[len, 0.12, 0.6]} c="#6a4a2a" />
+  {Array.from({length: Math.round(len / 0.25)}, (_, i) => <mesh key={i} position={[-len / 2 + 0.12 + i * 0.25, 0.25, (i % 2 ? 0.12 : -0.12)]} scale={0.07}><sphereGeometry args={[1, 8, 6]} /><M c={['#e0302a', '#f2b632', '#e86ab0', '#8a4fd8', '#ffffff'][i % 5]} /></mesh>)}
+</group>);
+/** party: triangle flag garlands between two points */
+export const Bunting: React.FC<{a: V3; b: V3; sag?: number; seed?: number}> = ({a, b, sag = 0.8, seed = 0}) => {
+  const n = Math.max(6, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.6)), cs = ['#e0302a', '#f2b632', '#2f7ee8', '#2aa860', '#e86ab0', '#ffffff'];
+  const ang = Math.atan2(-(b[2] - a[2]), b[0] - a[0]);
+  return (<>{Array.from({length: n + 1}, (_, i) => { const u = i / n, x = a[0] + (b[0] - a[0]) * u, z = a[2] + (b[2] - a[2]) * u, y = a[1] + (b[1] - a[1]) * u - sag * 4 * u * (1 - u);
+    return <mesh key={i} position={[x, y - 0.18, z]} rotation={[0, ang, Math.PI]}><coneGeometry args={[0.2, 0.36, 3, 1]} /><M c={cs[(i + seed) % cs.length]} r={0.6} /></mesh>; })}</>);
+};
+export const Balloons: React.FC<{p: V3; t: number; n?: number; seed?: number}> = ({p, t, n = 5, seed = 0}) => (<group position={p}>
+  {Array.from({length: n}, (_, i) => { const a = i * 2.4 + seed, x = Math.cos(a) * 0.25, z = Math.sin(a) * 0.25, y = 1.9 + (i % 3) * 0.25 + Math.sin(t * 2 + i) * 0.05;
+    return <group key={i}><mesh position={[x + Math.sin(t + i) * 0.04, y, z]} scale={[0.22, 0.27, 0.22]} castShadow><sphereGeometry args={[1, 16, 12]} /><M c={['#e0302a', '#f2b632', '#2f7ee8', '#2aa860', '#e86ab0'][(i + seed) % 5]} r={0.25} /></mesh>
+      <mesh position={[x * 0.5, y / 2 - 0.1, z * 0.5]}><cylinderGeometry args={[0.004, 0.004, y - 0.2, 4]} /><M c="#ffffff" /></mesh></group>; })}
+</group>);
+export const Confetti: React.FC<{c: V3; t: number; t0: number; n?: number; w?: number}> = ({c, t, t0, n = 260, w = 6}) => {
+  const mesh = React.useMemo(() => { const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06, 0.1), new THREE.MeshStandardMaterial({side: THREE.DoubleSide, roughness: 0.6}), n); m.frustumCulled = false;
+    const col = new THREE.Color(), cs = ['#e0302a', '#f2b632', '#2f7ee8', '#2aa860', '#e86ab0', '#ffffff']; for (let i = 0; i < n; i++) m.setColorAt(i, col.set(cs[i % cs.length])); return m; }, [n]);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < n; i++) { const h = (k: number) => { const x = Math.sin((i + k) * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const tt = t - t0 - h(1) * 1.5, u = (tt * 0.35 + h(2)) % 1; const y = tt < 0 ? -50 : c[1] + 6 - u * 6;
+    v.set(c[0] + (h(3) - 0.5) * w + Math.sin(t * 2 + i) * 0.2, y, c[2] + (h(4) - 0.5) * w); e.set(t * 5 + i, t * 3 + i * 2, 0); q.setFromEuler(e); m4.compose(v, q, one); mesh.setMatrixAt(i, m4); }
+  mesh.instanceMatrix.needsUpdate = true;
+  return <primitive object={mesh} />;
+};
+export const RedCarpet: React.FC<{p: V3; len: number; ry?: number}> = ({p, len, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
+  <mesh position={[0, 0.012, 0]} receiveShadow><boxGeometry args={[1.2, 0.02, len]} /><M c="#c8202a" r={0.9} /></mesh>
+  {[-0.62, 0.62].map((x) => <mesh key={x} position={[x, 0.014, 0]}><boxGeometry args={[0.05, 0.022, len]} /><M c="#f2c230" /></mesh>)}
 </group>);
