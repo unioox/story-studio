@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {useMats, type Mats} from '../../engine/kits/grocery/store';
 import {Suburb, RCar, SUBURB, roofTileTex} from '../../engine/kits/suburb/suburb';
+import {SkyDome} from '../../engine/kits/suburb/sky';
 import {Bedroom, Lying, Blanket, ROOM} from '../../engine/kits/suburb/bedroom';
 import {Roblox, sitHeight, type RobloxP} from '../../engine/chars/roblox';
 import {shotAt} from '../../engine/core/clock';
@@ -240,7 +241,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     return (<>
       <Suburb night={night} />
       <MoreTown night={night} />
-      {!night && <Clouds />}
+      {!night && <><SkyDome /><Clouds /></>}
       <RCar p={[13.5, 0, 9.45]} ry={Math.PI} col="#d23b32" /><RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />
       {!night && <RCar p={[-40 + 9 * (t % 9), 0, 11.4]} ry={Math.PI / 2} col="#f2b632" />}{!night && <RCar p={[30 - 8 * (t % 8), 0, 14.6]} ry={-Math.PI / 2} col="#3fae6a" />}
       <Sign p={[0, 0, 5.0]} />
@@ -264,8 +265,8 @@ export const SetBefore: React.FC<P> = ({f}) => {
       <Coins piles={[[rx - 1.9, 0, rz + 0.3, 40], [rx + 1.9, 0, rz + 0.1, 36], [rx - 1.6, 0, rz + 1.2, 28], [rx + 1.3, 0, rz + 1.1, 30]]} />
       {ppl.map((c, i) => <Roblox key={'b' + i + c.who} c={c} />)}
       {extra}
-      <pointLight position={[rx + 1.2, 1.9, rz + 1.6]} intensity={wk ? 2.2 : 3} distance={5} decay={1.6} color={wk ? '#ffd8a8' : '#fff0d8'} />
-      <pointLight position={[rx - 0.6, 1.7, cz + 0.6]} intensity={2.4} distance={2.6} decay={1.6} color="#ffe6cc" />
+      <pointLight position={[rx + 1.2, 1.9, rz + 1.6]} intensity={wk ? 2.2 : 1.6} distance={5} decay={1.6} color={wk ? '#ffd8a8' : '#fff0d8'} />
+      <pointLight position={[rx - 0.6, 1.7, cz + 0.6]} intensity={wk ? 2.4 : 1.2} distance={2.6} decay={1.6} color="#ffe6cc" />
     </>);
   }
   // ---- Kevin's room (he sleeps twelve hours now)
