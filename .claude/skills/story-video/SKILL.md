@@ -33,6 +33,10 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Studio-Render (studio_server.ps1): `--muted` (Stimme macht ffmpeg), `--concurrency=2` (8 Tabs = Timeout beim 1. Bild), `--timeout=300000`, `--gl=angle`.
 
 ## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
+**Hook (gemessen am 1. Video „Schlafen“: die meisten sprangen bei 0:01 ab, Luftbild ohne Figur)**
+- Bild 1 = Action ganz nah an der Kamera (Tier/Figur, Essen fliegt, Maul auf) – erst DANACH der Drohnenflug.
+- Am Ende eine Frage einblenden (CAP_STYLE.end = {text, from}), z. B. „WAS WÜRDEST DU WERFEN?“ → Kommentare.
+- Nach jedem Upload: Nutzer schickt Analysen + Beibehaltungsrate; die Absprung-Sekunde im nächsten Video gezielt verbessern.
 **Text & Lesbarkeit**
 - Schilder mit Regel/Zahl mind. **1,7–2 s** zeigen (Kinder müssen lesen können). Nie nur 0,5 s.
 - Hände halten Zettel/Rechnungen nur an den **Rändern**; die wichtige Zahl („2.000 €“) frei und groß.

@@ -106,7 +106,10 @@ export const SetBefore: React.FC<P> = ({f}) => {
   if (hippoPond) X.push(<Hippo key="hip" p={[POND[0], -0.62, POND[2] + 0.1]} ry={0.5} t={t} />);
 
   // ================================================================ shots
-  if (n === 'drone') {   // hook: flight over the town onto Sam about to throw
+  if (n === 'drone') {   // HOOK (data: most people left at 0:01): frame 1 = a crocodile snaps a flying hot dog right at the lens, then the camera pulls up into the drone flight
+    const u = cl((t + 0.06) / 0.34), hp: V3 = [4.45, 0.5 + 1.2 * (1 - u) + 0.5 * 4 * u * (1 - u), 12.5 - 2.4 * (1 - u)];
+    X.push(<Croc key="hookcr" p={[6.2, 0, 12.5]} ry={-Math.PI / 2} t={t} s={1.3} jaw={t < 0.3 ? 0.85 : 0.85 * (1 - sm((t - 0.3) / 0.12)) + 0.1} />);
+    X.push(<HotDog key="hookhd" p={t < 0.28 ? hp : [4.45, 0.5, 12.5]} r={[t < 0.28 ? t * 4 : 0, Math.PI / 2, 0.25]} s={2.6} />);
     add({who: 'sam', p: [3, 0, 6.6], ry: Math.PI / 2, expr: 'grin'}); X.push(<HotDog key="hd" p={fwd([3, 0, 6.6], Math.PI / 2, [-0.24, 1.0, 0.25])} r={[0, 0.2, 0.3]} s={2.4} />);
     add({who: 'kid', p: [-2, 0, 7.0], ry: Math.PI / 2, expr: 'wow'});
   }

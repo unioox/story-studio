@@ -10,4 +10,4 @@ export const END_REAL = 92.19;
 export const VOICE_END = 92.19;
 export const WARP: [number, number][] = [[0, 0], [92.19, 92.19]];
 export const warp = (t: number) => t;
-export const CAP_STYLE = {upper: true, hl: ["stadt", "haustiere", "essen", "tier", "keks", "meerschweinchen", "brezel", "pinguin", "döner", "krokodil", "oma", "schnitzel", "dienstag", "nilpferd", "bürgermeister", "hochzeitstorte", "wal", "kevin", "erbse", "ameise", "hugo", "huss", "wettwerfen", "riese", "ameisen", "millionen", "erbsen", "folgt", "bäcker", "pool"], red: ["niemand", "schwächsten", "aufgewacht", "hungrig", "nichts", "gelacht", "aufessen"]};
+export const CAP_STYLE = {upper: true, hl: ["stadt", "haustiere", "essen", "tier", "keks", "meerschweinchen", "brezel", "pinguin", "döner", "krokodil", "oma", "schnitzel", "dienstag", "nilpferd", "bürgermeister", "hochzeitstorte", "wal", "kevin", "erbse", "ameise", "hugo", "huss", "wettwerfen", "riese", "ameisen", "millionen", "erbsen", "folgt", "bäcker", "pool"], red: ["niemand", "schwächsten", "aufgewacht", "hungrig", "nichts", "gelacht", "aufessen"], end: {text: "WAS WÜRDEST DU WERFEN?", from: 90.44}};
