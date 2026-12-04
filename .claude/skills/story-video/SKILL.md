@@ -41,7 +41,7 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Wer läuft, läuft wirklich (`mode='go'`), nicht auf der Stelle.
 
 ## Format-Regeln (aus Branchen-Guides, Stand Dez 2026)
-- Tempo: ca. 3,7 Wörter/s gesprochen → 30 s ≈ 110 Wörter, 60 s ≈ 220. Sätze 3–9 Wörter (max 12), Punkte statt Gedankenstriche, Zahlen ausschreiben.
+- Tempo (gemessen an 61 Videos): beim Sprechen 3,4–4,0 Wörter/s, übers GANZE Video aber nur 2,3–2,8 Wörter/s – die Hits lassen 1–3 Pausen ohne Sprache (1–2 s, nur Musik + Bild) an großen Momenten (Wendung, Monster, Verfolgung). Flops reden ununterbrochen. → 70 s ≈ 190–200 Wörter. Sätze 3–9 Wörter (max 12), Punkte statt Gedankenstriche, Zahlen ausschreiben.
 - Schnitt alle 0,9–1,3 s (≈ ein Shot pro 3–5 Wörter). Nie zweimal hintereinander dieselbe Einstellungsgröße (Nah → Halbtotale → Totale → Detail …). Pro Shot genau EINE Kamerabewegung.
 - Gesicht der Hauptfigur im oberen Bilddrittel; Untertitel sitzen bei ca. 64 % Bildhöhe.
 - Beats: Hook („In dieser Stadt … Außer mir.“, < 10 Wörter) → Huss-Sting (1–2 s) → Welt → Ziel → Training → Rückschlag → Neues Training → Krise → Höhepunkt → Loop-Satz (bricht ab und führt zurück zum ersten Satz).
