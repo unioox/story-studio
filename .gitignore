@@ -2,5 +2,3 @@ stills/
 __pycache__/
 *.log
 
-# Essen werfen: not ready for the studio yet (jobs.txt makes it visible)
-vN/jobs.txt
