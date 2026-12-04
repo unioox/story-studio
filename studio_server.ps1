@@ -61,7 +61,9 @@ function Reset-Video($v) {
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -Force -ErrorAction SilentlyContinue }
   LogIt "RESET $($v.name)"
 }
-function Jobs-Hash($v) { try { return (Get-FileHash (Join-Path $v.dir 'jobs.txt') -Algorithm MD5).Hash } catch { return '' } }
+function Jobs-Hash($v) { try { $fs = @(Join-Path $v.dir 'jobs.txt'); $sd = Join-Path $v.dir 'story'
+    if (Test-Path $sd) { $fs += @(Get-ChildItem $sd -File | Sort-Object Name | ForEach-Object { $_.FullName }); $fs += (Join-Path $v.dir 'voice.mp3') }
+    return (($fs | Where-Object { Test-Path $_ } | ForEach-Object { (Get-FileHash $_ -Algorithm MD5).Hash }) -join '') } catch { return '' } }
 function Start-Render($name, $fast) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
   $hf = Join-Path $v.dir '.jobs_hash'; $h = Jobs-Hash $v; $old = if (Test-Path $hf) { Get-Content $hf -Raw } else { '' }
@@ -72,11 +74,12 @@ function Start-Render($name, $fast) {
   if ($stale -and $v.have -gt 0) { Msg 'Video wurde geaendert - alte Bilder werden geloescht ...'; Reset-Video $v; $v = Find-Video $name }
   Set-Content $hf $h -NoNewline
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
-  $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start' }
+  $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start'; kit = (ReadJson (Join-Path $v.dir 'remotion.json')); gls = @('angle', 'angle', 'swangle') }
   $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; LogIt "RENDER $name fast=$fast blender=$(Blender-Path)"; Step
 }
 function Step {
   $j = $script:J; if (-not $j) { return }; $v = $j.v
+  if ($j.kit -and @('start', 'k_dlnode', 'k_install', 'k_render') -contains $j.phase) { Kit-Step; return }
   switch ($j.phase) {
     'start' { $B = Blender-Path; if ($B) { $j.B = $B; $j.phase = 'scene'; Next-Scene } else { Msg 'Blender 4.2 wird einmalig geladen (350 MB) ...'; $S.phase = 'Blender laden'; $dst = Join-Path $TOOLS 'blender'; New-Item -ItemType Directory -Force $dst | Out-Null
         $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$dst\b.zip`" https://download.blender.org/release/Blender4.2/blender-4.2.23-windows-x64.zip && tar.exe -xf `"$dst\b.zip`" -C `"$dst`" && del `"$dst\b.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_blender' } }
@@ -94,11 +97,11 @@ function Step {
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
 }
-function Run-Hidden($exe, $args2, $log) {
+function Run-Hidden($exe, $args2, $log, $wd = $R) {
   # startet ein Programm unsichtbar und schreibt alles in $log (robuster als Start-Process -Redirect...)
   $line = '/c ""' + $exe + '" ' + $args2 + ' > "' + $log + '" 2>&1"'
   LogIt "START: cmd.exe $line"
-  try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; LogIt $S.err; return $null }
+  try { return Start-Process -FilePath cmd.exe -ArgumentList $line -WorkingDirectory $wd -WindowStyle Hidden -PassThru -ErrorAction Stop } catch { $S.err = "Start fehlgeschlagen: $_"; LogIt $S.err; return $null }
 }
 function Next-Scene { try { Next-Scene-Inner } catch { $S.err = "$_"; LogIt ("FEHLER in Szene-Start: $_ | " + $_.InvocationInfo.PositionMessage); Fail 'Szene konnte nicht gestartet werden.' } }
 function Next-Scene-Inner {
@@ -121,7 +124,10 @@ function Assemble {
     Fail 'ffmpeg konnte nicht geladen werden.'; return }
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
   $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue
-  $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog; $j.phase = 'assemble'
+  if ($j.kit) { $pad = "$($v.total - 1)".Length; $fps = $(if ($j.kit.fps) { $j.kit.fps } else { 30 })
+    $j.p = Run-Hidden $ff ('-y -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "' + $tmp + '"') $alog }
+  else { $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog }
+  $j.phase = 'assemble'
   if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
 }
 function Progress {
@@ -136,6 +142,53 @@ function Progress {
 function Fail($t) { if ($S.err) { $t = "$t  (Grund: $($S.err))" }; LogIt "FAIL: $t"; $S.err = $t; Msg $t; $S.phase = 'Fehler'; End-Job }
 function End-Job { $script:J = $null; $S.busy = $false }
 function Stop-Job { $j = $script:J; if ($j -and $j.p -and -not $j.p.HasExited) { try { & taskkill.exe /T /F /PID $j.p.Id | Out-Null } catch {} }; Msg 'Gestoppt. Beim naechsten Rendern geht es an der Stelle weiter.'; $S.phase = ''; End-Job }
+
+# ---------- PC-Render mit dem Kit (Remotion + Node.js), fuer Videos mit remotion.json ----------
+$KIT = Join-Path $R 'kit\code'
+$NODE_ZIP = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-win-x64.zip'
+function Node-Dir { $d = Get-ChildItem $TOOLS -Directory -Filter 'node-v*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d -and (Test-Path "$($d.FullName)\node.exe")) { return $d.FullName }
+  $c = Get-Command node.exe -ErrorAction SilentlyContinue; if ($c) { return (Split-Path $c.Source) }; return $null }
+function Kit-Cli { return (Join-Path $KIT 'node_modules\@remotion\cli\remotion-cli.js') }
+function Kit-Step {
+  $j = $script:J; $v = $j.v
+  switch ($j.phase) {
+    'start' {
+      if (-not (Test-Path (Join-Path $KIT 'package.json'))) { Fail 'Das Kit fehlt: lege kit.zip von Claude in den Ordner NEU und klicke auf Aktualisieren.'; return }
+      $nd = Node-Dir
+      if (-not $nd) { Msg 'Node.js wird einmalig geladen (30 MB) ...'; $S.phase = 'Node laden'
+        $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\node.zip`" $NODE_ZIP && tar.exe -xf `"$TOOLS\node.zip`" -C `"$TOOLS`" && del `"$TOOLS\node.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'k_dlnode'; return }
+      $j.nd = $nd; if ($env:PATH -notlike "$nd;*") { $env:PATH = "$nd;$env:PATH" }
+      if (-not (Test-Path (Kit-Cli))) { Msg 'Programm wird einmalig eingerichtet (dauert ca. 5-10 Min) ...'; $S.phase = 'Einrichten'
+        $j.log = Join-Path $v.dir 'install_log.txt'; $j.p = Run-Hidden (Join-Path $nd 'npm.cmd') 'ci --no-audit --no-fund' $j.log $KIT; $j.phase = 'k_install'
+        if (-not $j.p) { Fail 'npm konnte nicht gestartet werden.' }; return }
+      Kit-Render }
+    'k_dlnode' { if ($j.p.HasExited) { if (Node-Dir) { $j.phase = 'start'; Kit-Step } else { Fail 'Node.js konnte nicht geladen werden (Internet?).' } } }
+    'k_install' { if ($j.p.HasExited) { if (Test-Path (Kit-Cli)) { $j.phase = 'start'; Kit-Step } else { Fail ("Einrichten fehlgeschlagen - schick Claude die Datei {0}\install_log.txt" -f $v.name) } } }
+    'k_render' {
+      if ($j.p.HasExited) {
+        if ((FrameCount (Join-Path $v.dir 'sc0')) -ge $v.total) { New-Item -ItemType File -Force (Join-Path $v.dir 'sc0\done') | Out-Null; Assemble }
+        elseif ($j.g -lt 2) { $j.g++; LogIt "Kit-Render neu (Versuch $($j.g), gl=$($j.gls[$j.g]))"; Kit-Render }
+        else { Fail ("Fehler beim Rendern - schick Claude die Datei {0}\log0.txt" -f $v.name) } }
+      elseif (-not (Test-Path (Join-Path $v.dir 'sc0\f_*.jpg')) -and $S.cur -eq 0) { Msg ("Programm startet und baut die Stadt ... " + (Zeit ((Get-Date) - $j.t0).TotalSeconds)) }
+      else { Progress } }
+  }
+}
+function Kit-Render {
+  $j = $script:J; $v = $j.v; $k = $j.kit; $out = Join-Path $v.dir 'sc0'; New-Item -ItemType Directory -Force $out | Out-Null
+  if (Test-Path (Join-Path $out 'done')) { Assemble; return }
+  & robocopy.exe (Join-Path $v.dir 'story') (Join-Path $KIT "src\videos\$($k.video)") /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+  $pd = Join-Path $KIT "public\$($k.voice)"; New-Item -ItemType Directory -Force $pd | Out-Null; Copy-Item (Join-Path $v.dir 'voice.mp3') (Join-Path $pd 'voice.mp3') -Force
+  # weitermachen wo es aufgehoert hat (die letzten Bilder sicherheitshalber neu)
+  Get-ChildItem $out -Filter 'f_*.jpg' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 12 | Remove-Item -Force -ErrorAction SilentlyContinue
+  $pad = "$($v.total - 1)".Length; $from = 0
+  while ($from -lt $v.total -and (Test-Path (Join-Path $out ('f_' + "$from".PadLeft($pad, '0') + '.jpg')))) { $from++ }
+  $env:VIDEO = $k.video; Remove-Item env:REMOTION_LOOK -ErrorAction SilentlyContinue
+  $j.log = Join-Path $v.dir 'log0.txt'; $j.t0 = Get-Date; $S.phase = 'Rendern'; $j.i = 0
+  LogIt "KIT $($k.video) Bilder $from-$($v.total - 1) gl=$($j.gls[$j.g])"
+  $a = '"' + (Kit-Cli) + '" render src/index.ts Video "' + $out + '" --sequence --image-format=jpeg --jpeg-quality=92 --image-sequence-pattern="f_[frame].jpg" --timeout=120000 --gl=' + $j.gls[$j.g] + ' --frames=' + $from + '-' + ($v.total - 1)
+  $j.p = Run-Hidden (Join-Path $j.nd 'node.exe') $a $j.log $KIT; $j.phase = 'k_render'
+  if (-not $j.p) { Fail 'Das Programm konnte nicht gestartet werden.' }
+}
 
 # ---------- HTTP ----------
 function Send($ctx, $body, $type = 'application/json; charset=utf-8', $code = 200) {
