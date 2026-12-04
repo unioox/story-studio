@@ -222,7 +222,7 @@ export const Church: React.FC<{p: V3; ry?: number; t?: number}> = ({p, ry = 0, t
     {[-3.51, 3.51].map((x) => [3, 0, -3].map((z) => <mesh key={x + ':' + z} position={[x, 3.4, z]} rotation={[0, x > 0 ? Math.PI / 2 : -Math.PI / 2, 0]} material={stainMat()}><planeGeometry args={[1.1, 2.6]} /></mesh>))}
     {[-3.5, 3.5].map((x) => [4.6, 1.5, -1.5, -4.6].map((z) => <B key={'bt' + x + z} p={[x * 1.02, 2.6, z]} s={[0.3, 5.2, 0.4]} c={trim} />))}
     <mesh position={[0, 7.3, 5.82]} material={roseMat()}><circleGeometry args={[1.1, 32]} /></mesh>
-    <B p={[0, 9.5, 6.4]} s={[3.6, 19, 3.6]} c={wall} rough={0.8} />
+    <B p={[0, 7.85, 6.4]} s={[3.6, 15.7, 3.6]} c={wall} rough={0.8} />
     {[3.2, 9.4, 15.5].map((y) => <B key={'band' + y} p={[0, y, 6.4]} s={[3.75, 0.2, 3.75]} c={trim} />)}
     <mesh position={[0, 1.5, 8.22]} material={doorMat()}><planeGeometry args={[2.2, 3.1]} /></mesh>
     {[-1.35, 1.35].map((x) => <group key={'lamp' + x} position={[x, 2.3, 8.3]}><B p={[0, 0, -0.05]} s={[0.08, 0.3, 0.12]} c="#222" /><mesh position={[0, 0.25, 0.08]}><boxGeometry args={[0.2, 0.3, 0.2]} /><M c="#fff2c0" e="#ffd880" ei={0.8} /></mesh><B p={[0, 0.43, 0.08]} s={[0.26, 0.06, 0.26]} c="#222" /></group>)}
@@ -230,13 +230,41 @@ export const Church: React.FC<{p: V3; ry?: number; t?: number}> = ({p, ry = 0, t
     <mesh position={[0, 12.4, 8.22]}><circleGeometry args={[0.85, 32]} /><M c="#fbfbf4" /></mesh>
     <mesh position={[0, 12.4, 8.21]}><ringGeometry args={[0.85, 0.98, 32]} /><M c="#c8a050" m={0.5} /></mesh>
     <B p={[0, 12.6, 8.25]} s={[0.07, 0.5, 0.02]} c="#222" /><B p={[0.18, 12.4, 8.25]} r={[0, 0, 1.2]} s={[0.06, 0.4, 0.02]} c="#222" />
-    {[[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]].map(([x, z], i) => <B key={'pil' + i} p={[x, 17.3, 6.4 + z]} s={[0.5, 3.2, 0.5]} c={wall} />)}
+    {/* corner quoins (Eckquader) */}
+    {[-1, 1].map((sx) => [-1, 1].map((sz) => Array.from({length: 19}, (_, k) => <B key={'q' + sx + sz + k} p={[sx * 1.81, 0.4 + k * 0.8, 6.4 + sz * 1.81]} s={[k % 2 ? 0.5 : 0.75, 0.38, k % 2 ? 0.75 : 0.5]} c="#e2d8c2" />)))}
+    {/* slit windows on the tower */}
+    {[4.6, 7.4].map((y) => <B key={'sl' + y} p={[0, y, 8.21]} s={[0.28, 1.1, 0.04]} c="#2a2a38" />)}
+    {[-1, 1].map((sx) => [4.6, 7.4].map((y) => <B key={'ss' + sx + y} p={[sx * 1.81, y, 6.4]} s={[0.04, 1.1, 0.28]} c="#2a2a38" />))}
+    {/* clock on all four sides */}
+    {[[1.82, 6.4, Math.PI / 2], [-1.82, 6.4, -Math.PI / 2], [0, 4.58, Math.PI]].map(([x, z, r], i) => <group key={'clk' + i} position={[x, 12.4, z]} rotation={[0, r, 0]}>
+      <mesh><circleGeometry args={[0.85, 32]} /><M c="#fbfbf4" /></mesh><mesh position={[0, 0, -0.01]}><ringGeometry args={[0.85, 0.98, 32]} /><M c="#c8a050" m={0.5} /></mesh>
+      <B p={[0, 0.2, 0.03]} s={[0.07, 0.5, 0.02]} c="#222" /><B p={[0.18, 0, 0.03]} r={[0, 0, 1.2]} s={[0.06, 0.4, 0.02]} c="#222" /></group>)}
+    {/* gallery with railing under the belfry */}
+    <B p={[0, 15.6, 6.4]} s={[4.5, 0.22, 4.5]} c={trim} />
+    {[-1, 1].map((sd) => <B key={'rlx' + sd} p={[0, 16.05, 6.4 + sd * 2.18]} s={[4.4, 0.06, 0.06]} c="#5a4a3a" />)}{[-1, 1].map((sd) => <B key={'rlz' + sd} p={[sd * 2.18, 16.05, 6.4]} s={[0.06, 0.06, 4.4]} c="#5a4a3a" />)}
+    {Array.from({length: 9}, (_, k) => -2.0 + k * 0.5).flatMap((u) => [[u, 2.18], [u, -2.18], [2.18, u], [-2.18, u]]).map(([x, z], i) => <B key={'rp' + i} p={[x, 15.88, 6.4 + z]} s={[0.05, 0.4, 0.05]} c="#5a4a3a" />)}
+    {/* belfry: corner pillars + arched sound openings with wooden louvres (the bell hangs behind) */}
+    {[[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]].map(([x, z], i) => <B key={'pil' + i} p={[x, 17.35, 6.4 + z]} s={[0.6, 3.3, 0.6]} c={wall} />)}
+    {[0, 1, 2, 3].map((k) => <group key={'arch' + k} position={[0, 0, 6.4]} rotation={[0, k * Math.PI / 2, 0]}>
+      <B p={[0, 18.75, 1.62]} s={[3.0, 0.5, 0.36]} c={wall} />
+      <mesh position={[0, 18.5, 1.81]}><ringGeometry args={[1.05, 1.2, 24, 1, 0, Math.PI]} /><M c={trim} /></mesh>
+      {[16.2, 16.55, 16.9].map((y) => <B key={y} p={[0, y, 1.55]} r={[0.55, 0, 0]} s={[2.3, 0.05, 0.36]} c="#6a4a2a" />)}</group>)}
+    <B p={[0, 15.72, 6.4]} s={[3.6, 0.04, 3.6]} c="#8a7a62" />
     <B p={[0, 15.7, 6.4]} s={[3.6, 0.3, 3.6]} c={trim} /><B p={[0, 19.0, 6.4]} s={[3.9, 0.3, 3.9]} c={trim} />
     <group position={[0, 18.3, 6.4]} rotation={[bell, 0, 0]}><mesh position={[0, -0.6, 0]} castShadow><cylinderGeometry args={[0.35, 0.75, 1.0, 20, 1, true]} /><meshStandardMaterial color="#c8902a" metalness={0.8} roughness={0.3} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, -0.1, 0]}><sphereGeometry args={[0.36, 16, 8, 0, 6.3, 0, Math.PI / 2]} /><M c="#c8902a" m={0.8} r={0.3} /></mesh><mesh position={[0, -1.15, 0]}><sphereGeometry args={[0.12, 10, 8]} /><M c="#8a6020" m={0.6} /></mesh></group>
     <mesh position={[0, 22.4, 6.4]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[2.75, 6.5, 4]} /><M c={roof} r={0.6} /></mesh>
-    <B p={[0, 26.3, 6.4]} s={[0.16, 1.5, 0.16]} c="#ffc93a" /><B p={[0, 26.6, 6.4]} s={[0.8, 0.16, 0.16]} c="#ffc93a" />
-    <mesh position={[0, 25.6, 6.4]}><sphereGeometry args={[0.16, 12, 8]} /><M c="#ffc93a" m={0.6} r={0.3} /></mesh>
+    {/* spire dormers (Gauben) */}
+    {[0, 1, 2, 3].map((k) => <group key={'gb' + k} position={[0, 0, 6.4]} rotation={[0, k * Math.PI / 2, 0]}><group position={[0, 20.4, 1.15]}>
+      <B p={[0, 0, 0]} s={[0.6, 0.7, 0.6]} c={wall} /><B p={[0, 0, 0.31]} s={[0.32, 0.42, 0.02]} c="#2a2a38" />
+      <mesh position={[0, 0.5, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[0.5, 0.35, 4]} /><M c={roof} /></mesh></group></group>)}
+    {/* tower ball, weather rooster, cross */}
+    <B p={[0, 26.4, 6.4]} s={[0.09, 2.4, 0.09]} c="#c8a050" />
+    <mesh position={[0, 25.75, 6.4]}><sphereGeometry args={[0.3, 16, 12]} /><M c="#ffc93a" m={0.7} r={0.25} /></mesh>
+    <group position={[0, 26.55, 6.4]} rotation={[0, t * 0.15, 0]}>
+      <B p={[0, 0, 0]} s={[0.05, 0.32, 0.5]} c="#ffc93a" /><B p={[0, 0.25, 0.2]} s={[0.05, 0.22, 0.16]} c="#ffc93a" /><B p={[0, 0.4, 0.22]} s={[0.05, 0.09, 0.12]} c="#e0302a" />
+      <B p={[0, 0.1, -0.33]} r={[0.6, 0, 0]} s={[0.05, 0.4, 0.22]} c="#ffc93a" /><B p={[0, 0.23, 0.33]} s={[0.05, 0.05, 0.12]} c="#f29a1a" /></group>
+    <B p={[0, 27.35, 6.4]} s={[0.12, 0.9, 0.12]} c="#ffc93a" /><B p={[0, 27.55, 6.4]} s={[0.55, 0.12, 0.12]} c="#ffc93a" />
   </group>);
 };
 export const Pond: React.FC<{p: V3; r: number; t: number; splash?: number}> = ({p, r, t, splash = 0}) => (<group position={p}>
@@ -370,4 +398,12 @@ export const Confetti: React.FC<{c: V3; t: number; t0: number; n?: number; w?: n
 export const RedCarpet: React.FC<{p: V3; len: number; ry?: number}> = ({p, len, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
   <mesh position={[0, 0.012, 0]} receiveShadow><boxGeometry args={[1.2, 0.02, len]} /><M c="#c8202a" r={0.9} /></mesh>
   {[-0.62, 0.62].map((x) => <mesh key={x} position={[x, 0.014, 0]}><boxGeometry args={[0.05, 0.022, len]} /><M c="#f2c230" /></mesh>)}
+</group>);
+
+/** a big, readable hot dog: soft bun, sausage sticking out at both ends, mustard + ketchup zigzag */
+export const HotDog: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], s = 1}) => (<group position={p} rotation={r} scale={s}>
+  {[-1, 1].map((sd) => <mesh key={sd} position={[0, 0, sd * 0.028]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.75]} castShadow><capsuleGeometry args={[0.032, 0.17, 6, 12]} /><M c="#e0a050" r={0.8} /></mesh>)}
+  <mesh position={[0, 0.02, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><capsuleGeometry args={[0.024, 0.24, 6, 12]} /><M c="#b8452a" r={0.45} /></mesh>
+  {Array.from({length: 7}, (_, i) => <mesh key={'m' + i} position={[-0.09 + i * 0.03, 0.047, (i % 2 ? 0.008 : -0.008)]} rotation={[0, (i % 2 ? 0.8 : -0.8), 0]}><boxGeometry args={[0.03, 0.008, 0.006]} /><M c="#f2c418" r={0.3} /></mesh>)}
+  {Array.from({length: 6}, (_, i) => <mesh key={'k' + i} position={[-0.075 + i * 0.03, 0.045, (i % 2 ? -0.012 : 0.012)]} rotation={[0, (i % 2 ? -0.8 : 0.8), 0]}><boxGeometry args={[0.03, 0.008, 0.006]} /><M c="#d82a2a" r={0.3} /></mesh>)}
 </group>);

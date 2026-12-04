@@ -13,7 +13,7 @@ import {MOUTH} from './mouth';
 import {SHOT_REAL as R} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {SkyDome} from '../../engine/kits/suburb/sky';
-import {GuineaPig, Penguin, Croc, Hippo, Whale, Ant, AntSwarm, Cookie, Pretzel, Doner, Schnitzel, Cake, Pea, Melon, Fries, Roll, Food, FOODS,
+import {GuineaPig, Penguin, Croc, Hippo, Whale, Ant, AntSwarm, Cookie, HotDog, Pretzel, Doner, Schnitzel, Cake, Pea, Melon, Fries, Roll, Food, FOODS,
   Fence, Church, Pond, Pool, Tub, Grill, Banner, RoadSign, Podium, CellarDoor, Cat, GardenSet, Lounger, Hedge, FlowerBed, Bunting, Balloons, Confetti, RedCarpet} from './props';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'essen/voice.mp3', bed: null};
 export const useSetData = () => useMats();
@@ -46,6 +46,9 @@ const throwPose = (t: number, t0: number, weak = false): Partial<RobloxP> => {
   const R_ = L3(L3(L3(rest, wind, a), rel, b), fol, c), L_ = L3(L3(lrest, laim, a * W), lback, b * W);
   return {hands: {r: {at: R_}, l: {at: L_}, kr: back * a, kl: back * a * W}, lean: (-0.16 * a + 0.42 * b - 0.1 * c) * W * back, look: (0.25 * a - 0.35 * b) * W * back, sway: 1.6};
 };
+/** where the throwing hand is right now (local), so the food moves with the hand until it is released */
+const handAt = (t: number, t0: number, weak = false): V3 => { const h = throwPose(t, t0, weak).hands as any; const at = h?.r?.at as V3 | undefined; const k = h?.kr ?? 0;
+  const rest: V3 = [-0.24, 0.98, 0.22]; return at ? L3(rest, [at[0], at[1] + 0.02, at[2] + 0.06], k) : rest; };
 /** both hands hold something in front of the chest */
 const hold = (y = 1.02, z = 0.4, w = 0.18): RHands => ({l: {at: [w, y, z]}, r: {at: [-w, y, z]}, k: 1});
 const flail = (t: number): RHands => ({l: {at: [0.3, 1.75 + 0.12 * Math.sin(t * 13), 0.1]}, r: {at: [-0.3, 1.75 + 0.12 * Math.sin(t * 13 + 2), 0.1]}, k: 1});
@@ -104,14 +107,14 @@ export const SetBefore: React.FC<P> = ({f}) => {
 
   // ================================================================ shots
   if (n === 'drone') {   // hook: flight over the town onto Sam about to throw
-    add({who: 'sam', p: [3, 0, 6.6], ry: Math.PI / 2, expr: 'grin'}); X.push(<Cookie key="ck" p={fwd([3, 0, 6.6], Math.PI / 2, [-0.24, 0.98, 0.2])} r={[1.2, 0, 0]} />);
+    add({who: 'sam', p: [3, 0, 6.6], ry: Math.PI / 2, expr: 'grin'}); X.push(<HotDog key="hd" p={fwd([3, 0, 6.6], Math.PI / 2, [-0.24, 1.0, 0.25])} r={[0, 0.2, 0.3]} s={2.4} />);
     add({who: 'kid', p: [-2, 0, 7.0], ry: Math.PI / 2, expr: 'wow'});
   }
   if (n === 'wirft' || n === 'angerannt') {   // Sam throws a cookie down the street, a cat comes running for it
     const sp: V3 = [3, 0, 6.6], t0 = at('wirft') + 0.45;
     add({who: 'sam', p: sp, ry: Math.PI / 2, expr: t < at('angerannt') ? 'grin' : 'laugh', ...throwPose(t, t0), look: n === 'angerannt' ? 0.4 : 0});
     const q = fly(t, t0, fwd(sp, Math.PI / 2, [-0.2, 1.8, 0.4]), [11, 0.03, 7.2], 1.6, 0.8);
-    X.push(<Cookie key="ck" p={q ?? fwd(sp, Math.PI / 2, [-0.24, 0.98, 0.2])} r={[t * 9, 0, 0.5]} />);
+    X.push(<HotDog key="hd" p={q ?? fwd(sp, Math.PI / 2, handAt(t, t0))} r={q ? [t * 5, t * 2, 0] : [0, 0.2, 0.3]} s={2.4} />);
     if (n === 'angerannt') { const k = sm((t - at('angerannt')) / 1.6), cp = L3([16, 0, 8.6], [4.2, 0, 7.0], k);
       X.push(<Cat key="cat" p={cp} ry={-Math.PI / 2 - 0.2} t={t} run={k < 1} s={1.2} />); }
     add({who: 'kid', p: [-0.8, 0, 7.2], ry: Math.PI / 2, expr: 'wow'});
@@ -125,7 +128,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const lp: V3 = [-25.2, 0, 6.0], t0 = at('keks') + 0.55;
     add({who: 'leo', p: lp, ry: Math.PI, expr: n === 'meersch' ? 'laugh' : 'grin', ...throwPose(t, t0)});
     const q = fly(t, t0, fwd(lp, Math.PI, [-0.16, 1.9, 0.5]), [-25.6, 0.02, 1.4], 1.2, 0.7);
-    if (n === 'keks') X.push(<Cookie key="ck" p={q ?? fwd(lp, Math.PI, [-0.24, 0.98, 0.2])} r={[t * 8, 0, 0]} />);
+    if (n === 'keks') X.push(<Cookie key="ck" p={q ?? fwd(lp, Math.PI, handAt(t, t0))} r={[t * 8, 0, 0]} />);
     if (n === 'meersch') { const k = sm((t - at('meersch') - 0.1) / 1.0); X.push(<GuineaPig key="gp" p={L3([-25.5, 0, 1.6], [-25.15, 0, 5.3], k)} ry={0.1} t={t} run={k < 1 ? 1 : 0} s={1.4} />); }
   }
   if (n === 'brezel' || n === 'pinguin') {   // Maya throws a pretzel over the church roof, a penguin waddles round the church
@@ -133,7 +136,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     add({who: 'maya', p: mp, ry: Math.PI, expr: n === 'pinguin' ? 'wow' : 'grin', ...throwPose(t, t0), look: n === 'pinguin' ? -0.5 : 0});
     const q = fly(t, t0, fwd(mp, Math.PI, [-0.16, 1.9, 0.5]), [60, 0, -22], 15, 1.6);
     if (q && q[2] > -21) X.push(<Pretzel key="pz" p={q} r={[t * 5, t * 3, 0]} s={1.8} />);
-    if (!q) X.push(<Pretzel key="pz0" p={fwd(mp, Math.PI, [-0.24, 0.98, 0.2])} r={[1.4, 0, 0]} />);
+    if (!q) X.push(<Pretzel key="pz0" p={fwd(mp, Math.PI, handAt(t, t0))} r={[1.4, 0, 0]} />);
     if (n === 'pinguin') { const k = sm((t - at('pinguin')) / 1.0); X.push(<Penguin key="pg" p={L3([63.8, 0, 2.6], [58.4, 0, 5.9], k)} ry={-0.9 + 0.5 * k} t={t} walk={k < 1 ? 1 : 0} />); }
   }
   if (n === 'baecker') {   // the penguin delivers the baker's rolls on a scooter
@@ -145,13 +148,13 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const dp: V3 = [-61.6, 0, 7.0], t0 = at('doener') + 0.6;
     add({who: 'dad', p: dp, ry: -Math.PI / 2, expr: n === 'kroko' ? 'scared' : 'grin', hands: n === 'kroko' ? flail(t) : throwHands(t, t0)});
     const q = fly(t, t0, fwd(dp, -Math.PI / 2, [-0.16, 1.9, 0.5]), [-80, 0.05, 5.5], 6, 1.1);
-    if (n === 'doener') X.push(<Doner key="dn" p={q ?? fwd(dp, -Math.PI / 2, [-0.24, 0.98, 0.2])} r={[0, t * 6, 0.3]} s={1.6} />);
+    if (n === 'doener') X.push(<Doner key="dn" p={q ?? fwd(dp, -Math.PI / 2, handAt(t, t0))} r={[0, t * 6, 0.3]} s={1.6} />);
     if (n === 'kroko') { const k = sm((t - at('kroko')) / 1.2); X.push(<Croc key="cr" p={L3([-79, 0, 5.2], [-63.2, 0, 6.6], k)} ry={Math.PI / 2 + 0.1} t={t} run={k < 1 ? 1 : 0} s={1.3} jaw={0.5} />); }
   }
   if (n === 'oma' || n === 'dienstag') {   // Oma throws a schnitzel from the grill party: it lands on Tuesday (in the pond)
     const t0 = at('oma') + 1.0;
     add({who: 'mrsgreen', p: OMA, ry: 0.15, expr: n === 'dienstag' ? 'wow' : 'grin', ...throwPose(t, t0), look: n === 'dienstag' ? 0.6 : 0, nod: n === 'dienstag' ? -0.3 : 0});
-    if (n === 'oma') { const q = fly(t, t0, fwd(OMA, 0.15, [-0.16, 1.9, 0.5]), [-37, 45, 4], 0, 2.0); X.push(<Schnitzel key="sn" p={q ?? fwd(OMA, 0.15, [-0.24, 0.98, 0.25])} r={q ? [t * 4, 0, t * 2] : [0, 0, 0]} s={q ? 3.2 : 2.4} />); }
+    if (n === 'oma') { const q = fly(t, t0, fwd(OMA, 0.15, [-0.16, 1.9, 0.5]), [-37, 45, 4], 0, 2.0); X.push(<Schnitzel key="sn" p={q ?? fwd(OMA, 0.15, handAt(t, t0))} r={q ? [t * 4, 0, t * 2] : [0, 0, 0]} s={q ? 3.2 : 2.4} />); }
     if (n === 'dienstag') { const u = cl((t - at('dienstag')) / (20.55 - at('dienstag'))); if (u < 1) X.push(<Schnitzel key="sn2" p={[POND[0], 30 * (1 - u * u) + 0.1, POND[2]]} r={[t * 9, 0, 0]} s={1.5} />); }
     add({who: 'kid', p: [-36.8, 0, 3.7], ry: -0.4, expr: 'laugh'});
     X.push(<Calendar key="cal" p={[-37.4, 1.6, -1.15]} day={n === 'dienstag' ? 'DIENSTAG' : 'SAMSTAG'} />);
@@ -175,7 +178,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const t0 = at('wurf') + 1.1;
     add({who: 'kevin', p: KEV, ry: Math.PI / 2, expr: n === 'wurf' ? 'grin' : n === 'meter' ? 'sad' : 'wow', ...throwPose(t, t0, true), nod: n === 'gekommen' || n === 'hugo' ? 0.35 : 0});
     const q = fly(t, t0, fwd(KEV, Math.PI / 2, [-0.2, 1.15, 0.45]), PEA_AT, 0.25, 0.45);
-    X.push(<Pea key="pea" p={q ?? fwd(KEV, Math.PI / 2, [-0.24, 0.98, 0.2])} s={1.3} />);
+    X.push(<Pea key="pea" p={q ?? fwd(KEV, Math.PI / 2, handAt(t, t0, true))} s={1.3} />);
     if (n === 'meter') X.push(<Tape key="tape" a={[KEV[0] + 0.12, 0.124, KEV[2] - 0.1]} len={cl((t - at('meter')) / 0.5) * 1.0} />);
     if (n === 'gekommen' || n === 'hugo') { const k = sm((t - at('gekommen') - 0.4) / 1.6); X.push(<Ant key="hugo" p={L3([6.9, 0, 6.55], [5.46, 0, 6.43], k)} ry={-Math.PI / 2} t={t} walk={k < 1 ? 1 : 0} s={1.6} wave={n === 'hugo' ? sm((t - at('hugo') - 0.3) / 0.3) : 0} />); }
   }
@@ -281,7 +284,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const row: [RobloxP['who'], number][] = [['leo', -2.4], ['maya', -0.6], ['dad', 1.2], ['mrsgreen', 3.0], ['mayor', 4.8], ['mom', 6.6]];
     row.forEach(([who, x], i) => { const p: V3 = [x, 0, 6.0], t0 = at('erbsen') + 0.4 + i * 0.32;
       add({who, p, ry: 0, expr: 'sad', ...throwPose(t, t0, true), nod: 0.15});
-      const q = fly(t, t0, fwd(p, 0, [-0.2, 1.15, 0.45]), [x - 0.2, 0.03, 7.0], 0.25, 0.45); X.push(<Pea key={'p' + i} p={q ?? fwd(p, 0, [-0.24, 0.98, 0.2])} s={1.3} />); });
+      const q = fly(t, t0, fwd(p, 0, [-0.2, 1.15, 0.45]), [x - 0.2, 0.03, 7.0], 0.25, 0.45); X.push(<Pea key={'p' + i} p={q ?? fwd(p, 0, handAt(t, t0, true))} s={1.3} />); });
     X.push(<Penguin key="pg" p={[-1.5, 0, 6.9]} ry={0.3} t={t} />, <Croc key="cr" p={[8.6, 0, 6.4]} ry={-0.6} t={t} s={0.9} />);
   }
   if (n === 'hugobm') {   // FEST: Hugo is mayor now - garlands over the street, balloons, red carpet, confetti, everyone cheers
