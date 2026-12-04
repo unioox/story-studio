@@ -46,7 +46,8 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Gesicht der Hauptfigur im oberen Bilddrittel; Untertitel sitzen bei ca. 64 % Bildhöhe.
 - Beats: Hook („In dieser Stadt … Außer mir.“, < 10 Wörter) → Huss-Sting (1–2 s) → Welt → Ziel → Training → Rückschlag → Neues Training → Krise → Höhepunkt → Loop-Satz (bricht ab und führt zurück zum ersten Satz).
 - Dreierregel mit absurd steigendem drittem Punkt.
-- 3–5 Huss-Läufe pro Story, jedes „Huss“ ≈ 0,23 s, immer auf eine Aktion mit schnellen (Motion-Blur-)Armen.
+- 3–5 Huss-Läufe pro Story, jedes „Huss“ ≈ 0,16 s (User: 0,23 s war zu langsam; Werkzeug: ask-kit/tools/huss_tighten.py, Modus `shift` vor dem Rendern, `pad` bei schon gerenderten Videos), immer auf eine Aktion mit schnellen (Motion-Blur-)Armen.
+- Schilder/Rechnungen/Zettel mit Text: Hände nur an den RÄNDERN, die wichtige Zahl (z. B. „2.000 €“) muss frei und lesbar sein, im Close-up gross genug.
 - Untertitel: Wort für Wort, GROSSBUCHSTABEN. Weiß normal; Gelb (#FFD500) für Namen, Zahlen, Pointe und jedes HUSS; Rot (#FF3B30) für Gefahr/Angst/Scheitern. Ca. jedes 5. Wort farbig.
 - Kein Text im 3D-Bild selbst (Schilder leer), alle Texte kommen im Schnitt dazu.
 

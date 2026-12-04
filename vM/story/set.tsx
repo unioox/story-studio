@@ -41,7 +41,7 @@ const Bill: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => {
     g.strokeStyle = '#999'; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 520); g.lineTo(560, 520); g.stroke();
     g.textAlign = 'center'; g.fillStyle = '#222'; g.font = '900 44px "Arial Black", Arial, sans-serif'; g.fillText('ZU ZAHLEN:', 300, 600);
     g.fillStyle = '#c8202a'; g.font = '900 104px "Arial Black", Arial, sans-serif'; g.fillText('2.000 €', 300, 720); }), []);
-  return <mesh position={p} rotation={[0, ry, 0]} material={mat} castShadow><planeGeometry args={[0.42, 0.56]} /></mesh>;
+  return <mesh position={p} rotation={[0, ry, 0]} material={mat} castShadow><planeGeometry args={[0.46, 0.62]} /></mesh>;
 };
 const Coins: React.FC<{piles: [number, number, number, number][]}> = ({piles}) => {
   const items: React.ReactNode[] = []; let k = 0;
@@ -224,8 +224,8 @@ export const SetBefore: React.FC<P> = ({f}) => {
       extra.push(<Cat key="cat2" p={fwd(kp, 0, [0, 0.86, 0.32])} ry={Math.PI / 2} s={1.1} />); }
     if (n === 'katze' || n === 'katze2') { extra.push(<Shed key="shed" p={[-20.6, 0, 3.4]} />, <Ladder key="lad" p={[-19.35, 0, 3.4]} />); }
     if (n === 'rechnung' || n === 'zahlen' || n === 'zweitausend') { const mp: V3 = [2, 0, 6.4];
-      ppl.push({who: 'mayor', p: mp, ry: 0, t, blink: true, expr: n === 'rechnung' ? 'worried' : 'scared', nod: n === 'rechnung' ? 0.12 : -0.04, hands: {l: {at: [0.2, 1.22, 0.42]}, r: {at: [-0.2, 1.22, 0.42]}, k: 1}});
-      extra.push(<Bill key="bill" p={[2, 1.3, 6.86]} />); }
+      ppl.push({who: 'mayor', p: mp, ry: 0, t, blink: true, expr: n === 'rechnung' ? 'worried' : 'scared', nod: n === 'rechnung' ? 0.12 : -0.04, hands: {l: {at: [0.29, 1.34, 0.44]}, r: {at: [-0.29, 1.34, 0.44]}, k: 1}});
+      extra.push(<Bill key="bill" p={[2, 1.34, 6.88]} />); }
     if (n === 'undich') ppl.push({who: 'kevin', p: [4.7, 0, 6.4], ry: 0, t, blink: true, expr: 'grin', talk: talk(t), look: -0.2});
     if (n === 'reichste') { const hop = 0.12 * Math.abs(Math.sin((t - 27.6) * 7));
       ppl.push({who: 'kevin', p: [0, 0.98 + hop, 6.2], ry: 0.15, t, expr: 'laugh', hands: {l: {at: [0.42, 2.05, 0.05]}, r: {at: [-0.42, 2.05, 0.05]}, k: 1}, talk: talk(t)});

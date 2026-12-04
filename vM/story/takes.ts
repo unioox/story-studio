@@ -27,7 +27,7 @@ export const TAKES: Take[] = [
   {name: 'wecker2', why: 'close on the clock in his hands', keys: [K(R.wecker2, ['pos:1.6,1.05,8.55,0.3'], 'CU', 15, 18, 46, {push: 1.08})]},
   {name: 'rechnung', why: 'morning: the mayor reads the sleep bill', keys: [K(R.rechnung, ['pos:2,1.5,6.4,0.75'], 'MS', 25, -14, 46, {push: 1.1, arc: -14})]},
   {name: 'zahlen', why: 'his shocked face', keys: [K(R.zahlen, ['pos:2,1.95,6.4,0.32'], 'CU', -10, 4, 40, {push: 1.08})]},
-  {name: 'zweitausend', why: 'the bill: 2.000 EUR', keys: [K(R.zweitausend, ['pos:2,1.3,6.86,0.32'], 'CU', 0, 2, 40, {push: 1.14})]},
+  {name: 'zweitausend', why: 'the bill: 2.000 EUR', keys: [K(R.zweitausend, ['pos:2,1.34,6.88,0.36'], 'CU', 0, 2, 40, {push: 1.14})]},
   {name: 'undich', why: 'und ich? Kevin grins', keys: [K(R.undich, ['pos:4.7,1.38,6.4,0.34'], 'CU', 20, 4, 40, {push: 1.12, arc: -10})]},
   {name: 'reichste', why: 'Kevin on a mountain of coins, crane up', keys: [K(R.reichste, ['pos:0,2.1,6.2,0.85'], 'MS', 10, -16, 48, {}), K(R.reichste + 0.35, ['pos:0,1.3,6.2,2.0'], 'WS', 15, 32, 46, {move: 'dolly', lead: 0.0, dur: 1.1})]},
   {name: 'schlafe', why: 'now Kevin sleeps twelve hours', keys: [K(R.schlafe, ['pos:-2.1,0.85,7.43,0.5'], 'CU', 30, 55, 45, {push: 1.08})]},
