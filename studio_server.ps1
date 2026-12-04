@@ -99,6 +99,8 @@ function Step {
     'dl_ff' { if ($j.p.HasExited) { $j.phase = 'assemble'; Assemble } }
     'assemble' { if ($j.p.HasExited) { $tmp = Join-Path $v.dir 'final.mp4'
         if (Test-Path $tmp) { try { Copy-Item $tmp $v.mp4 -Force } catch { LogIt "Kopieren nach $($v.mp4) fehlgeschlagen: $_" } }
+        $kl = Join-Path $v.dir 'klein.mp4'; if (Test-Path $kl) { $pd = Join-Path $FERTIG 'Pruefen'; New-Item -ItemType Directory -Force $pd | Out-Null
+          try { Copy-Item $kl (Join-Path $pd (("$($v.title) - klein.mp4") -replace '[\\/:*?"<>|]', '_')) -Force } catch {} }
         if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
@@ -129,9 +131,9 @@ function Assemble {
       $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\ff.zip`" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip && tar.exe -xf `"$TOOLS\ff.zip`" -C `"$TOOLS`" && del `"$TOOLS\ff.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_ff'; return }
     Fail 'ffmpeg konnte nicht geladen werden.'; return }
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
-  $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue
+  $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue; Remove-Item (Join-Path $v.dir 'klein.mp4') -ErrorAction SilentlyContinue
   if ($j.kit) { $pad = "$($v.total - 1)".Length; $fps = $(if ($j.kit.fps) { $j.kit.fps } else { 30 })
-    $j.p = Run-Hidden $ff ('-y -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "' + $tmp + '"') $alog }
+    $j.p = Run-Hidden $ff ('-y -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "' + $tmp + '" -vf scale=432:768 -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -c:a aac -b:a 64k -shortest -movflags +faststart "' + (Join-Path $v.dir 'klein.mp4') + '"') $alog }
   else { $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog }
   $j.phase = 'assemble'
   if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
