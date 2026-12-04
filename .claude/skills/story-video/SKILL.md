@@ -63,6 +63,12 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Passanten: Kenney „Blocky Characters“ (assets/blocky-characters, CC0) über kperson()/person(); Kevin bleibt unser eigenes Modell.
 - Nie Storys/Texte anderer Kanäle kopieren, nur das Format.
 
+## Kamera (Nutzer: "die Kamera macht vieles aus")
+- Die Kamera ist IMMER in Bewegung (SensBlox: 75–90 % der Zeit): jede Einstellung mindestens Heranfahren, oft Kreisen/seitlich Mitfahren.
+- Hook = ein langer Drohnenflug hoch über die ganze Stadt, der in die Straße/zum Regel-Objekt runterstürzt.
+- Ortswechsel/Tag-Nacht: Flug über die Stadt. Laufende Figuren: Kamera fliegt mit. Ende: Kamera steigt hoch über die Stadt.
+- Keine Reißschwenks ohne Grund (nur bei Würfen), Zoom-Ruck nur leicht.
+
 ## Zusammenarbeit
 - Kleine Fehler, die der Nutzer meldet: einfach beheben und sammeln, NICHT nach jedem Fix ein neues Video rendern und schicken. Neues Video erst, wenn mehrere Fixes drin sind oder der Nutzer es will.
 
