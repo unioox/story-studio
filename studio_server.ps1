@@ -17,7 +17,12 @@ try { $L.Start() } catch { Open-App; exit }   # laeuft schon -> nur Fenster oeff
 
 function ReadJson($p) { if (Test-Path $p) { try { return Get-Content $p -Raw -Encoding UTF8 | ConvertFrom-Json } catch {} }; return $null }
 function FrameCount($dir) { return @(Get-ChildItem $dir -Filter 'f_*.jpg' -ErrorAction SilentlyContinue).Count }
+$HIDEF = Join-Path $R 'ausgeblendet.json'   # nur auf diesem PC: {hide: [...], show: [...]}
+function Hide-List { $h = ReadJson $HIDEF; if (-not $h) { $h = [pscustomobject]@{ hide = @(); show = @() } }; return $h }
+function Set-Hidden($n, $on) { $h = Hide-List; $hide = @($h.hide | Where-Object { $_ -and $_ -ne $n }); $show = @($h.show | Where-Object { $_ -and $_ -ne $n })
+  if ($on) { $hide += $n } else { $show += $n }; ConvertTo-Json @{ hide = $hide; show = $show } | Set-Content $HIDEF -Encoding UTF8 }
 function Get-Videos {
+  $HL = Hide-List
   Get-ChildItem $R -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'jobs.txt') } | Sort-Object Name -Descending | ForEach-Object {
     $d = $_.FullName; $cfg = ReadJson (Join-Path $d 'video.json')
     $jobs = @(Get-Content (Join-Path $d 'jobs.txt') | Where-Object { $_.Trim() } | ForEach-Object { $a = $_ -split '\s+'; [pscustomobject]@{ Shot = $a[0]; N = [int]$a[1]; V = $(if ($a.Count -gt 2) { $a[2] } else { '0' }) } })
@@ -27,6 +32,7 @@ function Get-Videos {
     $st = if (Test-Path $mp4) { 'fertig' } elseif ($have -ge $tot) { 'bilder' } elseif ($have -gt 0) { 'halb' } else { 'neu' }
     $tj = ReadJson (Join-Path $d 'timing.json'); $len = if ($tj) { [math]::Round($tj.scenes[-1].t1 + 2.6) } else { 0 }
     [pscustomobject]@{ name = $_.Name; dir = $d; title = $title; jobs = $jobs; total = $tot; have = $have; status = $st; mp4 = $mp4; len = $len; scenes = $jobs.Count
+      hidden = [bool](($HL.hide -contains $_.Name) -or ($cfg.archiv -and -not ($HL.show -contains $_.Name)))
       caption = "$($cfg.caption)"; hashtags = "$($cfg.hashtags)"; pin = "$($cfg.pin)"; post = "$($cfg.post)"; mood = $(if ($cfg.mood) { $cfg.mood } else { 'golden' }) }
   }
 }
@@ -216,11 +222,12 @@ while ($L.IsListening) {
   try {
     switch ($path) {
       '/' { Send $ctx ([IO.File]::ReadAllText((Join-Path $R 'studio.html'), [Text.Encoding]::UTF8)) 'text/html; charset=utf-8' }
-      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
+      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, hidden, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
       '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
       '/api/render' { Start-Render $q['v'] ($q['fast'] -eq '1'); Send $ctx '{"ok":true}' }
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
+      '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
       '/api/sync' { if (-not $script:J) { Do-Sync }; Send $ctx '{"ok":true}' }
       '/api/open' { $v = Find-Video $q['v']; if ($v -and (Test-Path $v.mp4)) { Start-Process $v.mp4 }; Send $ctx '{"ok":true}' }
       '/api/folder' { Start-Process explorer.exe $FERTIG; Send $ctx '{"ok":true}' }

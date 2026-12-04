@@ -71,6 +71,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
   <section class="side">
     <h3>Deine Videos</h3>
     <div class="list panel" style="padding:8px" id="list"></div>
+    <button class="btn" id="archbtn" onclick="ARCH=!ARCH;loadVideos()" style="font-size:12px;padding:8px">🗂 Archiv zeigen</button>
     <button class="btn" onclick="api('sync')">⟳ Neue Videos holen</button>
     <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="api('folder')">📁 Fertig</button><button class="btn" style="flex:1" onclick="api('where')">⚙ Speicherort</button></div>
     <div class="where" id="where"></div>
@@ -89,6 +90,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
         <label class="fast"><input type="checkbox" id="fast"> ⚡ Schnell (Eevee)</label>
         <div style="display:flex;gap:8px"><button class="btn stop" id="stop" onclick="api('stop')" style="flex:1">■ Stopp</button><button class="btn" id="open" onclick="api('open',sel)" style="flex:1">▶ Ansehen</button></div>
         <button class="btn" id="reset" onclick="resetV()" style="font-size:12px;padding:8px">🗑 Neu rendern (Bilder löschen)</button>
+        <button class="btn" id="hide" onclick="hideV()" style="font-size:12px;padding:8px">🙈 Ausblenden</button>
       </div>
     </div>
     <div class="lbl">TikTok-Text</div>
@@ -108,13 +110,16 @@ try{sel=localStorage.getItem('sel')}catch(e){}
 const $=id=>document.getElementById(id);
 const BAD={neu:'NEU',halb:'HALB FERTIG',bilder:'BILDER FERTIG',fertig:'FERTIG ✓'};
 async function api(a,v){await fetch('/api/'+a+(v?'?v='+encodeURIComponent(v):'')).catch(()=>{});setTimeout(loadVideos,400)}
+let ARCH=false;
+function hideV(){const v=V.find(x=>x.name===sel);if(!v)return;fetch('/api/hide?v='+encodeURIComponent(sel)+'&on='+(v.hidden?'0':'1')).then(()=>{if(!v.hidden)sel=null;setTimeout(loadVideos,300)})}
 function resetV(){const v=V.find(x=>x.name===sel);if(!v||ST.busy)return;if(confirm('Alle gerenderten Bilder von "'+v.title+'" löschen und später komplett neu rendern?'))api('reset',sel)}
 function render(){if(!sel)return;try{localStorage.setItem('fast',$('fast').checked?'1':'0')}catch(e){};fetch('/api/render?v='+encodeURIComponent(sel)+($('fast').checked?'&fast=1':'')).then(()=>setTimeout(loadVideos,400));$('s2').classList.add('on')}
 async function loadVideos(){try{const r=await (await fetch('/api/videos')).json();V=r.videos||[];$('where').textContent='Speicherort: '+r.where;
- if(!V.find(v=>v.name===sel))sel=V.length?V[0].name:null;drawList();drawSel()}catch(e){}}
-function drawList(){$('list').innerHTML=V.map(v=>`<div class="vid ${v.name===sel?'sel':''}" onclick="pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}"><div style="min-width:0;flex:1"><b>${v.title}</b><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div><small>${v.have} / ${v.total} Bilder</small></div></div>`).join('')||'<div style="padding:14px;color:var(--dim)">Noch keine Videos.</div>'}
+ const vis=V.filter(v=>ARCH||!v.hidden);if(!vis.find(v=>v.name===sel))sel=vis.length?vis[0].name:null;drawList();drawSel()}catch(e){}}
+function drawList(){const nh=V.filter(v=>v.hidden).length;$('archbtn').textContent=ARCH?'🗂 Archiv verstecken':'🗂 Archiv zeigen ('+nh+')';$('archbtn').style.display=nh?'':'none';
+ $('list').innerHTML=V.filter(v=>ARCH||!v.hidden).map(v=>`<div class="vid ${v.name===sel?'sel':''}" onclick="pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}"><div style="min-width:0;flex:1"><b>${v.title}${v.hidden?' <small style="color:var(--dim)">(Archiv)</small>':''}</b><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div><small>${v.have} / ${v.total} Bilder</small></div></div>`).join('')||'<div style="padding:14px;color:var(--dim)">Noch keine Videos.</div>'}
 function pick(n){sel=n;try{localStorage.setItem('sel',n)}catch(e){};drawList();drawSel()}
-function drawSel(){const v=V.find(x=>x.name===sel);if(!v)return;$('title').textContent=v.title;
+function drawSel(){const v=V.find(x=>x.name===sel);if(!v)return;$('title').textContent=v.title;$('hide').textContent=v.hidden?'↩ Wieder zeigen':'🙈 Ausblenden';
  $('chips').innerHTML=[`⏱ ca. ${v.len} s`,`🎬 ${v.scenes} Szenen`,`🖼 ${v.have} / ${v.total} Bilder`].map(c=>`<span class="chip">${c}</span>`).join('');
  $('cap').textContent=v.caption;$('pin').textContent=v.pin;$('post').textContent=v.post?'🕔 '+v.post:'';
  $('tags').innerHTML=(v.hashtags||'').split(/\s+/).filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
