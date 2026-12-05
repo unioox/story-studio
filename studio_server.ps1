@@ -51,7 +51,26 @@ $S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scene
 function Msg($t) { $S.msg = $t }
 $LOGF = Join-Path $R 'studio_log.txt'
 function LogIt($t) { Write-Host $t; try { Add-Content -Path $LOGF -Value ("{0}  {1}" -f (Get-Date -Format 'HH:mm:ss'), $t) -Encoding UTF8 } catch {} }
-function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $n = Sync-Online; $z = Import-Neu
+# ---------- Kit automatisch aus dem PRIVATEN GitHub-Ordner unioox/story-kit (Schluessel liegt nur auf diesem PC) ----------
+$KITTOK = Join-Path $R 'kit_schluessel.txt'
+function Sync-Kit {
+  if (-not (Test-Path $KITTOK)) { return 0 }
+  $tok = "$(Get-Content $KITTOK -Raw)".Trim(); if (-not $tok) { return 0 }
+  $sha = "$(& curl.exe -s -f -H "Authorization: Bearer $tok" -H 'Accept: application/vnd.github.sha' -H 'User-Agent: story-studio' 'https://api.github.com/repos/unioox/story-kit/commits/main')".Trim()
+  if ($LASTEXITCODE -ne 0 -or $sha.Length -lt 20) { LogIt 'KIT: Schluessel ungueltig oder kein Internet'; return -1 }
+  $shaF = Join-Path $R 'kit\version.txt'; $old = if (Test-Path $shaF) { "$(Get-Content $shaF -Raw)".Trim() } else { '' }
+  if ($old -eq $sha) { return 0 }
+  $tmp = Join-Path $env:TEMP 'story-kit-sync'; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $tmp | Out-Null
+  & curl.exe -L -s -f -H "Authorization: Bearer $tok" -H 'User-Agent: story-studio' -o "$tmp\k.zip" 'https://api.github.com/repos/unioox/story-kit/zipball/main'
+  if ($LASTEXITCODE -ne 0) { LogIt 'KIT: Download fehlgeschlagen'; return -1 }
+  & tar.exe -xf "$tmp\k.zip" -C $tmp; $src = Get-ChildItem $tmp -Directory | Select-Object -First 1; if (-not $src) { return -1 }
+  $dst = Join-Path $R 'kit\code'; New-Item -ItemType Directory -Force $dst | Out-Null
+  & robocopy.exe $src.FullName $dst /E /XD node_modules .git /NFL /NDL /NJH /NJS /NP | Out-Null
+  Set-Content $shaF $sha -NoNewline; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; LogIt "KIT aktualisiert auf $sha"; return 1
+}
+function Lock-Hash { $l = Join-Path $KIT 'package-lock.json'; if (Test-Path $l) { return (Get-FileHash $l -Algorithm MD5).Hash }; return '' }
+function Do-Sync { Msg 'Suche neue Videos von Claude ...'; $kn = Sync-Kit; $n = Sync-Online; $z = Import-Neu
+  if ($kn -gt 0) { Msg 'Programm (Kit) wurde automatisch aktualisiert.' } elseif ($kn -lt 0) { LogIt 'Kit-Schluessel funktioniert nicht' }
   if ($n -lt 0) { Msg 'Online-Ordner nicht erreichbar - zeige lokale Videos.' } elseif ($n + $z -gt 0) { Msg ("{0} neue(s) Video(s) da!" -f ($n + $z)); $S.newv = $n + $z } else { Msg ("Alles aktuell - zuletzt geprueft {0} Uhr." -f (Get-Date -Format 'HH:mm')) } }
 
 # ---------- Render-Ablauf (Zustandsmaschine, wird regelmaessig angestossen) ----------
@@ -166,12 +185,14 @@ function Kit-Step {
       if (-not $nd) { Msg 'Node.js wird einmalig geladen (30 MB) ...'; $S.phase = 'Node laden'
         $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\node.zip`" $NODE_ZIP && tar.exe -xf `"$TOOLS\node.zip`" -C `"$TOOLS`" && del `"$TOOLS\node.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'k_dlnode'; return }
       $j.nd = $nd; if ($env:PATH -notlike "$nd;*") { $env:PATH = "$nd;$env:PATH" }
-      if (-not (Test-Path (Kit-Cli))) { Msg 'Programm wird einmalig eingerichtet (dauert ca. 5-10 Min) ...'; $S.phase = 'Einrichten'
+      $lhF = Join-Path $KIT 'node_modules\.lockhash'; if ((Test-Path (Kit-Cli)) -and -not (Test-Path $lhF)) { Set-Content $lhF (Lock-Hash) -NoNewline }
+      $relock = (Test-Path $lhF) -and ("$(Get-Content $lhF -Raw)".Trim() -ne (Lock-Hash))
+      if ($relock -or -not (Test-Path (Kit-Cli))) { Msg 'Programm wird eingerichtet (dauert ca. 5-10 Min) ...'; $S.phase = 'Einrichten'
         $j.log = Join-Path $v.dir 'install_log.txt'; $j.p = Run-Hidden (Join-Path $nd 'npm.cmd') 'ci --no-audit --no-fund' $j.log $KIT; $j.phase = 'k_install'
         if (-not $j.p) { Fail 'npm konnte nicht gestartet werden.' }; return }
       Kit-Render }
     'k_dlnode' { if ($j.p.HasExited) { if (Node-Dir) { $j.phase = 'start'; Kit-Step } else { Fail 'Node.js konnte nicht geladen werden (Internet?).' } } }
-    'k_install' { if ($j.p.HasExited) { if (Test-Path (Kit-Cli)) { $j.phase = 'start'; Kit-Step } else { Fail ("Einrichten fehlgeschlagen - schick Claude die Datei {0}\install_log.txt" -f $v.name) } } }
+    'k_install' { if ($j.p.HasExited) { if (Test-Path (Kit-Cli)) { Set-Content (Join-Path $KIT 'node_modules\.lockhash') (Lock-Hash) -NoNewline; $j.phase = 'start'; Kit-Step } else { Fail ("Einrichten fehlgeschlagen - schick Claude die Datei {0}\install_log.txt" -f $v.name) } } }
     'k_render' {
       if ($j.p.HasExited) {
         if ((FrameCount (Join-Path $v.dir 'sc0')) -ge $v.total) { New-Item -ItemType File -Force (Join-Path $v.dir 'sc0\done') | Out-Null; Assemble }
@@ -230,6 +251,9 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/api/kitkey' { $k = "$($q['k'])".Trim(); if ($k) { Set-Content $KITTOK $k -NoNewline -Encoding ASCII; $r2 = Sync-Kit
+          Msg $(if ($r2 -lt 0) { 'Der Schluessel funktioniert nicht - bitte nochmal pruefen.' } elseif ($r2 -gt 0) { 'Schluessel gespeichert - Kit wurde geladen. Ab jetzt automatisch!' } else { 'Schluessel gespeichert - Kit ist aktuell. Ab jetzt automatisch!' }) }
+        Send $ctx '{"ok":true}' }
       '/api/sync' { if (-not $script:J) { Do-Sync }; Send $ctx '{"ok":true}' }
       '/api/open' { $v = Find-Video $q['v']; if ($v -and (Test-Path $v.mp4)) { Start-Process $v.mp4 }; Send $ctx '{"ok":true}' }
       '/api/folder' { Start-Process explorer.exe $FERTIG; Send $ctx '{"ok":true}' }
