@@ -251,6 +251,7 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/api/claude' { Start-Process 'https://claude.ai/code'; Send $ctx '{"ok":true}' }
       '/api/kitkey' { $k = "$($q['k'])".Trim(); if ($k) { Set-Content $KITTOK $k -NoNewline -Encoding ASCII; $r2 = Sync-Kit
           Msg $(if ($r2 -lt 0) { 'Der Schluessel funktioniert nicht - bitte nochmal pruefen.' } elseif ($r2 -gt 0) { 'Schluessel gespeichert - Kit wurde geladen. Ab jetzt automatisch!' } else { 'Schluessel gespeichert - Kit ist aktuell. Ab jetzt automatisch!' }) }
         Send $ctx '{"ok":true}' }

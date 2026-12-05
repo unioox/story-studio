@@ -74,7 +74,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
     <button class="btn" id="archbtn" onclick="ARCH=!ARCH;loadVideos()" style="font-size:12px;padding:8px">🗂 Archiv zeigen</button>
     <button class="btn" id="upd" onclick="update()" style="font-weight:800;color:#08130c;background:linear-gradient(135deg,#3cf08f,#1fb766);border:0;box-shadow:0 8px 22px rgba(47,210,122,.35)">⬆ Update</button>
     <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="api('folder')">📁 Fertig</button><button class="btn" style="flex:1" onclick="api('where')">⚙ Speicherort</button></div>
-    <button class="btn" onclick="kitKey()" style="font-size:12px;padding:8px">🔑 Kit-Schlüssel</button>
+    <div style="display:flex;gap:8px"><button class="btn" style="flex:1;font-size:12px;padding:8px" onclick="api('claude')">💬 Claude</button><button class="btn" style="flex:1;font-size:12px;padding:8px" onclick="kitKey()">🔑 Kit-Schlüssel</button></div>
     <div class="where" id="where"></div>
   </section>
   <section class="phonewrap">
