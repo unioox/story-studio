@@ -72,7 +72,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
     <h3>Deine Videos</h3>
     <div class="list panel" style="padding:8px" id="list"></div>
     <button class="btn" id="archbtn" onclick="ARCH=!ARCH;loadVideos()" style="font-size:12px;padding:8px">🗂 Archiv zeigen</button>
-    <button class="btn" onclick="api('sync')">⟳ Neue Videos holen</button>
+    <button class="btn" id="upd" onclick="update()" style="font-weight:800">⬆ Update</button>
     <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="api('folder')">📁 Fertig</button><button class="btn" style="flex:1" onclick="api('where')">⚙ Speicherort</button></div>
     <button class="btn" onclick="kitKey()" style="font-size:12px;padding:8px">🔑 Kit-Schlüssel</button>
     <div class="where" id="where"></div>
@@ -112,6 +112,7 @@ const $=id=>document.getElementById(id);
 const BAD={neu:'NEU',halb:'HALB FERTIG',bilder:'BILDER FERTIG',fertig:'FERTIG ✓'};
 async function api(a,v){await fetch('/api/'+a+(v?'?v='+encodeURIComponent(v):'')).catch(()=>{});setTimeout(loadVideos,400)}
 let ARCH=false;
+function update(){const b=$('upd');b.textContent='⏳ Update läuft …';b.disabled=true;fetch('/api/sync').catch(()=>{}).then(()=>setTimeout(()=>location.reload(),5000))}
 function kitKey(){const k=prompt('Kit-Schlüssel von GitHub hier einfügen (beginnt mit github_pat_ ...):');if(k&&k.trim())fetch('/api/kitkey?k='+encodeURIComponent(k.trim())).then(()=>setTimeout(loadVideos,400))}
 function hideV(){const v=V.find(x=>x.name===sel);if(!v)return;fetch('/api/hide?v='+encodeURIComponent(sel)+'&on='+(v.hidden?'0':'1')).then(()=>{if(!v.hidden)sel=null;setTimeout(loadVideos,300)})}
 function resetV(){const v=V.find(x=>x.name===sel);if(!v||ST.busy)return;if(confirm('"'+v.title+'" komplett neu rendern? Die alten Bilder und das alte Video werden gelöscht.')){fetch('/api/reset?v='+encodeURIComponent(sel)).then(()=>setTimeout(render,500))}}
