@@ -219,6 +219,38 @@ function Kit-Render {
   if (-not $j.p) { Fail 'Das Programm konnte nicht gestartet werden.' }
 }
 
+
+# ---------- Pruefen + Feedback an Claude (privater Ordner unioox/story-kit, Zweig "feedback") ----------
+function GH($method, $url, $bodyFile) { $tok = "$(Get-Content $KITTOK -Raw -ErrorAction SilentlyContinue)".Trim(); if (-not $tok) { return $null }
+  $a = @('-s', '-X', $method, '-H', "Authorization: Bearer $tok", '-H', 'User-Agent: story-studio', '-H', 'Accept: application/vnd.github+json')
+  if ($bodyFile) { $a += @('-H', 'Content-Type: application/json', '--data-binary', "@$bodyFile") }
+  $out = & curl.exe @a $url; try { return ($out -join "`n") | ConvertFrom-Json } catch { return $null } }
+$GHR = 'https://api.github.com/repos/unioox/story-kit'
+function Ensure-FeedbackBranch { $b = GH 'GET' "$GHR/git/ref/heads/feedback" $null; if ($b -and $b.object.sha) { return $true }
+  $m = GH 'GET' "$GHR/git/ref/heads/main" $null; if (-not ($m -and $m.object.sha)) { return $false }
+  $bf = Join-Path $env:TEMP 'gh_ref.json'; [IO.File]::WriteAllText($bf, (ConvertTo-Json @{ ref = 'refs/heads/feedback'; sha = $m.object.sha } -Compress))
+  $r = GH 'POST' "$GHR/git/refs" $bf; return [bool]($r -and $r.object.sha) }
+function GH-Put($path, [byte[]]$bytes, $msg) { $u = "$GHR/contents/$path"; $cur = GH 'GET' "$($u)?ref=feedback" $null
+  $body = @{ message = $msg; branch = 'feedback'; content = [Convert]::ToBase64String($bytes) }; if ($cur -and $cur.sha) { $body.sha = $cur.sha }
+  $bf = Join-Path $env:TEMP 'gh_body.json'; [IO.File]::WriteAllText($bf, (ConvertTo-Json $body -Compress)); $r = GH 'PUT' $u $bf; return [bool]($r -and $r.content) }
+function Send-Feedback($v, $fb) {
+  if (-not (Test-Path $KITTOK)) { return 'Kein Kit-Schluessel eingetragen.' }
+  if (-not (Ensure-FeedbackBranch)) { return 'GitHub nicht erreichbar oder der Schluessel darf nicht schreiben (Contents: Read and write noetig).' }
+  $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'; $base = "feedback/$($v.name)/$stamp"
+  $notes = [ordered]@{ video = $v.title; ordner = $v.name; gesendet = (Get-Date -Format 'yyyy-MM-dd HH:mm'); notizen = @($fb.notes); idee = "$($fb.idea)"; bilder = @() }
+  $i = 0; foreach ($im in @($fb.images)) { if (-not $im.b64) { continue }; $i++; $ext = if ($im.name -match '\.(png|jpe?g|webp)$') { $matches[1] } else { 'jpg' }
+    $fn = "bild$i.$ext"; if (GH-Put "$base/$fn" ([Convert]::FromBase64String($im.b64)) "Feedback-Bild $fn") { $notes.bilder += $fn } }
+  $kl = Join-Path $v.dir 'klein.mp4'; if ($fb.withVideo -and (Test-Path $kl)) { if (GH-Put "$base/klein.mp4" ([IO.File]::ReadAllBytes($kl)) 'Feedback-Video') { $notes.video_datei = 'klein.mp4' } }
+  $js = ConvertTo-Json $notes -Depth 5; Set-Content (Join-Path $v.dir "feedback_$stamp.json") $js -Encoding UTF8
+  if (GH-Put "$base/notizen.json" ([Text.Encoding]::UTF8.GetBytes($js)) "Feedback $($v.title)") { LogIt "FEEDBACK gesendet $base"; return 'ok' }; return 'Hochladen fehlgeschlagen.' }
+function Send-Range($ctx, $p) {
+  if (-not ($p -and (Test-Path $p))) { Send $ctx '' 'text/plain' 404; return }
+  $fs = [IO.File]::OpenRead($p); $len = $fs.Length; $r = $ctx.Response; $r.ContentType = 'video/mp4'; $r.Headers.Add('Accept-Ranges', 'bytes'); $a = [long]0; $b = $len - 1
+  $rg = $ctx.Request.Headers['Range']; if ($rg -and $rg -match 'bytes=(\d*)-(\d*)') { if ($matches[1]) { $a = [long]$matches[1] }; if ($matches[2]) { $b = [math]::Min([long]$matches[2], $len - 1) }; $r.StatusCode = 206; $r.Headers.Add('Content-Range', "bytes $a-$b/$len") }
+  $n = $b - $a + 1; $r.ContentLength64 = $n; [void]$fs.Seek($a, 'Begin'); $buf = New-Object byte[] 262144; $left = $n
+  try { while ($left -gt 0) { $k = $fs.Read($buf, 0, [int][math]::Min($buf.Length, $left)); if ($k -le 0) { break }; $r.OutputStream.Write($buf, 0, $k); $left -= $k } } catch {}
+  $fs.Close(); try { $r.Close() } catch {} }
+
 # ---------- HTTP ----------
 function Send($ctx, $body, $type = 'application/json; charset=utf-8', $code = 200) {
   $r = $ctx.Response; $r.StatusCode = $code; $r.ContentType = $type; $r.Headers.Add('Cache-Control', 'no-store')
@@ -251,6 +283,11 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/video' { $v = Find-Video $q['v']; $p = $null; if ($v) { $p = Join-Path $v.dir 'klein.mp4'; if (-not (Test-Path $p)) { $p = $v.mp4 } }; Send-Range $ctx $p }
+      '/api/scenes' { $v = Find-Video $q['v']; $js = '{}'; if ($v) { $tl = Join-Path $v.dir 'story\timeline.ts'; if (Test-Path $tl) { $m = [regex]::Match((Get-Content $tl -Raw -Encoding UTF8), 'SHOT_REAL: Record<string, number> = (\{.*?\});'); if ($m.Success) { $js = $m.Groups[1].Value } } }; Send $ctx $js }
+      '/api/feedback' { $body = (New-Object IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)).ReadToEnd(); $fb = $body | ConvertFrom-Json; $v = Find-Video $fb.v
+        $res = if ($v) { Send-Feedback $v $fb } else { 'Video nicht gefunden.' }
+        Msg $(if ($res -eq 'ok') { 'Feedback ist bei Claude angekommen! Schreib im Chat: Feedback ist da.' } else { "Feedback nicht gesendet: $res" }); Send $ctx (ConvertTo-Json @{ ok = ($res -eq 'ok'); msg = $res }) }
       '/api/claude' { Start-Process 'https://claude.ai/code'; Send $ctx '{"ok":true}' }
       '/api/kitkey' { $k = "$($q['k'])".Trim(); if ($k) { Set-Content $KITTOK $k -NoNewline -Encoding ASCII; $r2 = Sync-Kit
           Msg $(if ($r2 -lt 0) { 'Der Schluessel funktioniert nicht - bitte nochmal pruefen.' } elseif ($r2 -gt 0) { 'Schluessel gespeichert - Kit wurde geladen. Ab jetzt automatisch!' } else { 'Schluessel gespeichert - Kit ist aktuell. Ab jetzt automatisch!' }) }

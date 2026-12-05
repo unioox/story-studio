@@ -32,6 +32,11 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Kit liegt im PRIVATEN Repo `unioox/story-kit` (Klon /home/user/story-kit). Nach jeder Engine-Änderung: `bash /home/user/ask-kit/tools/push_kit.sh "Text"` → das Studio holt es bei „Neue Videos holen“ selbst (Schlüssel einmalig im Studio, Datei kit_schluessel.txt nur auf dem PC). Keine kit.zip mehr nötig. Story-Änderungen weiter über vX/story im öffentlichen Repo.
 - Studio-Render (studio_server.ps1): `--muted` (Stimme macht ffmpeg), `--concurrency=2` (8 Tabs = Timeout beim 1. Bild), `--timeout=300000`, `--gl=angle`.
 
+## ★ FEEDBACK-WEG (Studio → Claude)
+- Nutzer prüft im Studio („🔍 Prüfen & an Claude“): Notizen mit Sekunde + Szene, Idee, Statistik-Screenshots, kleine Video-Version → Zweig `feedback` im privaten Repo.
+- Sagt der Nutzer „Feedback ist da“: `bash /home/user/ask-kit/tools/get_feedback.sh` → /home/user/feedback/feedback/<vX>/<zeit>/notizen.json (+ klein.mp4, bild*.png). Zu jeder Notiz das Bild an der Sekunde ansehen (ffmpeg), alles abarbeiten, Antwort als Liste.
+- „⚡ Automatisch rendern“ im Studio: nach Update startet der Render neuer/geänderter Videos selbst.
+
 ## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
 **Hook (gemessen am 1. Video „Schlafen“: die meisten sprangen bei 0:01 ab, Luftbild ohne Figur)**
 - Bild 1 = Action ganz nah an der Kamera (Tier/Figur, Essen fliegt, Maul auf) – erst DANACH der Drohnenflug.

@@ -61,6 +61,21 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
 .post{font-size:13px;color:var(--dim);font-weight:700}
 .toast{position:fixed;right:26px;bottom:18px;background:rgba(20,20,32,.92);border:1px solid var(--line);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:80vw;text-align:center}
 .toast.err{border-color:var(--red);color:#ffb3bb}
+.modal{position:fixed;inset:0;background:rgba(5,5,12,.78);backdrop-filter:blur(6px);display:none;z-index:50;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.mbox{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px;width:min(1180px,96vw);height:min(820px,94vh)}
+.mvid{height:100%;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;position:relative}.mvid video{width:100%;height:100%;object-fit:contain;background:#000}
+.mside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.scene{font-size:13px;font-weight:900;color:var(--cyan)}
+.notes{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:80px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);cursor:pointer;font-weight:700;font-size:14px}
+.note b{color:var(--gold);flex:none;min-width:62px}.note i{color:var(--dim);font-style:normal;font-size:12px;display:block}
+.note .x{margin-left:auto;color:var(--dim);cursor:pointer}
+.big{font-size:18px;padding:15px 18px;justify-content:center}
+.drop{border:2px dashed rgba(255,255,255,.18);border-radius:14px;padding:12px;text-align:center;color:var(--dim);font-weight:800;font-size:13px}
+.drop.on{border-color:var(--cyan);color:var(--cyan)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{height:54px;border-radius:6px}
+textarea{width:100%;min-height:58px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:700 14px Nunito,sans-serif;padding:10px;resize:vertical}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
 </style></head><body>
 <div class="app">
@@ -92,6 +107,8 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
         <div style="display:flex;gap:8px"><button class="btn stop" id="stop" onclick="api('stop')" style="flex:1">■ Stopp</button><button class="btn" id="open" onclick="api('open',sel)" style="flex:1">▶ Ansehen</button></div>
         <button class="btn" id="reset" onclick="resetV()" style="font-size:13px;padding:9px;font-weight:800">🔄 Komplett neu rendern</button>
         <button class="btn" id="hide" onclick="hideV()" style="font-size:12px;padding:8px">🙈 Ausblenden</button>
+        <button class="btn" onclick="openPr()" style="font-size:14px;padding:10px;background:rgba(56,217,255,.15);border-color:rgba(56,217,255,.5)">🔍 Prüfen &amp; an Claude</button>
+        <label class="fast" title="Nach dem Update neue oder geänderte Videos sofort rendern"><input type="checkbox" id="auto" onchange="try{localStorage.setItem('auto',this.checked?'1':'0')}catch(e){}"> ⚡ Automatisch rendern</label>
       </div>
     </div>
     <div class="lbl">TikTok-Text</div>
@@ -105,20 +122,59 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
   </section>
 </div>
 <div class="toast" id="toast">Starte …</div>
+<div class="modal" id="pr"><div class="panel mbox">
+  <div class="mvid"><video id="pv" controls playsinline></video></div>
+  <div class="mside">
+    <div style="display:flex;align-items:center;gap:10px"><div class="title" id="prt" style="font-size:24px">Prüfen</div><button class="btn" style="margin-left:auto" onclick="closePr()">✕ Schließen</button></div>
+    <div class="scene" id="prs">Szene: –</div>
+    <button class="btn go big" onclick="mark()">✋ Hier stimmt was nicht</button>
+    <div class="lbl">Deine Notizen (anklicken = hinspringen)</div>
+    <div class="notes" id="nl"><div style="color:var(--dim);font-weight:700;font-size:13px">Noch nichts. Video abspielen und bei einem Fehler auf „✋ Hier stimmt was nicht“ drücken.</div></div>
+    <div class="lbl">💡 Idee / allgemeine Wünsche</div>
+    <textarea id="idea" placeholder="z. B. neues Video über …, oder: Musik leiser, Kevin öfter zeigen …"></textarea>
+    <div class="drop" id="drop">📊 TikTok-Statistik-Screenshots hierher ziehen (oder klicken)<input type="file" id="fi" accept="image/*" multiple style="display:none"><div class="thumbs" id="th"></div></div>
+    <label class="fast" style="justify-content:flex-start"><input type="checkbox" id="wv" checked> kleine Video-Version mitschicken</label>
+    <button class="btn big" id="sendb" style="background:linear-gradient(90deg,rgba(255,79,163,.35),rgba(56,217,255,.35))" onclick="sendFb()">📤 An Claude senden</button>
+  </div></div></div>
 <script>
 let V=[],sel=null,ST={},T={};
 try{sel=localStorage.getItem('sel')}catch(e){}
 const $=id=>document.getElementById(id);
 const BAD={neu:'NEU',halb:'HALB FERTIG',bilder:'BILDER FERTIG',fertig:'FERTIG ✓'};
 async function api(a,v){await fetch('/api/'+a+(v?'?v='+encodeURIComponent(v):'')).catch(()=>{});setTimeout(loadVideos,400)}
-let ARCH=false;
+let ARCH=false;let TOV=null;function toast(m,err){TOV={m,err,until:Date.now()+6000};const t=$('toast');t.textContent=m;t.className='toast'+(err?' err':'')}
+let SC=[],NOTES=[],IMGS=[],autoTried={};
+const fmt=t=>{const m=Math.floor(t/60),s=(t-m*60);return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const sceneAt=t=>{let n='–';for(const [k,a] of SC)if(a<=t+1e-3)n=k;return n};
+async function openPr(){const v=V.find(x=>x.name===sel);if(!v)return;if(v.status!=='fertig'){toast('Erst rendern – dann prüfen.');return}
+  $('prt').textContent='Prüfen: '+v.title;NOTES=[];IMGS=[];$('idea').value='';$('th').innerHTML='';drawNotes();
+  try{const o=await (await fetch('/api/scenes?v='+encodeURIComponent(sel))).json();SC=Object.entries(o).sort((a,b)=>a[1]-b[1])}catch(e){SC=[]}
+  const pv=$('pv');pv.src='/video?v='+encodeURIComponent(sel)+'&t='+Date.now();$('pr').classList.add('on');pv.play().catch(()=>{})}
+function closePr(){$('pv').pause();$('pr').classList.remove('on')}
+function mark(){const pv=$('pv');pv.pause();const t=pv.currentTime,sc=sceneAt(t);const txt=prompt('Was stimmt bei '+fmt(t)+' (Szene „'+sc+'“) nicht?');if(txt&&txt.trim()){NOTES.push({zeit:fmt(t),sek:+t.toFixed(2),szene:sc,text:txt.trim()});NOTES.sort((a,b)=>a.sek-b.sek);drawNotes()}}
+function drawNotes(){$('nl').innerHTML=NOTES.length?NOTES.map((n,i)=>`<div class="note" onclick="$('pv').currentTime=${n.sek}"><b>${n.zeit}</b><div>${n.text.replace(/</g,'&lt;')}<i>Szene: ${n.szene}</i></div><span class="x" onclick="event.stopPropagation();NOTES.splice(${i},1);drawNotes()">✕</span></div>`).join(''):'<div style="color:var(--dim);font-weight:700;font-size:13px">Noch nichts. Video abspielen und bei einem Fehler auf „✋ Hier stimmt was nicht“ drücken.</div>'}
+function addImgs(files){for(const f of files){if(!f.type.startsWith('image/'))continue;const r=new FileReader();r.onload=()=>{IMGS.push({name:f.name,b64:String(r.result).split(',')[1]});$('th').innerHTML+=`<img src="${r.result}">`};r.readAsDataURL(f)}}
+(()=>{const d=$('drop');d.onclick=e=>{if(e.target.id!=='fi')$('fi').click()};$('fi').onchange=e=>addImgs(e.target.files);
+  d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');d.ondrop=e=>{e.preventDefault();d.classList.remove('on');addImgs(e.dataTransfer.files)};
+  document.addEventListener('keydown',e=>{if($('pr').classList.contains('on')&&e.code==='Space'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();const pv=$('pv');pv.paused?pv.play():pv.pause()}});
+  $('pv').ontimeupdate=()=>{const t=$('pv').currentTime;$('prs').textContent='Szene: '+sceneAt(t)+'  ·  '+fmt(t)};
+  try{$('auto').checked=localStorage.getItem('auto')==='1'}catch(e){}})();
+async function sendFb(){if(!NOTES.length&&!$('idea').value.trim()&&!IMGS.length){toast('Noch keine Notiz, Idee oder Bild.');return}
+  const b=$('sendb');b.disabled=true;b.textContent='⏳ Wird gesendet …';
+  try{const r=await (await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:sel,notes:NOTES,idea:$('idea').value,images:IMGS,withVideo:$('wv').checked})})).json();
+    if(r.ok){toast('✅ Angekommen! Schreib Claude im Chat: „Feedback ist da“.');closePr()}else toast('❌ '+r.msg,true)}catch(e){toast('❌ Senden fehlgeschlagen',true)}
+  b.disabled=false;b.textContent='📤 An Claude senden'}
+function autoRender(){try{if(!$('auto').checked||ST.busy)return}catch(e){return}
+  const v=V.find(x=>!x.hidden&&(x.status==='neu'||x.status==='halb')&&!autoTried[x.name]);if(!v)return;autoTried[v.name]=1;sel=v.name;drawList();drawSel();
+  fetch('/api/render?v='+encodeURIComponent(v.name)).then(()=>setTimeout(loadVideos,400))}
+
 function update(){const b=$('upd');b.textContent='⏳ Update läuft …';b.disabled=true;fetch('/api/sync').catch(()=>{}).then(()=>setTimeout(()=>location.reload(),5000))}
 function kitKey(){const k=prompt('Kit-Schlüssel von GitHub hier einfügen (beginnt mit github_pat_ ...):');if(k&&k.trim())fetch('/api/kitkey?k='+encodeURIComponent(k.trim())).then(()=>setTimeout(loadVideos,400))}
 function hideV(){const v=V.find(x=>x.name===sel);if(!v)return;fetch('/api/hide?v='+encodeURIComponent(sel)+'&on='+(v.hidden?'0':'1')).then(()=>{if(!v.hidden)sel=null;setTimeout(loadVideos,300)})}
 function resetV(){const v=V.find(x=>x.name===sel);if(!v||ST.busy)return;if(confirm('"'+v.title+'" komplett neu rendern? Die alten Bilder und das alte Video werden gelöscht.')){fetch('/api/reset?v='+encodeURIComponent(sel)).then(()=>setTimeout(render,500))}}
 function render(){if(!sel)return;try{localStorage.setItem('fast',$('fast').checked?'1':'0')}catch(e){};fetch('/api/render?v='+encodeURIComponent(sel)+($('fast').checked?'&fast=1':'')).then(()=>setTimeout(loadVideos,400));$('s2').classList.add('on')}
 async function loadVideos(){try{const r=await (await fetch('/api/videos')).json();V=r.videos||[];$('where').textContent='Speicherort: '+r.where;
- const vis=V.filter(v=>ARCH||!v.hidden);if(!vis.find(v=>v.name===sel))sel=vis.length?vis[0].name:null;drawList();drawSel()}catch(e){}}
+ const vis=V.filter(v=>ARCH||!v.hidden);if(!vis.find(v=>v.name===sel))sel=vis.length?vis[0].name:null;drawList();drawSel();autoRender()}catch(e){}}
 function drawList(){const nh=V.filter(v=>v.hidden).length;$('archbtn').textContent=ARCH?'🗂 Archiv verstecken':'🗂 Archiv zeigen ('+nh+')';$('archbtn').style.display=nh?'':'none';
  $('list').innerHTML=V.filter(v=>ARCH||!v.hidden).map(v=>`<div class="vid ${v.name===sel?'sel':''}" onclick="pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}"><div style="min-width:0;flex:1"><b>${v.title}${v.hidden?' <small style="color:var(--dim)">(Archiv)</small>':''}</b><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div><small>${v.have} / ${v.total} Bilder</small></div></div>`).join('')||'<div style="padding:14px;color:var(--dim)">Noch keine Videos.</div>'}
 function pick(n){sel=n;try{localStorage.setItem('sel',n)}catch(e){};drawList();drawSel()}
@@ -132,7 +188,7 @@ function drawSel(){const v=V.find(x=>x.name===sel);if(!v)return;$('title').textC
 function setRing(p){$('ring').style.setProperty('--p',p);$('pct').textContent=Math.round(p)+'%'}
 let liveN=0;
 async function poll(){try{ST=await (await fetch('/api/state')).json()}catch(e){ST={}}
- const t=$('toast');t.textContent=ST.msg||'…';t.className='toast'+(ST.err?' err':'');
+ const t=$('toast');if(TOV&&Date.now()<TOV.until){}else{t.textContent=ST.msg||'…';t.className='toast'+(ST.err?' err':'')}
  $('go').disabled=!!ST.busy;$('stop').disabled=!ST.busy;$('reset').disabled=!!ST.busy;
  if(ST.busy&&ST.video===sel){setRing(ST.pct||0);$('rhead').textContent=(ST.phase||'Rendern')+(ST.scene?` · Szene ${ST.scene}/${ST.scenes}`:'');
   $('rsub').textContent=[ST.cur?`Bild ${ST.cur} von ${ST.curN}`:'',ST.spf?ST.spf+' s/Bild':'',ST.eta?'noch ca. '+ST.eta:''].filter(Boolean).join('  ·  ');
