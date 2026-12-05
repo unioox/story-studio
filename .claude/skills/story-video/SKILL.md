@@ -34,7 +34,7 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 
 ## ★ FEEDBACK-WEG (Studio → Claude)
 - Nutzer prüft im Studio („🔍 Prüfen & an Claude“): Notizen mit Sekunde + Szene, Idee, Statistik-Screenshots, kleine Video-Version → Zweig `feedback` im privaten Repo.
-- Sagt der Nutzer „Feedback ist da“: `bash /home/user/ask-kit/tools/get_feedback.sh` → /home/user/feedback/feedback/<vX>/<zeit>/notizen.json (+ klein.mp4, bild*.png). Zu jeder Notiz das Bild an der Sekunde ansehen (ffmpeg), alles abarbeiten, Antwort als Liste.
+- Sagt der Nutzer „Feedback ist da“: `bash /home/user/ask-kit/tools/get_feedback.sh` → ALLE neuen Pakete zusammen in /home/user/feedback/neu/<vX>/<zeit>/notizen.json (+ klein.mp4, bild*.png); danach nach /home/user/feedback/erledigt/ verschieben. Zu jeder Notiz das Bild an der Sekunde ansehen (ffmpeg), alles abarbeiten, Antwort als Liste.
 - „⚡ Automatisch rendern“ im Studio: nach Update startet der Render neuer/geänderter Videos selbst.
 
 ## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
