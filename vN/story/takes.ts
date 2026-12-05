@@ -3,10 +3,9 @@ import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../
 import {SHOT_REAL as R} from './timeline';
 export const PROPS: Props = {};
 export const TAKES: Take[] = [
-  {name: 'drone', why: 'HOOK: crocodile snaps a hot dog right at the lens, then the camera flies up and back over the whole town onto Sam', keys: [
+  {name: 'drone', why: 'HOOK: crocodile snaps a hot dog right at the lens, then ONE calm rise up and back over the town (user: was too fast)', keys: [
     K(R.drone, ['pos:5.6,0.6,12.5,0.75'], 'MS', -78, 4, 46, {}),
-    K(R.drone + 0.42, ['pos:-10,3,12.5,16'], 'EWS', -84.5, 20, 52, {move: 'dolly', lead: 0.0, dur: 0.75}),
-    K(R.drone + 1.2, ['pos:4,1.2,9.5,2.2'], 'WS', -80, 9, 48, {move: 'dolly', lead: 0.0, dur: 0.42})]},
+    K(R.drone + 0.4, ['pos:-2,2.5,12.5,7.5'], 'FS', -83, 22, 52, {move: 'dolly', lead: 0.0, dur: 1.24, ease: 'io'})]},
   {name: 'wirft', why: 'worm-eye: Sam throws', keys: [K(R.wirft, ['pos:3.2,1.3,6.6,0.75'], 'MS', 35, -14, 46, {push: 1.1, arc: 10})]},
   {name: 'angerannt', why: 'low: the cat comes running down the pavement', keys: [K(R.angerannt, ['pos:13,0.35,8.2,2.5'], 'WS', 45, 6, 46, {ease: 'lin'}), K(R.angerannt + 0.02, ['pos:4.6,0.35,7.0,1.1'], 'FS', 30, 8, 44, {move: 'dolly', lead: 0, dur: 1.6, smooth: 2})]},
   {name: 'weiter', why: 'crane up: three throws, three distances', keys: [K(R.weiter, ['pos:-3,1.2,6.8,1.6'], 'FS', -60, 6, 48, {}), K(R.weiter + 0.3, ['pos:10,1,8,9'], 'EWS', -75, 28, 50, {move: 'dolly', lead: 0, dur: 1.7})]},
