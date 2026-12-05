@@ -11,13 +11,13 @@ import {Suburb, RCar} from '../../engine/kits/suburb/suburb';
 import {Roblox, robloxPoint, type RobloxP} from '../../engine/chars/roblox';
 import {shotAt} from '../../engine/core/clock';
 import {SkyDome} from '../../engine/kits/suburb/sky';
-import {StreetDetails, kkStreetPreload, KK, kkPreload} from '../../engine/kits/kaykit/kaykit';
+
 import type {Stage} from './stage';
 import {MOUTH} from './mouth';
 import {BEAT, BEAT0, SHOT_REAL as R, WORDS} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {Sunglasses, Puff, Fountain, Banner} from './props';
-kkStreetPreload(); kkPreload('restaurant', ['crate_buns']);
+
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'huss/voice.mp3', bed: null};
 export const useSetData = () => useMats();
 type P = {d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
@@ -36,16 +36,16 @@ const hand = (c: RobloxP, side: 'R' | 'L' = 'R'): V3 => robloxPoint(c, side === 
 
 // ---------------------------------------------------------------- places
 export const KEV: V3 = [0, 0, 10.0];                   // Kevin in the middle of the dancing crowd (hook)
-export const FRONT: [Who, V3][] = [['nina', [-0.65, 0, 11.6]], ['leo', [0.65, 0, 11.6]], ['maya', [-1.95, 0, 11.6]], ['sam', [1.95, 0, 11.6]]];
+export const FRONT: [Who, V3][] = [['nina', [-1.2, 0, 11.6]], ['leo', [1.2, 0, 11.6]], ['maya', [-2.5, 0, 11.6]], ['sam', [2.5, 0, 11.6]]];   // gap in the middle: Kevin behind it
 export const ROW2: [Who, V3][] = [['mom', [-2.6, 0, 10.0]], ['kid', [-1.3, 0, 10.0]], ['dad', [1.3, 0, 10.0]], ['icecream', [2.6, 0, 10.0]]];
 export const ROW3: [Who, V3][] = [['ollie', [-3.25, 0, 8.4]], ['mrsgreen', [-1.95, 0, 8.4]], ['leo', [-0.65, 0, 8.4]], ['nina', [0.65, 0, 8.4]], ['kid', [1.95, 0, 8.4]], ['mom', [3.25, 0, 8.4]]];
 export const CROWD = [...FRONT, ...ROW2, ...ROW3];
 export const STALL: V3 = [12.0, 0, 5.0], BAKER: V3 = [12.0, 0, 4.55], KB: V3 = [12.6, 0, 7.0];       // bakery stall / Kevin's selfie spot
 export const FOUNT: V3 = [0, 0, 12.5], KF: V3 = [-1.6, 0, 9.6], MOON: V3 = [0, 150, 12.5];
 export const MAY: V3 = [-3.4, 0, 6.2], KM: V3 = [-2.2, 0, 6.9];
-export const SIGNP: V3 = [5.2, 0, 5.4], KS: V3 = [4.0, 0, 6.6], MS: V3 = [6.4, 0, 6.4];
-export const KN: V3 = [-5.4, 0, 13.4], MN: V3 = [-4.6, 0, 14.4];      // night: Kevin + the mayor at the side of the record
-export const PLANT: V3 = [0, 0, -170];
+export const SIGNP: V3 = [5.2, 0, 5.4], KS: V3 = [3.9, 0, 6.6], MS: V3 = [6.75, 0, 6.5];
+export const KN: V3 = [-5.4, 0, 13.4], MN: V3 = [-4.3, 0, 12.7];      // night: Kevin + the mayor at the side of the record
+export const PLANT: V3 = [0, 0, -82];
 const B_STROM = w(90), B_BOOM = 46.75, B_ON = 48.4, B_DIVE = 55.0;
 
 // ---------------------------------------------------------------- the trend dance (arms FK + squat) on the 140 BPM grid
@@ -110,17 +110,17 @@ const LawSign: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => { const tex = R
   </group>); };
 /** the power plant on the horizon (2 cooling towers, a hall, a chimney with red lights); boom = 0..1 explosion */
 const Plant: React.FC<{p: V3; lit: boolean; boom: number; t: number}> = ({p, lit, boom, t}) => (<group position={p}>
-  {[-24, 18].map((x) => <mesh key={x} position={[x, 22, 0]}><cylinderGeometry args={[11, 15, 44, 32, 1, true]} /><meshStandardMaterial color="#b8b4ac" roughness={0.9} side={THREE.DoubleSide} /></mesh>)}
-  <mesh position={[0, 9, 14]}><boxGeometry args={[40, 18, 16]} /><meshStandardMaterial color="#8a8f98" roughness={0.8} /></mesh>
-  <mesh position={[30, 35, 10]}><cylinderGeometry args={[2, 3, 70, 16]} /><meshStandardMaterial color="#c8c4bc" /></mesh>
-  {[20, 45, 69].map((y) => <mesh key={y} position={[30, y, 10]}><sphereGeometry args={[1.2, 8, 6]} /><meshBasicMaterial color={Math.floor(t * 1.5) % 2 ? '#ff2020' : '#5a0a0a'} /></mesh>)}
-  {lit && Array.from({length: 14}, (_, i) => <mesh key={'win' + i} position={[-18 + i * 2.8, 10 + (i % 2) * 4, 22.05]}><planeGeometry args={[1.6, 1.8]} /><meshBasicMaterial color="#ffd890" /></mesh>)}
-  {lit && [-24, 18].map((x) => <mesh key={'st' + x} position={[x, 50 + 4 * Math.sin(t), 0]} scale={[12, 6, 12]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#e8e8ec" transparent opacity={0.55} /></mesh>)}
+  {[-24, 18].map((x) => <mesh key={x} position={[x, 22, 0]}><cylinderGeometry args={[11, 15, 44, 32, 1, true]} /><meshStandardMaterial fog={false} color="#b8b4ac" roughness={0.9} side={THREE.DoubleSide} /></mesh>)}
+  <mesh position={[0, 9, 14]}><boxGeometry args={[40, 18, 16]} /><meshStandardMaterial fog={false} color="#8a8f98" roughness={0.8} /></mesh>
+  <mesh position={[30, 35, 10]}><cylinderGeometry args={[2, 3, 70, 16]} /><meshStandardMaterial fog={false} color="#c8c4bc" /></mesh>
+  {[20, 45, 69].map((y) => <mesh key={y} position={[30, y, 10]}><sphereGeometry args={[1.2, 8, 6]} /><meshBasicMaterial fog={false} color={Math.floor(t * 1.5) % 2 ? '#ff2020' : '#5a0a0a'} /></mesh>)}
+  {lit && Array.from({length: 14}, (_, i) => <mesh key={'win' + i} position={[-18 + i * 2.8, 10 + (i % 2) * 4, 22.05]}><planeGeometry args={[1.6, 1.8]} /><meshBasicMaterial fog={false} color="#ffd890" /></mesh>)}
+  {lit && [-24, 18].map((x) => <mesh key={'st' + x} position={[x, 50 + 4 * Math.sin(t), 0]} scale={[12, 6, 12]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial fog={false} color="#e8e8ec" transparent opacity={0.55} /></mesh>)}
   {boom > 0 && boom < 1 && <>
-    {Array.from({length: 9}, (_, i) => { const a = i * 0.7, r = boom * (20 + 18 * hsh(i)); return <mesh key={'fb' + i} position={[Math.cos(a) * r * 0.6, 20 + boom * 40 * hsh(i + 3), 14 + Math.sin(a) * r * 0.3]} scale={10 + 28 * boom}>
-      <sphereGeometry args={[1, 16, 12]} /><meshBasicMaterial color={i % 3 ? '#ffb020' : '#ff4a10'} transparent opacity={1 - boom * 0.8} /></mesh>; })}
-    <pointLight position={[0, 40, 40]} intensity={8000 * (1 - boom)} distance={600} decay={1.2} color="#ffa040" /></>}
-  {boom >= 0.6 && Array.from({length: 6}, (_, i) => <mesh key={'sm' + i} position={[(i - 2.5) * 10, 40 + boom * 50 + i * 6, 10]} scale={18 + i * 3}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#3a3a40" transparent opacity={0.6} /></mesh>)}
+    {Array.from({length: 9}, (_, i) => { const a = i * 0.7, r = boom * (30 + 24 * hsh(i)); return <mesh key={'fb' + i} position={[Math.cos(a) * r * 0.6, 20 + boom * 40 * hsh(i + 3), 14 + Math.sin(a) * r * 0.3]} scale={(6 + 20 * boom) * (0.6 + 0.6 * hsh(i + 7))}>
+      <sphereGeometry args={[1, 16, 12]} /><meshBasicMaterial fog={false} color={i % 3 ? '#ffb020' : '#ff4a10'} transparent opacity={1 - boom * 0.8} /></mesh>; })}
+    <pointLight position={[0, 40, 40]} intensity={900 * (1 - boom)} distance={160} decay={1.2} color="#ffa040" /></>}
+  {boom >= 0.6 && Array.from({length: 6}, (_, i) => <mesh key={'sm' + i} position={[(i - 2.5) * 10, 40 + boom * 50 + i * 6, 10]} scale={18 + i * 3}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial fog={false} color="#3a3a40" transparent opacity={0.6} /></mesh>)}
 </group>);
 
 // ---------------------------------------------------------------- the set
@@ -158,7 +158,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     X.push(<Fountain key="fo" p={FOUNT} t={T} />);
     if (g > 0) X.push(<mesh key="jet" position={[FOUNT[0], (0.6 + top) / 2, FOUNT[2]]}><cylinderGeometry args={[0.7, 1.1, top - 0.6, 20, 1, true]} /><meshStandardMaterial color="#9fdcff" emissive="#6fbfff" emissiveIntensity={0.25} transparent opacity={0.85} roughness={0.1} /></mesh>);
     X.push(<group key="moon" position={MOON}><mesh scale={14}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#f2efe4" emissive="#f2efe4" emissiveIntensity={0.35} roughness={0.9} /></mesh>
-      {[[4, 3], [-5, -2], [2, -6], [-3, 6]].map(([x, z], i) => <mesh key={i} position={[x, -13.2, z]} rotation={[Math.PI / 2, 0, 0]} scale={2 + i}><circleGeometry args={[1, 16]} /><meshStandardMaterial color="#cfcabb" /></mesh>)}
+      {[[4, 3], [-5, -2], [2, -6], [-3, 6]].map(([x, z], i) => <mesh key={i} position={[x, -13.2, z]} rotation={[Math.PI / 2, 0, 0]} scale={2 + i}><circleGeometry args={[1, 16]} /><meshBasicMaterial color="#cdc6b0" /></mesh>)}
       {n === 'mond' && Array.from({length: 18}, (_, i) => { const a = i * 0.35, u = ((t - R.mond) * 1.4 + hsh(i)) % 1; return <mesh key={'sp' + i} position={[Math.cos(a) * (6 + u * 14), -14 - u * 4, Math.sin(a) * (6 + u * 14)]} scale={0.9}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color="#cfefff" /></mesh>; })}</group>);
     const kc = add({who: 'kevin', p: KF, ry: 0.35, expr: g > 0 ? 'wow' : 'grin', hands: SELFIE, ...(g <= 0 && t > 12.25 ? dance(t, 0.6) : {})} as RobloxP); selfie(kc, t > 12.25);
     if (g > 0) X.push(...Array.from({length: 24}, (_, i) => { const u = ((t - 12.85) * 0.9 + hsh(i)) % 1; return <mesh key={'dr' + i} position={[FOUNT[0] + (hsh(i + 4) - 0.5) * 6, 14 - u * 14, FOUNT[2] + (hsh(i + 8) - 0.5) * 6]} scale={0.06}><sphereGeometry args={[1, 6, 5]} /><meshStandardMaterial color="#bfe8ff" /></mesh>; }));
@@ -179,7 +179,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
   // ===================================================== the law
   if (n === 'gesetz' || n === 'cta') {
     X.push(<LawSign key="law" p={[SIGNP[0], gy(SIGNP[0], SIGNP[2]), SIGNP[2]]} ry={0.1} />);
-    add({who: 'mayorbald', p: MS, ry: -0.5, expr: 'angry', hands: n === 'gesetz' ? {r: {at: [-0.55, 1.6, 0.3]}, k: 1, kr: 1, kl: 0} : undefined, talk: 0} as RobloxP);
+    add({who: 'mayorbald', p: MS, ry: -0.5, expr: 'angry', hands: n === 'gesetz' ? {r: {at: [-0.5, 1.15, 0.35]}, k: 1, kr: 1, kl: 0} : undefined, talk: 0} as RobloxP);
     const kc = add({who: 'kevin', p: KS, ry: n === 'cta' ? 0.25 : 0.4, expr: n === 'cta' ? 'smile' : 'sad', nod: n === 'gesetz' ? 0.15 : 0, talk: n === 'cta' ? talk(T) : 0,
       wave: n === 'cta' && t > w(68) ? 1 : 0, waveT: t * 1.6, hands: n === 'cta' && t <= w(68) ? {r: {at: [-0.15, 0.95, 0.3]}, k: 1, kr: 1, kl: 0} : undefined} as RobloxP);
     if (!(n === 'cta' && t > w(68))) selfie(kc, false);
@@ -189,7 +189,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const freeze = t >= B_STROM && t < B_ON ? B_STROM : 1e9, back = t >= B_ON;
     const dive = n === 'ende' ? sm((t - B_DIVE) / 0.35) : 0;
     CROWD.forEach(([who, p], i) => { const dk = n === 'ende' ? 1 - dive : 1, dp: V3 = dive > 0 ? [p[0] + (p[0] < 0 ? -1 : 1) * 1.6 * dive, 0, p[2] - 1.2 * dive] : p;
-      add({who, p: dp, ry: dive > 0.2 ? (p[0] < 0 ? -Math.PI / 2 : Math.PI / 2) * dive : 0, expr: dive > 0.2 ? 'scared' : t >= B_STROM && !back ? 'blank' : i % 3 ? 'grin' : 'laugh',
+      add({who, p: dp, ry: dive > 0.2 ? (p[0] < 0 ? -Math.PI / 2 : Math.PI / 2) * dive : 0, expr: dive > 0.2 ? 'scared' : t >= B_STROM && !back ? 'wow' : i % 3 ? 'grin' : 'laugh',
         ...(dive > 0.2 ? {sit: 0.9 * dive, sitFix: true, lean: 0.7 * dive, arms: {flex: 2.6, abd: 0.4, elbow: 1.6, k: dive}} : dance(t, dk, freeze))} as RobloxP); });
     [[-1.9, 13.4], [2.1, 13.5], [-4.0, 12.6], [4.2, 12.7], [-4.3, 9.6], [4.4, 9.7]].forEach(([x, z], i) => X.push(<Tripod key={'tpn' + i} p={[x, 0, z]} ry={Math.PI} on={!dark} />));
     // stage lights + banner + TV camera
@@ -197,13 +197,13 @@ export const SetBefore: React.FC<P> = ({f}) => {
     X.push(<group key="tv" position={[4.4, 0, 15.2]} rotation={[0, Math.PI + 0.35, 0]}>{[0, 2.09, 4.19].map((a) => <mesh key={a} position={[Math.sin(a) * 0.3, 0.7, Math.cos(a) * 0.3]} rotation={[Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3]}><cylinderGeometry args={[0.025, 0.025, 1.5, 5]} /><meshStandardMaterial color="#222" /></mesh>)}
       <mesh position={[0, 1.6, 0]}><boxGeometry args={[0.35, 0.4, 0.8]} /><meshStandardMaterial color="#2a2c34" /></mesh><mesh position={[0, 1.62, 0.5]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.12, 0.14, 0.25, 14]} /><meshStandardMaterial color="#111" /></mesh>
       <mesh position={[0.1, 1.86, 0.2]}><sphereGeometry args={[0.04, 8, 6]} /><meshBasicMaterial color={!dark && Math.floor(t * 2) % 2 ? '#ff2020' : '#400'} /></mesh></group>);
-    if (!dark) { const b = (t - BEAT0) / BEAT; [['#ff3bd0', -5], ['#3bd0ff', 0], ['#ffd21f', 5]].forEach(([c, x], i) => X.push(<pointLight key={'sl' + i} position={[x as number, 7, 13]} intensity={60 + 40 * Math.max(0, Math.cos(Math.PI * b + i))} distance={30} decay={1.2} color={c as string} />));
-      X.push(<pointLight key="fill" position={[0, 9, 17]} intensity={90} distance={40} decay={1.1} color="#fff0e0" />); }
+    if (!dark) { const b = (t - BEAT0) / BEAT; [['#ff3bd0', -5], ['#3bd0ff', 0], ['#ffd21f', 5]].forEach(([c, x], i) => X.push(<pointLight key={'sl' + i} position={[x as number, 7, 13]} intensity={35 + 25 * Math.max(0, Math.cos(Math.PI * b + i))} distance={30} decay={1.2} color={c as string} />));
+      X.push(<pointLight key="fill" position={[0, 9, 17]} intensity={45} distance={40} decay={1.1} color="#fff0e0" />); }
     // confetti when the power is back
     if (back) X.push(...Array.from({length: 70}, (_, i) => { const u = ((t - B_ON) * (0.35 + hsh(i) * 0.3) + hsh(i + 1)) % 1; return <mesh key={'cf' + i} position={[-5 + hsh(i + 2) * 10, 9 - u * 9, 7 + hsh(i + 3) * 7]} rotation={[t * 4 + i, t * 3, 0]} scale={[0.08, 0.05, 0.01]}>
       <boxGeometry /><meshBasicMaterial color={['#ff3b6b', '#ffd21f', '#3bd0ff', '#7bff5a', '#c05aff'][i % 5]} /></mesh>; }));
     // Kevin (left side) with the mayor
-    const kRec = t > 45.15, kc = add({who: 'kevin', p: n === 'ende' ? [0, 0, 13.3] : KN, ry: n === 'ende' ? 0 : n === 'druck' || n === 'boom' ? Math.PI : 0.6, expr: n === 'akku' || n === 'druck' ? 'worried' : n === 'kraftwerk' ? 'laugh' : n === 'ende' ? 'grin' : 'sad',
+    const kRec = t > 45.15, kc = add({who: 'kevin', p: n === 'ende' ? [0, 0, 13.3] : KN, ry: n === 'ende' ? 0 : n === 'druck' || n === 'boom' ? Math.PI : n === 'akku' ? -0.55 : 0.6, expr: n === 'akku' || n === 'druck' ? 'worried' : n === 'kraftwerk' ? 'laugh' : n === 'ende' ? 'grin' : 'sad',
       hands: n === 'druck' || n === 'akku' || n === 'ende' ? SELFIE : {r: {at: [-0.15, 0.95, 0.3]}, k: 1, kr: 1, kl: 0}, talk: n === 'ende' ? talk(T) : 0, ...(n === 'kraftwerk' ? dance(t, 1) : {})} as RobloxP);
     if (n !== 'kraftwerk') { const h = hand(kc); X.push(<Phone key="kph" p={[h[0], h[1] + 0.05, h[2]]} ry={kc.ry + Math.PI} on rec={kRec} />);
       if (dark) X.push(<pointLight key="phl" position={[h[0], h[1] + 0.1, h[2] + 0.2]} intensity={6} distance={4} decay={1.5} color="#bfe0ff" />); }
@@ -212,8 +212,8 @@ export const SetBefore: React.FC<P> = ({f}) => {
   }
 
   return (<>
-    {street && <><Suburb night={night && !dark} /><SkyDome /><Woods /><Hills />{!night && <Clouds />}<StreetDetails clear={[[-8, 16]]} /></>}
-    <RCar p={[-12.5, 0, 9.45]} ry={0} col="#2f6fc0" /><RCar p={[16.5, 0, 9.45]} ry={Math.PI} col="#c0392b" />
+    {street && <><Suburb night={night && !dark} lampsOff={dark} skip={[12, 13]} />{night ? <NightSky /> : <SkyDome />}<Woods /><Hills />{!night && <Clouds />}</>}
+    <RCar p={[-12.5, 0, 9.45]} ry={0} col="#2f6fc0" /><RCar p={[22.5, 0, 9.45]} ry={Math.PI} col="#c0392b" />
     {(n === 'druck' || n === 'boom' || n === 'kraftwerk' || night) && <Plant p={PLANT} lit={!dark || t >= B_ON} boom={cl((t - B_BOOM) / 1.6)} t={T} />}
     {ppl.map((c, i) => <Roblox key={'p' + i + c.who} c={c} />)}
     {X}
@@ -236,9 +236,17 @@ export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f
     {live && <div style={{position: 'absolute', top: 70 * k, left: 60 * k, display: 'flex', alignItems: 'center', gap: 18 * k, fontFamily: font}}>
       <div style={{background: '#ff1f3a', color: '#fff', fontSize: 48 * k, padding: `${6 * k}px ${22 * k}px`, borderRadius: 10 * k}}>● LIVE</div>
       <div style={{background: 'rgba(0,0,0,.55)', color: '#fff', fontSize: 40 * k, padding: `${8 * k}px ${18 * k}px`, borderRadius: 10 * k}}>👁 {viewers.toLocaleString('de-DE')}</div></div>}
-    {t < 2.6 && <div style={{position: 'absolute', top: height * 0.13, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 104 * k * (0.85 + 0.15 * Math.min(1, t * 4)), color: '#ffd21f',
+    {t < 2.6 && <div style={{position: 'absolute', top: height * 0.13, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 88 * k * (0.85 + 0.15 * Math.min(1, t * 4)), whiteSpace: 'nowrap', color: '#ffd21f',
       WebkitTextStroke: `${14 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${6 * k}px 0 rgba(0,0,0,.5)`}}>DER HUSS-TANZ 🕺</div>}
+    {t >= B_STROM && t < B_ON && <div style={{position: 'absolute', inset: 0, background: '#000010', opacity: t < w(96) ? 0.5 * Math.min(1, (t - B_STROM) * 6) : 0.28}} />}
     {t >= 38.6 && t < 41.3 && <div style={{position: 'absolute', top: height * 0.14, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 86 * k, color: '#ff3b30',
       WebkitTextStroke: `${12 * k}px #000`, paintOrder: 'stroke fill'}}>🔋 1 %</div>}
   </>);
 };
+
+/** night sky: dark gradient dome + stars (the day SkyDome is always blue) */
+const NightSky: React.FC = () => { const st = React.useMemo(() => { const g = new THREE.BufferGeometry(), P: number[] = [];
+    for (let i = 0; i < 900; i++) { const a = hsh(i) * Math.PI * 2, e = 0.08 + hsh(i + 1000) * 1.3, r = 780; P.push(Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); return g; }, []);
+  return (<><mesh renderOrder={-10} frustumCulled={false}><sphereGeometry args={[800, 32, 16]} /><meshBasicMaterial color="#0b1433" side={THREE.BackSide} fog={false} depthWrite={false} /></mesh>
+    <points geometry={st} frustumCulled={false}><pointsMaterial color="#ffffff" size={2.2} sizeAttenuation={false} fog={false} /></points></>); };
