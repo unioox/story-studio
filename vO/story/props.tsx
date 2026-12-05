@@ -18,9 +18,9 @@ export const AuraTag: React.FC<{p: V3; text: string; t: number; t0?: number; big
     g.lineJoin = 'round'; g.shadowColor = neg ? '#ff2030' : '#ffd21f'; g.shadowBlur = 40; g.lineWidth = 30; g.strokeStyle = '#000'; g.strokeText(text, 512, 168); g.shadowBlur = 0; g.strokeText(text, 512, 168);
     const gr = g.createLinearGradient(0, 80, 0, 250); if (neg) { gr.addColorStop(0, '#ff8a8a'); gr.addColorStop(1, '#e8141e'); } else { gr.addColorStop(0, '#fff3a0'); gr.addColorStop(0.5, '#ffd21f'); gr.addColorStop(1, '#f29a0a'); }
     g.fillStyle = gr; g.fillText(text, 512, 168); }), [text, neg]);
-  const u = t0 < 0 ? 1 : cl((t - t0) / 0.25), pop = u < 1 ? 0.3 + 0.7 * u + 0.25 * Math.sin(u * Math.PI) : 1, k = (big ? 1.6 : 1) * pop * (1 + 0.04 * Math.sin(t * 6));
+  const u = t0 < 0 ? 1 : cl((t - t0) / 0.25), pop = u < 1 ? 0.3 + 0.7 * u + 0.25 * Math.sin(u * Math.PI) : 1, k = (big ? 1.35 : 1) * pop * (1 + 0.04 * Math.sin(t * 6));
   if (t0 >= 0 && t < t0) return null;
-  return <sprite position={[p[0], p[1] + 0.08 * Math.sin(t * 2.4), p[2]]} scale={[1.9 * k, 0.59 * k, 1]} renderOrder={5}><spriteMaterial map={tex} transparent alphaTest={0.25} depthWrite /></sprite>;
+  return <sprite position={[p[0], p[1] + 0.08 * Math.sin(t * 2.4), p[2]]} scale={[1.3 * k, 0.4 * k, 1]} renderOrder={5}><spriteMaterial map={tex} transparent alphaTest={0.25} depthWrite /></sprite>;
 };
 /** popsicle (Eis am Stiel); fell = the ice part is gone (only the stick stays) */
 export const Popsicle: React.FC<{p: V3; r?: V3; fell?: boolean; s?: number}> = ({p, r = [0, 0, 0], fell, s = 1}) => (<group position={p} rotation={r} scale={s}>
@@ -146,7 +146,8 @@ export const SportsCar: React.FC<{p: V3; ry: number; door?: number; roll?: numbe
 /** a puff of tyre smoke: grows + fades over `life` seconds after t0 */
 export const Puff: React.FC<{p: V3; t: number; t0: number; life?: number; s?: number; col?: string}> = ({p, t, t0, life = 1.4, s = 1, col = '#e8e8ec'}) => {
   const u = (t - t0) / life; if (u < 0 || u >= 1) return null;
-  return <mesh position={[p[0], p[1] + 0.3 + u * 0.9 * s, p[2]]} scale={(0.35 + 1.1 * u) * s}><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color={col} roughness={1} transparent opacity={0.75 * (1 - u)} depthWrite={false} /></mesh>;
+  return <group position={[p[0], p[1] + 0.25 + u * 0.8 * s, p[2]]} scale={(0.3 + 0.9 * u) * s}>{[[0, 0, 0, 1], [0.5, 0.15, 0.2, 0.7], [-0.45, 0.1, -0.2, 0.75], [0.1, 0.45, 0, 0.6]].map(([x, y, z, r], i) =>
+    <mesh key={i} position={[x, y, z]} scale={r}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color={col} emissive={col} emissiveIntensity={0.35} roughness={1} transparent opacity={0.42 * (1 - u)} depthWrite={false} /></mesh>)}</group>;
 };
 /** black skid marks: a list of points on the floor */
 export const Skid: React.FC<{pts: V3[]; w?: number}> = ({pts, w = 0.22}) => (<>{pts.slice(1).map((b, i) => { const a = pts[i], L = Math.hypot(b[0] - a[0], b[2] - a[2]); if (L < 0.01) return null;
@@ -156,7 +157,7 @@ export const Sparkle: React.FC<{p: V3; s: number}> = ({p, s}) => {
   const tex = React.useMemo(() => canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.15, 'rgba(255,255,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 14 : 128; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.closePath(); g.fill(); }), []);
   if (s <= 0) return null;
-  return <sprite position={p} scale={[s, s, 1]} renderOrder={6}><spriteMaterial map={tex} transparent depthTest={false} blending={THREE.AdditiveBlending} /></sprite>;
+  return <sprite position={p} scale={[s, s, 1]} renderOrder={6}><spriteMaterial map={tex} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>;
 };
 /** stocky pitbull with a spiked collar + sunglasses (faces local +z) */
 export const Pitbull: React.FC<{p: V3; ry?: number; t: number; s?: number}> = ({p, ry = 0, t, s = 1}) => { const c = '#8a8f98', cd = '#6f747c', bl = '#f2efe8';
