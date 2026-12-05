@@ -116,7 +116,8 @@ function Step {
         elseif ($j.g -lt 2) { $j.g++; Next-Scene } else { Fail ("Fehler in Szene {0} - schick Claude die Datei {1}\log{2}.txt" -f ($j.i + 1), $v.name, $j.i) } }
       else { Progress } }
     'dl_ff' { if ($j.p.HasExited) { $j.phase = 'assemble'; Assemble } }
-    'assemble' { if ($j.p.HasExited) { $tmp = Join-Path $v.dir 'final.mp4'
+    'assemble' { if (-not $j.p.HasExited) { Asm-Progress; return }
+      if ($true) { $tmp = Join-Path $v.dir 'final.mp4'
         if (Test-Path $tmp) { try { Copy-Item $tmp $v.mp4 -Force } catch { LogIt "Kopieren nach $($v.mp4) fehlgeschlagen: $_" } }
         $kl = Join-Path $v.dir 'klein.mp4'; if (Test-Path $kl) { $pd = Join-Path $FERTIG 'Pruefen'; New-Item -ItemType Directory -Force $pd | Out-Null
           try { Copy-Item $kl (Join-Path $pd (("$($v.title) - klein.mp4") -replace '[\\/:*?"<>|]', '_')) -Force } catch {} }
@@ -152,10 +153,18 @@ function Assemble {
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
   $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue; Remove-Item (Join-Path $v.dir 'klein.mp4') -ErrorAction SilentlyContinue
   if ($j.kit) { $pad = "$($v.total - 1)".Length; $fps = $(if ($j.kit.fps) { $j.kit.fps } else { 30 })
-    $j.p = Run-Hidden $ff ('-y -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -af apad -shortest -movflags +faststart "' + $tmp + '" -vf scale=432:768 -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -c:a aac -b:a 64k -af apad -shortest -movflags +faststart "' + (Join-Path $v.dir 'klein.mp4') + '"') $alog }
+    $pf = Join-Path $v.dir 'ff_progress.txt'; Remove-Item $pf -ErrorAction SilentlyContinue
+    $j.p = Run-Hidden $ff ('-y -progress "' + $pf + '" -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -af apad -shortest -movflags +faststart "' + $tmp + '" -vf scale=432:768 -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -c:a aac -b:a 64k -af apad -shortest -movflags +faststart "' + (Join-Path $v.dir 'klein.mp4') + '"') $alog }
   else { $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog }
   $j.phase = 'assemble'
   if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
+}
+function Asm-Progress {
+  $j = $script:J; $v = $j.v; $pf = Join-Path $v.dir 'ff_progress.txt'; if (-not (Test-Path $pf)) { return }
+  try { $txt = [IO.File]::ReadAllText($pf) } catch { return }
+  $m = [regex]::Matches($txt, 'frame=(\d+)'); if ($m.Count -eq 0) { return }
+  $fr = [int]$m[$m.Count - 1].Groups[1].Value; $pct = [math]::Min(99, [math]::Round(100 * $fr / [math]::Max(1, $v.total)))
+  $S.pct = $pct; Msg ("Baue das Video mit Stimme und Untertiteln ... {0} %" -f $pct)
 }
 function Progress {
   if ($S.err) { return }
