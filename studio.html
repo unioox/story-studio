@@ -176,7 +176,7 @@ function addImgs(files){for(const f of files){if(!f.type.startsWith('image/'))co
   $('pv').ontimeupdate=()=>{const t=$('pv').currentTime;$('prs').textContent='Szene: '+sceneAt(t)+'  ·  '+fmt(t)};
   try{$('auto').checked=localStorage.getItem('auto')==='1'}catch(e){}})();
 async function sendFb(){if(!NOTES.length&&!$('idea').value.trim()&&!IMGS.length){toast('Noch keine Notiz, Idee oder Bild.');return}
-  const b=$('sendb');b.disabled=true;b.textContent='⏳ Wird gesendet …';
+  const b=$('sendb');b.disabled=true;b.textContent='⏳ Wird gesendet … (bis zu 1 Minute, Fenster offen lassen)';toast('⏳ Feedback wird gesendet …');
   try{const r=await (await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:sel,notes:NOTES,idea:$('idea').value,images:IMGS,withVideo:$('wv').checked})})).json();
     if(r.ok){NOTES=[];$('idea').value='';try{localStorage.removeItem('fb_'+sel)}catch(e){};setChk(sel,'pr',true);toast('✅ Alles zusammen angekommen! Schreib Claude im Chat: „Feedback ist da“.');closePr()}else toast('❌ '+r.msg,true)}catch(e){toast('❌ Senden fehlgeschlagen',true)}
   b.disabled=false;b.textContent='📤 An Claude senden'}

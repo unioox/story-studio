@@ -241,9 +241,12 @@ function Ensure-FeedbackBranch { $b = GH 'GET' "$GHR/git/ref/heads/feedback" $nu
   $bf = Join-Path $env:TEMP 'gh_ref.json'; [IO.File]::WriteAllText($bf, (ConvertTo-Json @{ ref = 'refs/heads/feedback'; sha = $m.object.sha } -Compress))
   $r = GH 'POST' "$GHR/git/refs" $bf; return [bool]($r -and $r.object.sha) }
 function GH-Put($path, [byte[]]$bytes, $msg) { $u = "$GHR/contents/$path"; $cur = GH 'GET' "$($u)?ref=feedback" $null
-  $body = @{ message = $msg; branch = 'feedback'; content = [Convert]::ToBase64String($bytes) }; if ($cur -and $cur.sha) { $body.sha = $cur.sha }
-  $bf = Join-Path $env:TEMP 'gh_body.json'; [IO.File]::WriteAllText($bf, (ConvertTo-Json $body -Compress)); $r = GH 'PUT' $u $bf; return [bool]($r -and $r.content) }
+  # build the JSON by hand: ConvertTo-Json is extremely slow for a big base64 string in Windows PowerShell
+  $sha = if ($cur -and $cur.sha) { ',"sha":"' + $cur.sha + '"' } else { '' }
+  $json = '{"message":' + (ConvertTo-Json "$msg") + ',"branch":"feedback"' + $sha + ',"content":"' + [Convert]::ToBase64String($bytes) + '"}'
+  $bf = Join-Path $env:TEMP 'gh_body.json'; [IO.File]::WriteAllText($bf, $json); $r = GH 'PUT' $u $bf; return [bool]($r -and $r.content) }
 function Send-Feedback($v, $fb) {
+  LogIt "FEEDBACK: sende $(@($fb.notes).Count) Notizen fuer $($v.name)"
   if (-not (Test-Path $KITTOK)) { return 'Kein Kit-Schluessel eingetragen.' }
   if (-not (Ensure-FeedbackBranch)) { return 'GitHub nicht erreichbar oder der Schluessel darf nicht schreiben (Contents: Read and write noetig).' }
   $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'; $base = "feedback/$($v.name)/$stamp"
