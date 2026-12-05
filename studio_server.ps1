@@ -32,6 +32,7 @@ function Get-Videos {
     $st = if (Test-Path $mp4) { 'fertig' } elseif ($have -ge $tot) { 'bilder' } elseif ($have -gt 0) { 'halb' } else { 'neu' }
     $tj = ReadJson (Join-Path $d 'timing.json'); $len = if ($tj) { [math]::Round($tj.scenes[-1].t1 + 2.6) } else { 0 }
     [pscustomobject]@{ name = $_.Name; dir = $d; title = $title; jobs = $jobs; total = $tot; have = $have; status = $st; mp4 = $mp4; len = $len; scenes = $jobs.Count
+      mb = $(if (Test-Path $mp4) { [math]::Round((Get-Item $mp4).Length / 1MB, 1) } else { 0 }); ri = (ReadJson (Join-Path $d 'render_info.json'))
       hidden = [bool](($HL.hide -contains $_.Name) -or ($cfg.archiv -and -not ($HL.show -contains $_.Name)))
       caption = "$($cfg.caption)"; hashtags = "$($cfg.hashtags)"; pin = "$($cfg.pin)"; post = "$($cfg.post)"; mood = $(if ($cfg.mood) { $cfg.mood } else { 'golden' }) }
   }
@@ -121,7 +122,7 @@ function Step {
         if (Test-Path $tmp) { try { Copy-Item $tmp $v.mp4 -Force } catch { LogIt "Kopieren nach $($v.mp4) fehlgeschlagen: $_" } }
         $kl = Join-Path $v.dir 'klein.mp4'; if (Test-Path $kl) { $pd = Join-Path $FERTIG 'Pruefen'; New-Item -ItemType Directory -Force $pd | Out-Null
           try { Copy-Item $kl (Join-Path $pd (("$($v.title) - klein.mp4") -replace '[\\/:*?"<>|]', '_')) -Force } catch {} }
-        if (Test-Path $v.mp4) { $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
+        if (Test-Path $v.mp4) { try { Set-Content (Join-Path $v.dir 'render_info.json') (ConvertTo-Json @{ sek = [math]::Round(((Get-Date) - $j.begin).TotalSeconds); am = (Get-Date -Format 'dd.MM. HH:mm') }) -Encoding UTF8 } catch {}; $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
 }
@@ -286,7 +287,7 @@ while ($L.IsListening) {
   try {
     switch ($path) {
       '/' { Send $ctx ([IO.File]::ReadAllText((Join-Path $R 'studio.html'), [Text.Encoding]::UTF8)) 'text/html; charset=utf-8' }
-      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, hidden, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
+      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, hidden, mb, ri, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
       '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
       '/api/render' { Start-Render $q['v'] ($q['fast'] -eq '1'); Send $ctx '{"ok":true}' }
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
