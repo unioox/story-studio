@@ -37,6 +37,11 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Sagt der Nutzer „Feedback ist da“: `bash /home/user/ask-kit/tools/get_feedback.sh` → ALLE neuen Pakete zusammen in /home/user/feedback/neu/<vX>/<zeit>/notizen.json (+ klein.mp4, bild*.png); danach nach /home/user/feedback/erledigt/ verschieben. Zu jeder Notiz das Bild an der Sekunde ansehen (ffmpeg), alles abarbeiten, Antwort als Liste.
 - „⚡ Automatisch rendern“ im Studio: nach Update startet der Render neuer/geänderter Videos selbst.
 
+## Modelle (KayKit, CC0 – Kay Lousberg)
+- In public/kaykit/{city,furniture,restaurant}/*.gltf. Laden: `kkPreload('city', ['firehydrant', ...])` auf Modulebene, zeigen: `<KK pack="city" name="..." p={[x,y,z]} ry={..} s={1} />` (Maßstab ist schon in Metern).
+- Straßen-Deko: `kkStreetPreload()` + `<StreetDetails clear={[[x0,x1],...]} />` (clear = Stellen, wo die Story spielt).
+- Neue Pakete nur CC0 (kenney.nl, quaternius.com, kaylousberg.itch.io). Keine Roblox-/fremden Modelle.
+
 ## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
 **Hook (gemessen am 1. Video „Schlafen“: die meisten sprangen bei 0:01 ab, Luftbild ohne Figur)**
 - Bild 1 = Action ganz nah an der Kamera (Tier/Figur, Essen fliegt, Maul auf) – erst DANACH der Drohnenflug.

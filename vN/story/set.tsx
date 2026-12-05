@@ -13,6 +13,10 @@ import {MOUTH} from './mouth';
 import {SHOT_REAL as R} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {SkyDome} from '../../engine/kits/suburb/sky';
+import {StreetDetails, kkStreetPreload} from '../../engine/kits/kaykit/kaykit';
+kkStreetPreload();
+/** main-street x ranges where the story stages things: no street dressing there */
+const CLEAR: [number, number][] = [[-8, 18], [-28, -21], [-42, -31], [21, 46], [52, 66], [-82, -58]];
 import {GuineaPig, Penguin, Croc, Hippo, Whale, Ant, AntSwarm, Cookie, HotDog, Pretzel, Doner, Schnitzel, Cake, Pea, Melon, Fries, Roll, Food, FOODS,
   Fence, Church, Pond, Pool, Tub, Grill, Banner, RoadSign, Podium, CellarDoor, Cat, GardenSet, Lounger, Hedge, FlowerBed, Bunting, Balloons, Confetti, RedCarpet} from './props';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'essen/voice.mp3', bed: null};
@@ -310,6 +314,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
   return (<>
     <Suburb night={false} skip={MAYOR_GARDEN} />
     <SkyDome /><Woods /><Hills /><Clouds />
+    <StreetDetails clear={CLEAR} />
     {!['wettwerfen', 'alle', 'erbsen', 'hugobm', 'lachen', 'hungrig', 'walweg'].includes(n) && <><RCar p={[13.5, 0, 9.45]} ry={Math.PI} col="#d23b32" /><RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" /></>}
     {traffic && !['baecker', 'wettwerfen', 'alle', 'erbsen', 'hugobm', 'lachen'].includes(n) && <RCar p={[-40 + 9 * (t % 9), 0, 11.1]} ry={0} col="#f2b632" />}
     {(n === 'doener' || n === 'kroko') && [0, 1, 2, 3, 4, 5].map((i) => { const dir = i % 2 ? 1 : -1, z = dir * (((t * 22 + i * 37) % 160) - 80); if (n === 'kroko' && z > -6 && z < 16) return null;
