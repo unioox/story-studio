@@ -3,3 +3,6 @@ __pycache__/
 *.log
 
 kit_schluessel.txt
+
+# Aura: not ready for the studio yet
+vO/jobs.txt
