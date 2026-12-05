@@ -155,7 +155,9 @@ function Assemble {
   $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue; Remove-Item (Join-Path $v.dir 'klein.mp4') -ErrorAction SilentlyContinue
   if ($j.kit) { $pad = "$($v.total - 1)".Length; $fps = $(if ($j.kit.fps) { $j.kit.fps } else { 30 })
     $pf = Join-Path $v.dir 'ff_progress.txt'; Remove-Item $pf -ErrorAction SilentlyContinue
-    $j.p = Run-Hidden $ff ('-y -progress "' + $pf + '" -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $v.dir + '\voice.mp3" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -af apad -shortest -movflags +faststart "' + $tmp + '" -vf scale=432:768 -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -c:a aac -b:a 64k -af apad -shortest -movflags +faststart "' + (Join-Path $v.dir 'klein.mp4') + '"') $alog }
+    # Ton: wenn im (privaten) Kit eine Fassung mit Musik liegt (public\<voice>\voice_musik.mp3), die nehmen - sonst voice.mp3 aus dem Video-Ordner
+    $aud = Join-Path $v.dir 'voice.mp3'; $vm = Join-Path $KIT "public\$($j.kit.voice)\voice_musik.mp3"; if (Test-Path $vm) { $aud = $vm }
+    $j.p = Run-Hidden $ff ('-y -progress "' + $pf + '" -framerate ' + $fps + ' -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $aud + '" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -af apad -shortest -movflags +faststart "' + $tmp + '" -vf scale=432:768 -c:v libx264 -preset veryfast -crf 31 -pix_fmt yuv420p -c:a aac -b:a 64k -af apad -shortest -movflags +faststart "' + (Join-Path $v.dir 'klein.mp4') + '"') $alog }
   else { $j.p = Run-Hidden $j.B ('-b --python-exit-code 1 -P "' + $R + '\studio_assemble.py" -- "' + $v.dir + '" "' + $ff + '" "' + $tmp + '"') $alog }
   $j.phase = 'assemble'
   if (-not $j.p) { Fail 'Zusammenbauen konnte nicht gestartet werden.' }
