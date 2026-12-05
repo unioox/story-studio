@@ -1,0 +1,791 @@
+{
+ "scenes": [
+  {
+   "shot": "H1",
+   "t0": 0.0,
+   "t1": 3.455,
+   "text": "In dieser Stadt nimmt jeder den Huss-Tanz auf. Jeder. Außer mir."
+  },
+  {
+   "shot": "H2",
+   "t0": 3.548,
+   "t1": 6.818,
+   "text": "Weil jedes Mal, wenn ich den Huss-Tanz aufnehme, irgendwas explodiert."
+  },
+  {
+   "shot": "B1",
+   "t0": 7.078,
+   "t1": 10.374,
+   "text": "Erste Aufnahme: die Bäckerei. Mehl. Überall."
+  },
+  {
+   "shot": "B2",
+   "t0": 10.783,
+   "t1": 13.402,
+   "text": "Zweite Aufnahme: der Brunnen. Bis zum Mond."
+  },
+  {
+   "shot": "B3",
+   "t0": 13.625,
+   "t1": 18.659,
+   "text": "Dritte Aufnahme: Ich hab nur auf Aufnehmen gedrückt. Der Bürgermeister hat seitdem keine Haare mehr."
+  },
+  {
+   "shot": "G1",
+   "t0": 18.798,
+   "t1": 22.207,
+   "text": "Jetzt gibt es ein Gesetz: Kevin nimmt den Huss-Tanz nicht auf."
+  },
+  {
+   "shot": "CTA",
+   "t0": 22.514,
+   "t1": 25.217,
+   "text": "Wer wissen will, ob ich ihn jemals aufnehme, folgt mir."
+  },
+  {
+   "shot": "W1",
+   "t0": 25.439,
+   "t1": 30.632,
+   "text": "Dann kam der Weltrekord: Die ganze Stadt nimmt den Huss-Tanz gleichzeitig auf. Live."
+  },
+  {
+   "shot": "W2",
+   "t0": 30.892,
+   "t1": 33.316,
+   "text": "Alles lief perfekt. Bis zum letzten Beat."
+  },
+  {
+   "shot": "W3",
+   "t0": 33.409,
+   "t1": 36.102,
+   "text": "Stromausfall. Musik weg. Alle Handys aus."
+  },
+  {
+   "shot": "W4",
+   "t0": 36.298,
+   "t1": 38.824,
+   "text": "Nur ein Handy hatte noch Akku. Meins."
+  },
+  {
+   "shot": "W5",
+   "t0": 39.233,
+   "t1": 42.381,
+   "text": "Der Bürgermeister hat gesagt: Kevin. Drück auf Aufnehmen."
+  },
+  {
+   "shot": "W6",
+   "t0": 42.548,
+   "t1": 45.381,
+   "text": "Ich hab auf Aufnehmen gedrückt. Und es ist was explodiert."
+  },
+  {
+   "shot": "W7",
+   "t0": 45.548,
+   "t1": 47.397,
+   "text": "Das Kraftwerk. Es ist wieder angegangen."
+  },
+  {
+   "shot": "E1",
+   "t0": 47.703,
+   "t1": 50.935,
+   "text": "Jetzt darf ich den Huss-Tanz aufnehmen. Ich muss nur vorher Bescheid sagen."
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.111
+  },
+  {
+   "text": "dieser",
+   "start": 0.158,
+   "end": 0.344
+  },
+  {
+   "text": "Stadt",
+   "start": 0.371,
+   "end": 0.558
+  },
+  {
+   "text": "nimmt",
+   "start": 0.594,
+   "end": 0.743
+  },
+  {
+   "text": "jeder",
+   "start": 0.808,
+   "end": 1.068
+  },
+  {
+   "text": "den",
+   "start": 1.106,
+   "end": 1.217
+  },
+  {
+   "text": "Huss-Tanz",
+   "start": 1.273,
+   "end": 1.746
+  },
+  {
+   "text": "auf.",
+   "start": 1.821,
+   "end": 2.155
+  },
+  {
+   "text": "Jeder.",
+   "start": 2.202,
+   "end": 2.647
+  },
+  {
+   "text": "Außer",
+   "start": 2.75,
+   "end": 3.0
+  },
+  {
+   "text": "mir.",
+   "start": 3.056,
+   "end": 3.455
+  },
+  {
+   "text": "Weil",
+   "start": 3.548,
+   "end": 3.697
+  },
+  {
+   "text": "jedes",
+   "start": 3.743,
+   "end": 3.966
+  },
+  {
+   "text": "Mal,",
+   "start": 4.04,
+   "end": 4.217
+  },
+  {
+   "text": "wenn",
+   "start": 4.235,
+   "end": 4.346
+  },
+  {
+   "text": "ich",
+   "start": 4.374,
+   "end": 4.43
+  },
+  {
+   "text": "den",
+   "start": 4.467,
+   "end": 4.57
+  },
+  {
+   "text": "Huss-Tanz",
+   "start": 4.616,
+   "end": 4.997
+  },
+  {
+   "text": "aufnehme,",
+   "start": 5.043,
+   "end": 5.536
+  },
+  {
+   "text": "irgendwas",
+   "start": 5.629,
+   "end": 6.037
+  },
+  {
+   "text": "explodiert.",
+   "start": 6.093,
+   "end": 6.818
+  },
+  {
+   "text": "Erste",
+   "start": 7.078,
+   "end": 7.338
+  },
+  {
+   "text": "Aufnahme:",
+   "start": 7.366,
+   "end": 7.96
+  },
+  {
+   "text": "die",
+   "start": 8.127,
+   "end": 8.229
+  },
+  {
+   "text": "Bäckerei.",
+   "start": 8.266,
+   "end": 8.926
+  },
+  {
+   "text": "Mehl.",
+   "start": 9.121,
+   "end": 9.566
+  },
+  {
+   "text": "Überall.",
+   "start": 9.762,
+   "end": 10.374
+  },
+  {
+   "text": "Zweite",
+   "start": 10.783,
+   "end": 11.099
+  },
+  {
+   "text": "Aufnahme:",
+   "start": 11.146,
+   "end": 11.74
+  },
+  {
+   "text": "der",
+   "start": 11.879,
+   "end": 12.01
+  },
+  {
+   "text": "Brunnen.",
+   "start": 12.056,
+   "end": 12.492
+  },
+  {
+   "text": "Bis",
+   "start": 12.53,
+   "end": 12.687
+  },
+  {
+   "text": "zum",
+   "start": 12.78,
+   "end": 12.91
+  },
+  {
+   "text": "Mond.",
+   "start": 12.966,
+   "end": 13.402
+  },
+  {
+   "text": "Dritte",
+   "start": 13.625,
+   "end": 13.931
+  },
+  {
+   "text": "Aufnahme:",
+   "start": 13.978,
+   "end": 14.638
+  },
+  {
+   "text": "Ich",
+   "start": 14.833,
+   "end": 14.962
+  },
+  {
+   "text": "hab",
+   "start": 15.0,
+   "end": 15.083
+  },
+  {
+   "text": "nur",
+   "start": 15.139,
+   "end": 15.26
+  },
+  {
+   "text": "auf",
+   "start": 15.278,
+   "end": 15.371
+  },
+  {
+   "text": "Aufnehmen",
+   "start": 15.464,
+   "end": 15.863
+  },
+  {
+   "text": "gedrückt.",
+   "start": 15.891,
+   "end": 16.365
+  },
+  {
+   "text": "Der",
+   "start": 16.532,
+   "end": 16.653
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 16.69,
+   "end": 17.229
+  },
+  {
+   "text": "hat",
+   "start": 17.266,
+   "end": 17.359
+  },
+  {
+   "text": "seitdem",
+   "start": 17.396,
+   "end": 17.74
+  },
+  {
+   "text": "keine",
+   "start": 17.795,
+   "end": 18.009
+  },
+  {
+   "text": "Haare",
+   "start": 18.046,
+   "end": 18.297
+  },
+  {
+   "text": "mehr.",
+   "start": 18.343,
+   "end": 18.659
+  },
+  {
+   "text": "Jetzt",
+   "start": 18.798,
+   "end": 19.058
+  },
+  {
+   "text": "gibt",
+   "start": 19.123,
+   "end": 19.3
+  },
+  {
+   "text": "es",
+   "start": 19.328,
+   "end": 19.384
+  },
+  {
+   "text": "ein",
+   "start": 19.439,
+   "end": 19.551
+  },
+  {
+   "text": "Gesetz:",
+   "start": 19.598,
+   "end": 20.126
+  },
+  {
+   "text": "Kevin",
+   "start": 20.229,
+   "end": 20.507
+  },
+  {
+   "text": "nimmt",
+   "start": 20.573,
+   "end": 20.767
+  },
+  {
+   "text": "den",
+   "start": 20.786,
+   "end": 20.934
+  },
+  {
+   "text": "Huss-Tanz",
+   "start": 20.99,
+   "end": 21.502
+  },
+  {
+   "text": "nicht",
+   "start": 21.566,
+   "end": 21.79
+  },
+  {
+   "text": "auf.",
+   "start": 21.854,
+   "end": 22.207
+  },
+  {
+   "text": "Wer",
+   "start": 22.514,
+   "end": 22.634
+  },
+  {
+   "text": "wissen",
+   "start": 22.662,
+   "end": 22.866
+  },
+  {
+   "text": "will,",
+   "start": 22.904,
+   "end": 23.09
+  },
+  {
+   "text": "ob",
+   "start": 23.118,
+   "end": 23.229
+  },
+  {
+   "text": "ich",
+   "start": 23.294,
+   "end": 23.386
+  },
+  {
+   "text": "ihn",
+   "start": 23.442,
+   "end": 23.535
+  },
+  {
+   "text": "jemals",
+   "start": 23.6,
+   "end": 23.99
+  },
+  {
+   "text": "aufnehme,",
+   "start": 24.055,
+   "end": 24.52
+  },
+  {
+   "text": "folgt",
+   "start": 24.548,
+   "end": 24.798
+  },
+  {
+   "text": "mir.",
+   "start": 24.854,
+   "end": 25.217
+  },
+  {
+   "text": "Dann",
+   "start": 25.439,
+   "end": 25.616
+  },
+  {
+   "text": "kam",
+   "start": 25.671,
+   "end": 25.858
+  },
+  {
+   "text": "der",
+   "start": 25.922,
+   "end": 26.006
+  },
+  {
+   "text": "Weltrekord:",
+   "start": 26.043,
+   "end": 26.758
+  },
+  {
+   "text": "Die",
+   "start": 27.018,
+   "end": 27.121
+  },
+  {
+   "text": "ganze",
+   "start": 27.158,
+   "end": 27.399
+  },
+  {
+   "text": "Stadt",
+   "start": 27.446,
+   "end": 27.697
+  },
+  {
+   "text": "nimmt",
+   "start": 27.762,
+   "end": 27.938
+  },
+  {
+   "text": "den",
+   "start": 27.957,
+   "end": 28.086
+  },
+  {
+   "text": "Huss-Tanz",
+   "start": 28.152,
+   "end": 28.69
+  },
+  {
+   "text": "gleichzeitig",
+   "start": 28.746,
+   "end": 29.406
+  },
+  {
+   "text": "auf.",
+   "start": 29.462,
+   "end": 29.889
+  },
+  {
+   "text": "Live.",
+   "start": 30.195,
+   "end": 30.632
+  },
+  {
+   "text": "Alles",
+   "start": 30.892,
+   "end": 31.226
+  },
+  {
+   "text": "lief",
+   "start": 31.346,
+   "end": 31.514
+  },
+  {
+   "text": "perfekt.",
+   "start": 31.57,
+   "end": 32.09
+  },
+  {
+   "text": "Bis",
+   "start": 32.285,
+   "end": 32.442
+  },
+  {
+   "text": "zum",
+   "start": 32.48,
+   "end": 32.591
+  },
+  {
+   "text": "letzten",
+   "start": 32.657,
+   "end": 32.935
+  },
+  {
+   "text": "Beat.",
+   "start": 32.982,
+   "end": 33.316
+  },
+  {
+   "text": "Stromausfall.",
+   "start": 33.409,
+   "end": 34.254
+  },
+  {
+   "text": "Musik",
+   "start": 34.328,
+   "end": 34.616
+  },
+  {
+   "text": "weg.",
+   "start": 34.662,
+   "end": 35.015
+  },
+  {
+   "text": "Alle",
+   "start": 35.182,
+   "end": 35.387
+  },
+  {
+   "text": "Handys",
+   "start": 35.424,
+   "end": 35.694
+  },
+  {
+   "text": "aus.",
+   "start": 35.75,
+   "end": 36.102
+  },
+  {
+   "text": "Nur",
+   "start": 36.298,
+   "end": 36.465
+  },
+  {
+   "text": "ein",
+   "start": 36.502,
+   "end": 36.697
+  },
+  {
+   "text": "Handy",
+   "start": 36.752,
+   "end": 37.106
+  },
+  {
+   "text": "hatte",
+   "start": 37.18,
+   "end": 37.347
+  },
+  {
+   "text": "noch",
+   "start": 37.384,
+   "end": 37.533
+  },
+  {
+   "text": "Akku.",
+   "start": 37.607,
+   "end": 38.006
+  },
+  {
+   "text": "Meins.",
+   "start": 38.23,
+   "end": 38.824
+  },
+  {
+   "text": "Der",
+   "start": 39.233,
+   "end": 39.344
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 39.381,
+   "end": 39.864
+  },
+  {
+   "text": "hat",
+   "start": 39.901,
+   "end": 40.013
+  },
+  {
+   "text": "gesagt:",
+   "start": 40.059,
+   "end": 40.551
+  },
+  {
+   "text": "Kevin.",
+   "start": 40.69,
+   "end": 41.23
+  },
+  {
+   "text": "Drück",
+   "start": 41.49,
+   "end": 41.685
+  },
+  {
+   "text": "auf",
+   "start": 41.731,
+   "end": 41.824
+  },
+  {
+   "text": "Aufnehmen.",
+   "start": 41.898,
+   "end": 42.381
+  },
+  {
+   "text": "Ich",
+   "start": 42.548,
+   "end": 42.641
+  },
+  {
+   "text": "hab",
+   "start": 42.687,
+   "end": 42.79
+  },
+  {
+   "text": "auf",
+   "start": 42.836,
+   "end": 42.938
+  },
+  {
+   "text": "Aufnehmen",
+   "start": 43.013,
+   "end": 43.366
+  },
+  {
+   "text": "gedrückt.",
+   "start": 43.394,
+   "end": 43.811
+  },
+  {
+   "text": "Und",
+   "start": 43.839,
+   "end": 43.942
+  },
+  {
+   "text": "es",
+   "start": 43.997,
+   "end": 44.053
+  },
+  {
+   "text": "ist",
+   "start": 44.099,
+   "end": 44.22
+  },
+  {
+   "text": "was",
+   "start": 44.266,
+   "end": 44.387
+  },
+  {
+   "text": "explodiert.",
+   "start": 44.452,
+   "end": 45.381
+  },
+  {
+   "text": "Das",
+   "start": 45.548,
+   "end": 45.697
+  },
+  {
+   "text": "Kraftwerk.",
+   "start": 45.753,
+   "end": 46.217
+  },
+  {
+   "text": "Es",
+   "start": 46.235,
+   "end": 46.319
+  },
+  {
+   "text": "ist",
+   "start": 46.375,
+   "end": 46.477
+  },
+  {
+   "text": "wieder",
+   "start": 46.523,
+   "end": 46.737
+  },
+  {
+   "text": "angegangen.",
+   "start": 46.783,
+   "end": 47.397
+  },
+  {
+   "text": "Jetzt",
+   "start": 47.703,
+   "end": 47.926
+  },
+  {
+   "text": "darf",
+   "start": 47.945,
+   "end": 48.084
+  },
+  {
+   "text": "ich",
+   "start": 48.139,
+   "end": 48.195
+  },
+  {
+   "text": "den",
+   "start": 48.233,
+   "end": 48.326
+  },
+  {
+   "text": "Huss-Tanz",
+   "start": 48.381,
+   "end": 48.836
+  },
+  {
+   "text": "aufnehmen.",
+   "start": 48.882,
+   "end": 49.366
+  },
+  {
+   "text": "Ich",
+   "start": 49.422,
+   "end": 49.533
+  },
+  {
+   "text": "muss",
+   "start": 49.579,
+   "end": 49.69
+  },
+  {
+   "text": "nur",
+   "start": 49.737,
+   "end": 49.802
+  },
+  {
+   "text": "vorher",
+   "start": 49.83,
+   "end": 50.053
+  },
+  {
+   "text": "Bescheid",
+   "start": 50.09,
+   "end": 50.387
+  },
+  {
+   "text": "sagen.",
+   "start": 50.415,
+   "end": 50.935
+  }
+ ]
+}
