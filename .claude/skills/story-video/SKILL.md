@@ -47,6 +47,13 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Bild 1 = Action ganz nah an der Kamera (Tier/Figur, Essen fliegt, Maul auf) – erst DANACH der Drohnenflug.
 - Am Ende eine Frage einblenden (CAP_STYLE.end = {text, from}), z. B. „WAS WÜRDEST DU WERFEN?“ → Kommentare.
 - Nach jedem Upload: Nutzer schickt Analysen + Beibehaltungsrate; die Absprung-Sekunde im nächsten Video gezielt verbessern.
+**Story-Bauplan (aus 3 Top-Videos des „Eli“-Kanals, Dez 2026)**
+- Satz 1 = Regel. Satz 2 = „Siehst du den Typen da?“ + sofort ein sichtbarer Gag-Beweis (Figur im Bild, Sekunde 1–3).
+- „Ich bin Kevin“ nach ~8–10 s. Dann 8–12 kurze Gags (je 1–2 Sätze), jeder mit Familie/Nachbarn (Oma, Papa, Schwester, Bäcker, Lehrer, Bürgermeister), steigernd.
+- Wortwitz/Redewendung, die WÖRTLICH passiert = stärkste Gags (man muss es SEHEN).
+- In der Mitte ein Profil-Satz („Folg mir für Teil 2“ o. ä.). Kevin = Schwächster → Training/Plan → großer Moment → Twist am Ende (Cliffhanger oder Pointe, die zum Nochmal-Schauen bringt).
+- Länge 1:50–2:20. Tag-Look: hell genug (v3), Schatten sichtbar.
+- Nie 1:1 kopieren: eigene deutsche Witze/Regeln.
 **Text & Lesbarkeit**
 - Schilder mit Regel/Zahl mind. **1,7–2 s** zeigen (Kinder müssen lesen können). Nie nur 0,5 s.
 - Hände halten Zettel/Rechnungen nur an den **Rändern**; die wichtige Zahl („2.000 €“) frei und groß.
