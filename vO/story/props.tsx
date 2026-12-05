@@ -9,16 +9,18 @@ const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const canvasTex = (w: number, h: number, paint: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d')!);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
-/** the aura score floating over a head: gold for +, red for -, pops in at t0 (and pulses during an edit) */
+/** the aura score floating over a head: gold for +, red for -, pops in at t0 (and pulses during an edit).
+ *  v2: 1024 px canvas (sharp), writes depth so the depth of field keeps it crisp like its owner */
 export const AuraTag: React.FC<{p: V3; text: string; t: number; t0?: number; big?: boolean}> = ({p, text, t, t0 = -1, big}) => {
   const neg = text.startsWith('-') || text.startsWith('−');
-  const tex = React.useMemo(() => canvasTex(512, 160, (g) => {
-    g.font = '900 104px "Archivo Black", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.shadowColor = neg ? '#ff2030' : '#ffd21f'; g.shadowBlur = 26; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(text, 256, 84);
-    g.fillStyle = neg ? '#ff4a4a' : '#ffd21f'; g.fillText(text, 256, 84); g.shadowBlur = 0; g.fillText(text, 256, 84); }), [text, neg]);
-  const u = t0 < 0 ? 1 : cl((t - t0) / 0.25), pop = u < 1 ? 0.3 + 0.7 * u + 0.25 * Math.sin(u * Math.PI) : 1, k = (big ? 1.7 : 1) * pop * (1 + 0.04 * Math.sin(t * 6));
+  const tex = React.useMemo(() => canvasTex(1024, 320, (g) => {
+    const fs = text.length > 7 ? 170 : 200; g.font = `900 ${fs}px "Archivo Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineJoin = 'round'; g.shadowColor = neg ? '#ff2030' : '#ffd21f'; g.shadowBlur = 40; g.lineWidth = 30; g.strokeStyle = '#000'; g.strokeText(text, 512, 168); g.shadowBlur = 0; g.strokeText(text, 512, 168);
+    const gr = g.createLinearGradient(0, 80, 0, 250); if (neg) { gr.addColorStop(0, '#ff8a8a'); gr.addColorStop(1, '#e8141e'); } else { gr.addColorStop(0, '#fff3a0'); gr.addColorStop(0.5, '#ffd21f'); gr.addColorStop(1, '#f29a0a'); }
+    g.fillStyle = gr; g.fillText(text, 512, 168); }), [text, neg]);
+  const u = t0 < 0 ? 1 : cl((t - t0) / 0.25), pop = u < 1 ? 0.3 + 0.7 * u + 0.25 * Math.sin(u * Math.PI) : 1, k = (big ? 1.6 : 1) * pop * (1 + 0.04 * Math.sin(t * 6));
   if (t0 >= 0 && t < t0) return null;
-  return <sprite position={[p[0], p[1] + 0.12 * Math.sin(t * 2.4), p[2]]} scale={[1.6 * k, 0.5 * k, 1]}><spriteMaterial map={tex} transparent depthTest={false} /></sprite>;
+  return <sprite position={[p[0], p[1] + 0.08 * Math.sin(t * 2.4), p[2]]} scale={[1.9 * k, 0.59 * k, 1]} renderOrder={5}><spriteMaterial map={tex} transparent alphaTest={0.25} depthWrite /></sprite>;
 };
 /** popsicle (Eis am Stiel); fell = the ice part is gone (only the stick stays) */
 export const Popsicle: React.FC<{p: V3; r?: V3; fell?: boolean; s?: number}> = ({p, r = [0, 0, 0], fell, s = 1}) => (<group position={p} rotation={r} scale={s}>
@@ -41,13 +43,13 @@ export const Chalkboard: React.FC<{p: V3; ry?: number; text: string}> = ({p, ry 
   </group>);
 };
 /** a closed room (for scenes under the town at y = -50): floor, 4 walls, ceiling. w x d x h, wall + floor colour */
-export const Room: React.FC<{p: V3; w: number; d: number; h: number; wall: string; floor: string; tiles?: boolean}> = ({p, w, d, h, wall, floor, tiles}) => {
+export const Room: React.FC<{p: V3; w: number; d: number; h: number; wall: string; floor: string; tiles?: boolean; open?: number[]}> = ({p, w, d, h, wall, floor, tiles, open = []}) => {
   const ft = React.useMemo(() => tiles ? canvasTex(256, 256, (g) => { g.fillStyle = '#f2f4f6'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#b8c4cc'; g.lineWidth = 4; for (let i = 0; i <= 256; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); } }) : null, [tiles]);
   if (ft) { ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(w / 1.2, h / 1.2); }
   return (<group position={p}>
     <mesh position={[0, -0.05, 0]} receiveShadow><boxGeometry args={[w, 0.1, d]} /><M c={floor} r={0.85} /></mesh>
     <mesh position={[0, h + 0.05, 0]}><boxGeometry args={[w, 0.1, d]} /><M c="#e8e4dc" /></mesh>
-    {[[0, -d / 2, w, 0.1], [0, d / 2, w, 0.1], [-w / 2, 0, 0.1, d], [w / 2, 0, 0.1, d]].map(([x, z, sx, sz], i) => <mesh key={i} position={[x, h / 2, z]} receiveShadow><boxGeometry args={[sx, h, sz]} />{ft ? <meshStandardMaterial map={ft} roughness={0.4} /> : <M c={wall} r={0.9} />}</mesh>)}
+    {[[0, -d / 2, w, 0.1], [0, d / 2, w, 0.1], [-w / 2, 0, 0.1, d], [w / 2, 0, 0.1, d]].map(([x, z, sx, sz], i) => open.includes(i) ? null : <mesh key={i} position={[x, h / 2, z]} receiveShadow><boxGeometry args={[sx, h, sz]} />{ft ? <meshStandardMaterial map={ft} roughness={0.4} /> : <M c={wall} r={0.9} />}</mesh>)}
   </group>);
 };
 export const Bulb: React.FC<{p: V3; i?: number}> = ({p, i = 6}) => (<group position={p}><B p={[0, 0.25, 0]} s={[0.02, 0.5, 0.02]} c="#222" /><mesh><sphereGeometry args={[0.09, 12, 10]} /><M c="#fff4c8" e="#ffd880" ei={2} /></mesh>
@@ -56,13 +58,16 @@ export const Sunglasses: React.FC<{p: V3; ry?: number; s?: number}> = ({p, ry = 
   {[-0.1, 0.1].map((x) => <mesh key={x} position={[x, 0, 0]}><boxGeometry args={[0.15, 0.08, 0.02]} /><M c="#0d0d12" r={0.1} m={0.6} /></mesh>)}<B p={[0, 0.02, 0]} s={[0.36, 0.025, 0.02]} c="#0d0d12" />
 </group>);
 export const Toothbrush: React.FC<{p: V3; r?: V3}> = ({p, r = [0, 0, 0]}) => (<group position={p} rotation={r}><B p={[0, 0, 0]} s={[0.02, 0.18, 0.02]} c="#38b0ff" /><B p={[0, 0.1, 0.012]} s={[0.022, 0.04, 0.02]} c="#ffffff" /></group>);
-export const Sink: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => {
+export const Sink: React.FC<{p: V3; ry?: number; glass?: boolean}> = ({p, ry = 0, glass}) => {
   const mt = React.useMemo(() => canvasTex(256, 320, (g) => { const gr = g.createLinearGradient(0, 0, 256, 320); gr.addColorStop(0, '#dff2ff'); gr.addColorStop(1, '#9fc8e6'); g.fillStyle = gr; g.fillRect(0, 0, 256, 320);
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 10; g.beginPath(); g.moveTo(40, 120); g.lineTo(120, 40); g.moveTo(70, 160); g.lineTo(170, 60); g.stroke(); }), []);
   return (<group position={p} rotation={[0, ry, 0]}>
     <B p={[0, 0.42, 0]} s={[0.8, 0.84, 0.5]} c="#f6f6f2" /><mesh position={[0, 0.86, 0.03]}><boxGeometry args={[0.6, 0.06, 0.36]} /><M c="#dfe8ee" r={0.2} /></mesh>
     <B p={[0, 0.98, -0.18]} s={[0.05, 0.2, 0.05]} c="#c8ccd4" />
-    <mesh position={[0, 1.55, -0.24]}><planeGeometry args={[0.7, 0.88]} /><meshStandardMaterial map={mt} roughness={0.05} metalness={0.3} /></mesh><B p={[0, 1.55, -0.255]} s={[0.78, 0.96, 0.02]} c="#d8b23a" />
+    {glass ? <>{[[0, 0.44 + 0.03, 0.78, 0.06], [0, -0.44 - 0.03, 0.78, 0.06]].map(([x, y, w, h], i) => <B key={i} p={[x, 1.55 + y, -0.255]} s={[w, h, 0.03]} c="#d8b23a" />)}
+      {[-0.36, 0.36].map((x) => <B key={x} p={[x, 1.55, -0.255]} s={[0.06, 0.94, 0.03]} c="#d8b23a" />)}
+      <mesh position={[0, 1.55, -0.25]}><planeGeometry args={[0.7, 0.88]} /><meshStandardMaterial color="#dff2ff" transparent opacity={0.12} roughness={0} metalness={0.5} depthWrite={false} /></mesh></>
+      : <><mesh position={[0, 1.55, -0.24]}><planeGeometry args={[0.7, 0.88]} /><meshStandardMaterial map={mt} roughness={0.05} metalness={0.3} /></mesh><B p={[0, 1.55, -0.255]} s={[0.78, 0.96, 0.02]} c="#d8b23a" /></>}
   </group>);
 };
 export const Parcel: React.FC<{p: V3; r?: V3; s?: number}> = ({p, r = [0, 0, 0], s = 1}) => (<group position={p} rotation={r} scale={s}>
@@ -119,3 +124,68 @@ export const Banner: React.FC<{p: V3; w: number; text: string; sub?: string}> = 
     {[-1, 1].map((sd) => <mesh key={'f' + sd} position={[sd * 0.01, 0.3, 0]} rotation={[0, sd * Math.PI / 2, 0]}><planeGeometry args={[w - 0.4, 1.6]} /><meshStandardMaterial map={tex} /></mesh>)}
   </group>);
 };
+
+// ---------------------------------------------------------------- v2 props
+/** low red sports car (faces local +x like RCar). door = 0..1 driver door (local -z side) swung open; wheels spin with `roll` */
+export const SportsCar: React.FC<{p: V3; ry: number; door?: number; roll?: number; col?: string}> = ({p, ry, door = 0, roll = 0, col = '#d8121e'}) => (<group position={p} rotation={[0, ry, 0]}>
+  <mesh position={[0, 0.5, 0]} castShadow receiveShadow><boxGeometry args={[4.4, 0.5, 1.95]} /><M c={col} r={0.2} m={0.35} /></mesh>
+  <mesh position={[1.6, 0.42, 0]} rotation={[0, 0, -0.16]} castShadow><boxGeometry args={[1.4, 0.36, 1.9]} /><M c={col} r={0.2} m={0.35} /></mesh>
+  <mesh position={[-0.25, 0.95, 0]} castShadow><boxGeometry args={[1.9, 0.44, 1.6]} /><M c="#14161c" r={0.08} m={0.5} /></mesh>
+  <mesh position={[0.82, 0.92, 0]} rotation={[0, 0, 0.75]}><boxGeometry args={[0.5, 0.06, 1.55]} /><M c="#1a2a3a" r={0.05} m={0.6} /></mesh>
+  <B p={[-2.05, 1.05, 0]} s={[0.35, 0.06, 1.9]} c="#111" /><B p={[-2.0, 0.85, 0.75]} s={[0.08, 0.36, 0.06]} c="#111" /><B p={[-2.0, 0.85, -0.75]} s={[0.08, 0.36, 0.06]} c="#111" />
+  {[-0.62, 0.62].map((z) => <mesh key={'hl' + z} position={[2.21, 0.55, z]}><boxGeometry args={[0.04, 0.1, 0.42]} /><M c="#ffffff" e="#ffffff" ei={2} /></mesh>)}
+  {[-0.62, 0.62].map((z) => <mesh key={'tl' + z} position={[-2.21, 0.6, z]}><boxGeometry args={[0.04, 0.1, 0.45]} /><M c="#ff2020" e="#ff1010" ei={2.5} /></mesh>)}
+  <B p={[0, 0.27, 0]} s={[4.3, 0.08, 2.0]} c="#111" />
+  {[-1.4, 1.45].map((x) => [-0.95, 0.95].map((z) => <group key={x + ':' + z} position={[x, 0.36, z]} rotation={[0, 0, -roll]}>
+    <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.36, 0.36, 0.3, 20]} /><M c="#141414" r={0.8} /></mesh>
+    <mesh position={[0, 0, z > 0 ? 0.16 : -0.16]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.22, 0.22, 0.02, 10]} /><M c="#c8ccd4" r={0.2} m={0.8} /></mesh>
+    <B p={[0, 0, z > 0 ? 0.17 : -0.17]} s={[0.36, 0.05, 0.01]} c="#555" /></group>))}
+  <group position={[0.55, 0.5, -0.98]} rotation={[0, door * 1.15, 0]}><mesh position={[-0.6, 0.15, 0]} castShadow><boxGeometry args={[1.2, 0.75, 0.06]} /><M c={col} r={0.2} m={0.35} /></mesh>
+    <mesh position={[-0.6, 0.6, 0.01]}><boxGeometry args={[1.0, 0.3, 0.03]} /><M c="#14161c" r={0.08} m={0.5} /></mesh></group>
+</group>);
+/** a puff of tyre smoke: grows + fades over `life` seconds after t0 */
+export const Puff: React.FC<{p: V3; t: number; t0: number; life?: number; s?: number; col?: string}> = ({p, t, t0, life = 1.4, s = 1, col = '#e8e8ec'}) => {
+  const u = (t - t0) / life; if (u < 0 || u >= 1) return null;
+  return <mesh position={[p[0], p[1] + 0.3 + u * 0.9 * s, p[2]]} scale={(0.35 + 1.1 * u) * s}><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color={col} roughness={1} transparent opacity={0.75 * (1 - u)} depthWrite={false} /></mesh>;
+};
+/** black skid marks: a list of points on the floor */
+export const Skid: React.FC<{pts: V3[]; w?: number}> = ({pts, w = 0.22}) => (<>{pts.slice(1).map((b, i) => { const a = pts[i], L = Math.hypot(b[0] - a[0], b[2] - a[2]); if (L < 0.01) return null;
+  return <mesh key={i} position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.012, (a[2] + b[2]) / 2]} rotation={[-Math.PI / 2, 0, -Math.atan2(b[2] - a[2], b[0] - a[0])]}><planeGeometry args={[L + 0.05, w]} /><meshBasicMaterial color="#101010" transparent opacity={0.7} depthWrite={false} /></mesh>; })}</>);
+/** a 4-point star sparkle (teeth / sunglasses bling), screen facing */
+export const Sparkle: React.FC<{p: V3; s: number}> = ({p, s}) => {
+  const tex = React.useMemo(() => canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.15, 'rgba(255,255,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 14 : 128; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.closePath(); g.fill(); }), []);
+  if (s <= 0) return null;
+  return <sprite position={p} scale={[s, s, 1]} renderOrder={6}><spriteMaterial map={tex} transparent depthTest={false} blending={THREE.AdditiveBlending} /></sprite>;
+};
+/** stocky pitbull with a spiked collar + sunglasses (faces local +z) */
+export const Pitbull: React.FC<{p: V3; ry?: number; t: number; s?: number}> = ({p, ry = 0, t, s = 1}) => { const c = '#8a8f98', cd = '#6f747c', bl = '#f2efe8';
+  return (<group position={p} rotation={[0, ry, 0]} scale={s}>
+    <B p={[0, 0.42, 0]} s={[0.42, 0.36, 0.7]} c={c} /><B p={[0, 0.45, 0.28]} s={[0.46, 0.42, 0.3]} c={c} /><B p={[0, 0.36, 0.3]} s={[0.3, 0.24, 0.32]} c={bl} />
+    <B p={[0, 0.66, 0.52]} s={[0.38, 0.32, 0.3]} c={c} /><B p={[0, 0.58, 0.7]} s={[0.3, 0.18, 0.14]} c={cd} /><B p={[0, 0.62, 0.78]} s={[0.1, 0.06, 0.03]} c="#111" />
+    <B p={[0, 0.5, 0.71]} s={[0.26, 0.04, 0.1]} c="#111" /><B p={[0, 0.74, 0.69]} s={[0.04, 0.08, 0.02]} c={bl} />
+    {[-1, 1].map((sd) => <B key={'e' + sd} p={[sd * 0.16, 0.84, 0.48]} r={[-0.3, 0, sd * 0.5]} s={[0.1, 0.1, 0.05]} c={cd} />)}
+    <Sunglasses p={[0, 0.72, 0.68]} s={0.95} />
+    <mesh position={[0, 0.55, 0.42]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.21, 0.035, 6, 18]} /><M c="#1a1a1a" /></mesh>
+    {Array.from({length: 8}, (_, i) => { const a = i * Math.PI / 4; return <mesh key={'sp' + i} position={[Math.cos(a) * 0.24, 0.55 + Math.sin(a) * 0.24, 0.42]} rotation={[0, 0, a - Math.PI / 2]}><coneGeometry args={[0.03, 0.08, 5]} /><M c="#d8dce4" m={0.8} r={0.2} /></mesh>; })}
+    {[[-0.15, 0.22], [0.15, 0.22], [-0.15, -0.24], [0.15, -0.24]].map(([x, z], i) => <group key={i}><B p={[x, 0.13, z]} s={[0.12, 0.26, 0.12]} c={c} /><B p={[x, 0.03, z + 0.03]} s={[0.13, 0.06, 0.16]} c={bl} /></group>)}
+    <B p={[0, 0.58, -0.38]} r={[-0.9 + 0.35 * Math.sin(t * 16), 0, 0]} s={[0.06, 0.06, 0.22]} c={c} />
+  </group>); };
+/** cobweb between two points (a few thin strands + rings) */
+export const Cobweb: React.FC<{a: V3; b: V3}> = ({a, b}) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), m: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize());
+  return (<group position={m} quaternion={q}>{[-0.06, 0, 0.06].map((o, i) => <mesh key={i} position={[o, 0, o * 0.5]}><cylinderGeometry args={[0.004, 0.004, L, 3]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.8} /></mesh>)}
+    {[-0.3, 0, 0.3].map((y, i) => <mesh key={'r' + i} position={[0, y * L, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.07 + i * 0.03, 0.003, 3, 10]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.7} /></mesh>)}</group>); };
+/** a pigeon (sits on things, faces local +z) */
+export const Pigeon: React.FC<{p: V3; ry?: number; t: number}> = ({p, ry = 0, t}) => (<group position={p} rotation={[0, ry, 0]}>
+  <mesh position={[0, 0.1, 0]} scale={[0.09, 0.09, 0.15]} castShadow><sphereGeometry args={[1, 10, 8]} /><M c="#8a90a0" /></mesh>
+  <mesh position={[0, 0.2, 0.1 + 0.02 * Math.sin(t * 9)]} scale={0.06}><sphereGeometry args={[1, 10, 8]} /><M c="#5f6a80" /></mesh>
+  <mesh position={[0, 0.2, 0.17 + 0.02 * Math.sin(t * 9)]} rotation={[Math.PI / 2, 0, 0]}><coneGeometry args={[0.015, 0.05, 5]} /><M c="#e8a030" /></mesh>
+  <B p={[0, 0.1, -0.17]} s={[0.1, 0.02, 0.1]} c="#5f6a80" />
+</group>);
+/** school desk */
+export const Desk: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
+  <B p={[0, 0.74, 0]} s={[1.1, 0.05, 0.6]} c="#c8a070" /><B p={[0, 0.5, -0.25]} s={[1.05, 0.4, 0.04]} c="#6a7a8a" />
+  {[-0.5, 0.5].map((x) => [-0.25, 0.25].map((z) => <B key={x + ':' + z} p={[x, 0.36, z]} s={[0.04, 0.72, 0.04]} c="#6a7a8a" />))}
+  <B p={[-0.2, 0.775, 0.05]} s={[0.3, 0.02, 0.22]} c="#f4f4ee" /><B p={[0.25, 0.775, 0.0]} s={[0.15, 0.015, 0.02]} c="#ffcc30" />
+</group>);

@@ -143,6 +143,18 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Ortswechsel/Tag-Nacht: Flug über die Stadt. Laufende Figuren: Kamera fliegt mit. Ende: Kamera steigt hoch über die Stadt.
 - Keine Reißschwenks ohne Grund (nur bei Würfen), Zoom-Ruck nur leicht.
 
+### Lektionen Aura v1 -> v2 (Nutzer-Feedback 05.12.)
+- Hochformat: Person + Zahl/Schild über dem Kopf brauchen ~5 m Abstand (fov 50). Kamera immer auf eine BOX zielen (`PROPS` mit halben Maßen [0.5, 1.58, 0.5] ab Boden), nie `pos:` mit kleinem r – sonst ist die Zahl abgeschnitten.
+- Breite Schilder/Banner im Hochformat schlecht lesbar: kurz + hoch machen (z. B. "AURA" groß, 2. Zeile klein).
+- Räume (Keller, Bad, Klasse) unter der Stadt bei y=-50: Wand auf der Kamera-Seite weglassen (`Room open=[..]`), sonst sieht man nur Wand.
+- Spiegel = Loch in der Wand + gespiegelter Zwilling im Raum dahinter (nickt mit).
+- Stolpern/Fallen: Laufen einfrieren, sobald er fällt; liegt flach (Drehung um die Füße), Staubwolke.
+- Klettern: Griff für Griff (eine Hand hält fest in Welt-Koordinaten, die andere greift nach oben, Körper zieht sich hoch).
+- Türen: echte Haustür vom Kit (houseInfo: x, Front z=-1.2) benutzen, nicht frei auf die Straße stellen.
+- Hook: mehrere Leute mit Zahlen, die verschiedene Sachen machen + ein "Sigma"-Typ (Sportwagen-Drift, Rauch, Reifenspuren) + langer Edit mit eigener Phonk-Musik (ElevenLabs sound-generation), Zahn-Glitzer am Ende.
+- Lustige Variante statt Copy: Oma drifted mit dem Rollator rückwärts in die Lücke (Sonnenbrille, Rauch).
+- Ende braucht einen Knall, der den Anfang aufgreift (Kevin niest den Sigma-Typen an, Brille fällt).
+
 ## Zusammenarbeit
 - Kleine Fehler, die der Nutzer meldet: einfach beheben und sammeln, NICHT nach jedem Fix ein neues Video rendern und schicken. Neues Video erst, wenn mehrere Fixes drin sind oder der Nutzer es will.
 
