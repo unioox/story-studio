@@ -29,7 +29,7 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Studio-Ordner im Repo `vX/`: `story/` (Kopie von src/videos/NN), `voice.mp3`, `remotion.json` {video, voice, fps}, `jobs.txt` = `KIT <Bilder> 0` (Bilder = ceil(VOICE_END*30)), `video.json`, `timing.json`, `vorschau.jpg`. Ohne jobs.txt ist das Video im Studio unsichtbar.
 - **Gerendert wird auf dem PC des Nutzers** (ca. 5 Min für 35 s, ~12 Min für 90 s). Hier in der Cloud nur wenige Test-Standbilder (2–3 Min pro Bild!): `VIDEO=.. CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node src/engine/tools/stills_local.mjs $PWD src/index.ts Video <out> <frames>`.
 - Ablauf: Story → Stimme → Szenen → Gates (`npx tsx … src/engine/check/gates.ts`) → 1 Testbild pro Szene ansehen → ins Studio pushen → Nutzer rendert und schickt das Video → ich prüfe Bilder per ffmpeg und korrigiere.
-- Engine-Änderungen (src/engine/…) brauchen eine NEUE kit.zip für den Nutzer; reine Story-Änderungen kommen über „Neue Videos holen“.
+- Kit liegt im PRIVATEN Repo `unioox/story-kit` (Klon /home/user/story-kit). Nach jeder Engine-Änderung: `bash /home/user/ask-kit/tools/push_kit.sh "Text"` → das Studio holt es bei „Neue Videos holen“ selbst (Schlüssel einmalig im Studio, Datei kit_schluessel.txt nur auf dem PC). Keine kit.zip mehr nötig. Story-Änderungen weiter über vX/story im öffentlichen Repo.
 - Studio-Render (studio_server.ps1): `--muted` (Stimme macht ffmpeg), `--concurrency=2` (8 Tabs = Timeout beim 1. Bild), `--timeout=300000`, `--gl=angle`.
 
 ## ★ GELERNT – Fehler, die nie wieder passieren dürfen (Checkliste vor dem Push)
