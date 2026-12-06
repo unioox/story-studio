@@ -190,3 +190,33 @@ export const Desk: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => (<group pos
   {[-0.5, 0.5].map((x) => [-0.25, 0.25].map((z) => <B key={x + ':' + z} p={[x, 0.36, z]} s={[0.04, 0.72, 0.04]} c="#6a7a8a" />))}
   <B p={[-0.2, 0.775, 0.05]} s={[0.3, 0.02, 0.22]} c="#f4f4ee" /><B p={[0.25, 0.775, 0.0]} s={[0.15, 0.015, 0.02]} c="#ffcc30" />
 </group>);
+/** v3 (user: "der Kiefer soll aus dem Gesicht rausstehen"): a chiseled sigma jaw that sticks out under the mouth. p = front of the face (between the eyes), s = head scale */
+export const SigmaJaw: React.FC<{p: V3; ry: number; s?: number; skin?: string}> = ({p, ry, s = 1, skin = '#93624a'}) => {
+  const geo = React.useMemo(() => { const sh = new THREE.Shape(); sh.moveTo(-0.23, 0.0); sh.lineTo(0.23, 0.0); sh.lineTo(0.21, -0.07); sh.lineTo(0.1, -0.15); sh.lineTo(-0.1, -0.15); sh.lineTo(-0.21, -0.07); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.07, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1}); g.translate(0, 0, -0.03); return g; }, []);
+  return (<group position={p} rotation={[0, ry, 0]} scale={s}>
+    <group position={[0, -0.17, 0.0]}>
+      <mesh geometry={geo} castShadow receiveShadow><meshStandardMaterial color={skin} roughness={0.6} flatShading /></mesh>
+      <mesh position={[0, -0.09, 0.06]}><boxGeometry args={[0.01, 0.06, 0.01]} /><meshStandardMaterial color="#3a2418" /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.16, -0.06, 0.06]} rotation={[0, 0, sd * 0.75]}><boxGeometry args={[0.01, 0.11, 0.01]} /><meshStandardMaterial color="#4a2e1e" /></mesh>)}
+    </group></group>);
+};
+/** postman cap (dark blue, yellow band) */
+export const PostCap: React.FC<{p: V3; ry: number}> = ({p, ry}) => (<group position={p} rotation={[0, ry, 0]}>
+  <mesh castShadow><cylinderGeometry args={[0.27, 0.29, 0.2, 18]} /><M c="#1f2f6a" /></mesh>
+  <mesh position={[0, -0.05, 0]}><cylinderGeometry args={[0.295, 0.295, 0.06, 18]} /><M c="#ffcc00" /></mesh>
+  <mesh position={[0, -0.09, 0.26]} rotation={[0.25, 0, 0]}><boxGeometry args={[0.4, 0.03, 0.2]} /><M c="#111" /></mesh>
+</group>);
+/** yellow postman shoulder bag with a strap */
+export const PostBag: React.FC<{p: V3; ry: number}> = ({p, ry}) => (<group position={p} rotation={[0, ry, 0]}>
+  <B p={[0, 0, 0]} s={[0.14, 0.38, 0.5]} c="#ffcc00" /><B p={[0.075, 0.08, 0]} s={[0.02, 0.22, 0.48]} c="#e8b800" />
+  <mesh position={[-0.28, 0.45, 0]} rotation={[0, 0, 0.75]}><boxGeometry args={[0.05, 1.05, 0.06]} /><M c="#3a2a1a" /></mesh>
+</group>);
+/** a big green chalkboard on the classroom wall with TEST + scribbles */
+export const WallBoard: React.FC<{p: V3}> = ({p}) => {
+  const tex = React.useMemo(() => canvasTex(1024, 400, (g) => { g.fillStyle = '#1f4a32'; g.fillRect(0, 0, 1024, 400); g.strokeStyle = '#8a5a2a'; g.lineWidth = 26; g.strokeRect(0, 0, 1024, 400);
+    g.fillStyle = '#f4f4ee'; g.font = '900 190px "Archivo Black", Impact, sans-serif'; g.textAlign = 'center'; g.fillText('TEST', 512, 260);
+    g.font = '40px "Archivo Black", Arial'; g.textAlign = 'left'; g.globalAlpha = 0.6; g.fillText('2 + 2 = ?', 60, 90); g.fillText('a² + b² = c²', 680, 360); g.globalAlpha = 1; }), []);
+  return (<group position={p}><mesh><planeGeometry args={[4.4, 1.72]} /><meshStandardMaterial map={tex} roughness={0.9} /></mesh>
+    <B p={[0, -0.92, 0.06]} s={[4.4, 0.06, 0.14]} c="#8a5a2a" /><B p={[-1.5, -0.87, 0.1]} s={[0.18, 0.05, 0.05]} c="#f4f4ee" /></group>);
+};

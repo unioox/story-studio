@@ -19,6 +19,12 @@ const grp = (...ps: V3[]) => { const x0 = Math.min(...ps.map((p) => p[0])) - 0.7
 const head = (p: V3) => bx([p[0], fl(p) + 2.05, p[2]], [0.9, 0.95, 0.9]);
 const face = (p: V3, y = 1.72) => bx([p[0], fl(p) + y, p[2]], [0.3, 0.32, 0.3]);
 const ORBIT = (at: number, sub: string, az: number, arc = 360, el = -10) => K(at, [sub], 'MS', az, el, 46, {arc, ease: 'io', smooth: 1});
+/** v3 aura edit (user: "der Aura-Edit muss besser sein"): 3 cuts on the beat of "Numbers" (124.6 BPM, beat 0 at 0.27 s) - orbit -> face close-up -> low hero shot */
+const NB = 60 / 124.6, NB0 = 0.27;
+export const snapBeat = (t: number) => NB0 + Math.round((t - NB0) / NB) * NB;
+const EDITK = (a: number, b: number, p: V3, front: number, faceY = 1.72) => { const d = b - a, c1 = snapBeat(a + d * 0.36), c2 = snapBeat(a + d * 0.68);
+  return [K(a, [head(p)], 'MS', front - 70, -12, 46, {arc: 80, ease: 'io', smooth: 1}), K(c1, [face(p, faceY)], 'MS', front, -4, 40, {push: 1.12}), K(c2, [who(p)], 'MS', front + 25, -16, 50, {push: 1.06})]; };
+export const EDIT_CUTS: number[] = [];
 const c0 = carAt(0).p, c1 = carAt(1.3).p;
 const tt = tripT(), x0 = TRIP_X - 1.25 * (tt - R.stolper);
 export const TAKES: Take[] = [
@@ -27,24 +33,24 @@ export const TAKES: Take[] = [
     K(0.03, [bx([c1[0], 0.9, c1[2]], [2.4, 0.9, 1.2])], 'MS', 20, 10, 52, {move: 'dolly', lead: 0, dur: 1.3, ease: 'out'}),
     K(1.42, [bx([SIG[0], fl(SIG) + 1.5, 7.75], [0.8, 1.5, 0.8])], 'MS', -100, 5, 48, {push: 1.06})]},
   {name: 'edit0', why: 'SIGMA EDIT (phonk): 320 deg slow-mo orbit (glasses sparkle) -> face close-up, smirk, teeth sparkle', keys: [
-    ORBIT(R.edit0, head(SIG), -33, 320, -8), K(R.edit0 + 2.0, [face(SIG)], 'MS', -73, -4, 40, {push: 1.12})]},
+    ORBIT(R.edit0, head(SIG), -33, 200, -8), K(snapBeat(R.edit0 + 1.25), [who(SIG)], 'MS', -50, -18, 50, {push: 1.06}), K(R.edit0 + 2.0, [face(SIG)], 'MS', -73, -4, 40, {push: 1.12})]},
   {name: 'eis', why: 'his popsicle falls off - he keeps licking the stick', keys: [K(R.eis, [who(G)], 'MS', 25, 4, 46, {push: 1.06, arc: -10})]},
   {name: 'plus500', why: '+500', keys: [K(R.plus500, [bx([G[0] + 0.55, fl(G) + 1.5, G[2]], [1.3, 1.5, 0.5])], 'MS', 5, 2, 46, {push: 1.05})]},
-  {name: 'edit1', why: 'AURA EDIT 1', keys: [ORBIT(R.edit1, head(G), 20)]},
+  {name: 'edit1', why: 'AURA EDIT 1', keys: EDITK(R.edit1, R.baecker, G, 11)},
   {name: 'baecker', why: 'the baker throws rolls into the bag without looking', keys: [K(R.baecker, [grp(BAKER, CUSTOMER)], 'MS', 20, 4, 48, {push: 1.04, arc: 8})]},
   {name: 'oma', why: 'Oma DRIFTS her rollator backwards into the gap, one hand (camera follows the slide)', keys: [
     K(R.oma, [who(OMA0, 0.9)], 'MS', -40, 8, 50), K(w(38) - 0.2, [who(OMA1, 1.6)], 'MS', -40, 9, 50, {move: 'dolly', lead: 0, dur: 1.6, ease: 'out'})]},
-  {name: 'edit2', why: 'AURA EDIT 2: Oma with sunglasses', keys: [ORBIT(R.edit2, head(OMA1), 60, -150)]},
-  {name: 'lehrer', why: 'classroom: the teacher says TEST and smiles - the whole class minus 200', keys: [
-    K(R.lehrer, [bx([60.6, -50 + 1.3, -0.4], [2.4, 1.3, 1.9])], 'MS', 172, 20, 54),
-    K(w(52) - 0.1, [who(TEACH)], 'MS', 185, 3, 48, {push: 1.06}),
-    K(w(54), [bx([60, -50 + 1.3, 0.7], [2.3, 1.3, 1.4])], 'MS', 178, 22, 52, {push: 1.04})]},
+  {name: 'edit2', why: 'AURA EDIT 2: Oma with sunglasses', keys: EDITK(R.edit2, R.lehrer, OMA1, -60)},
+  {name: 'lehrer', why: 'classroom: the board with TEST on the front wall, the teacher faces the class (camera from the back), then the scared faces from the open side', keys: [
+    K(R.lehrer, [bx([60, -50 + 1.5, -1.8], [2.6, 1.5, 2.6])], 'MS', 12, 14, 54),
+    K(w(52) - 0.1, [face(TEACH, 1.95)], 'MS', 8, 2, 44, {push: 1.08}),
+    K(w(54), [bx([60, -50 + 1.15, 0.2], [2.4, 1.25, 1.6])], 'MS', 105, 10, 52, {push: 1.04})]},
   {name: 'dieter', why: 'Dieter: sunglasses, at night, in the basement', keys: [K(R.dieter, [who([BASE[0], BASE[1], BASE[2] - 0.6])], 'MS', 10, 3, 48, {push: 1.05})]},
-  {name: 'edit3', why: 'AURA EDIT 3: Dieter (half orbit, the open side of the room)', keys: [K(R.edit3, [head([BASE[0], BASE[1], BASE[2] - 0.6])], 'MS', -60, -6, 46, {arc: 120, ease: 'io', smooth: 1})]},
+  {name: 'edit3', why: 'AURA EDIT 3: Dieter (half orbit, the open side of the room)', keys: EDITK(R.edit3, R.schwester, [BASE[0], BASE[1], BASE[2] - 0.6], 0)},
   {name: 'schwester', why: 'sister nods at her mirror image (the twin behind the mirror nods back)', keys: [
     K(R.schwester, [bx([BATH[0] + 0.2, -50 + 1.6, -1.35], [0.8, 1.6, 0.8])], 'MS', -30, 4, 48),
-    K(w(70) - 0.15, [bx([BATH[0] + 0.1, -50 + 1.65, -1.9], [0.5, 0.45, 1.0])], 'MS', -30, 2, 44, {push: 1.04})]},
-  {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, ['pos:24.2,1.8,3.0,3.2'], 'WS', 25, 8, 50, {push: 1.04})]},
+    K(w(70) - 0.15, [bx([BATH[0] + 0.15, -50 + 2.0, -1.9], [0.55, 0.85, 1.0])], 'MS', -30, 2, 46, {push: 1.03})]},
+  {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, [bx([24.1, 1.8, 4.6], [1.1, 1.9, 2.2])], 'MS', 15, 10, 50, {push: 1.04})]},
   {name: 'hund', why: "the mayor's pitbull has more aura than Kevin", keys: [K(R.hund, [grp(MAYOR, DOG)], 'MS', -22, 5, 48, {push: 1.05})]},
   {name: 'kevin', why: 'Kevin: minus 3000', keys: [K(R.kevin, [bx([KEV[0] - 0.05, fl(KEV) + 1.5, KEV[2]], [1.0, 1.5, 0.5])], 'MS', 30, 3, 46, {push: 1.05})]},
   {name: 'stolper', why: 'trips over his shoelace - falls flat - everybody laughs', keys: [
@@ -53,7 +59,7 @@ export const TAKES: Take[] = [
   {name: 'training', why: 'huss: cool face training', keys: [K(R.training, [head(KEV)], 'MS', 10, -2, 44, {push: 1.06})]},
   {name: 'wand', why: 'leaning on the freshly painted wall', keys: [K(R.wand, [bx([WALL[0] + 1.0, fl(WALL) + 1.5, WALL[2] + 0.45], [1.35, 1.5, 0.6])], 'MS', 25, 4, 48, {push: 1.04, arc: 8})]},
   {name: 'wettbewerb', why: 'the aura contest: stage, mayor, AURA banner fully in frame', keys: [K(R.wettbewerb, [bx([10.8, 2.75, 13.4], [2.6, 2.75, 1.6])], 'MS', 172, 8, 58, {push: 1.03, arc: 4})]},
-  {name: 'edit4', why: 'AURA EDIT 4: the mayor 99,999', keys: [ORBIT(R.edit4, head([11, 0.5, 12.5]), 200)]},
+  {name: 'edit4', why: 'AURA EDIT 4: the mayor 99,999', keys: EDITK(R.edit4, R.ballon, [11, 0.5, 12.5], 197, 1.95)},
   {name: 'ballon', why: 'a little girl lets go of her balloon - it flies up to the lamp', keys: [K(R.ballon, [bx([19.1, 2.7, 9.0], [0.9, 2.75, 0.8])], 'MS', 30, 2, 50, {push: 1.03})]},
   {name: 'weg', why: 'everybody looks away - too cool to help', keys: [K(R.weg, [bx([10.6, 1.9, 11.3], [3.0, 1.9, 2.2])], 'MS', 200, 10, 56, {arc: -8})]},
   {name: 'renn', why: 'Kevin runs and climbs the lamp grip by grip', keys: [
@@ -62,12 +68,15 @@ export const TAKES: Take[] = [
   {name: 'brunnen', why: 'he falls into the fountain', keys: [K(R.brunnen, [bx([18.0, 2.0, 10.6], [1.8, 2.1, 1.8])], 'MS', 40, 8, 52)]},
   {name: 'gibt', why: 'he gives her the balloon, she laughs', keys: [K(R.gibt, [grp(KEND, GEND)], 'MS', 180, 4, 48, {push: 1.05})]},
   {name: 'unendlich', why: 'his aura: infinite', keys: [K(R.unendlich, [who(KEND)], 'MS', 190, -2, 46, {push: 1.06})]},
-  {name: 'edit5', why: 'AURA EDIT 5 (big, phonk): Kevin infinite -> face close-up + sparkle', keys: [ORBIT(R.edit5, head(KEND), 200, 330, -12), K(R.edit5 + 2.0, [face(KEND)], 'MS', 160, -4, 40, {push: 1.12})]},
+  {name: 'edit5', why: 'AURA EDIT 5 (big, phonk): Kevin infinite -> face close-up + sparkle', keys: [ORBIT(R.edit5, head(KEND), 200, 200, -12), K(snapBeat(R.edit5 + 1.25), [who(KEND)], 'MS', 185, -18, 50, {push: 1.06}), K(R.edit5 + 2.0, [face(KEND)], 'MS', 160, -4, 40, {push: 1.12})]},
   {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 10.4], [2.2, 2.65, 1.6])], 'MS', 12, 6, 54, {arc: 6})]},
   {name: 'oma2', why: 'Oma carries the bus across the street', keys: [K(R.oma2, [bx([2.4, 2.4, 11.5], [2.0, 2.45, 1.4])], 'MS', 22, -4, 54, {push: 1.04})]},
   {name: 'bm2', why: 'the mayor holds his own front door open - for six hours (cobweb, pigeon)', keys: [K(R.bm2, [bx([(MAY2[0] + DOOR_X) / 2 - 0.3, 1.6, -0.1], [1.9, 1.6, 1.0])], 'MS', 10, 13, 50, {push: 1.04})]},
   {name: 'nies', why: 'Kevin sneezes - onto the sigma guy - minus infinite', keys: [K(R.nies, [grp(KEV, SNEEZE)], 'MS', 8, 3, 46, {push: 1.04}), K(w(233), [head(KEV)], 'MS', 15, -4, 44, {push: 1.08})]},
 ];
-export const KICKS: Kick[] = [...DROPS.map((t, i) => ({t, a: i === 0 || i === 5 ? 1.0 : 0.8, z: 0.07})), {t: R.edit0 + 2.0, a: 0.7, z: 0.05}, {t: R.edit5 + 2.0, a: 0.7, z: 0.05}];
+/** kicks on every beat of "Numbers" inside the edits, flash on the edit start + each cut */
+const EDITS: [number, number][] = [[R.edit0, R.eis], [R.edit1, R.baecker], [R.edit2, R.lehrer], [R.edit3, R.schwester], [R.edit4, R.ballon], [R.edit5, R.seitdem]];
+const beatsIn = (a: number, b: number) => { const o: number[] = []; for (let x = snapBeat(a); x < b - 0.1; x += NB) if (x >= a - 0.02) o.push(x); return o; };
+export const KICKS: Kick[] = EDITS.flatMap(([a, b], i) => [{t: a, a: 1.0, z: 0.08}, ...beatsIn(a + 0.2, b).map((t) => ({t, a: 0.45, z: 0.035}))]);
 export const WHIPS: Whip[] = [];
-export const FLASHES: Flash[] = [...DROPS.map((t, i) => ({t, a: i === 0 || i === 5 ? 0.85 : 0.6})), {t: R.edit0 + 2.0, a: 0.5}, {t: R.edit5 + 2.0, a: 0.5}];
+export const FLASHES: Flash[] = EDITS.flatMap(([a, b]) => [{t: a, a: 0.85}, ...TAKES.filter((k) => k.keys.length > 1 && k.keys[0].at === a).flatMap((k) => k.keys.slice(1).map((s) => ({t: s.at, a: 0.4})))]);

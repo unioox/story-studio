@@ -1,0 +1,1307 @@
+{
+ "scenes": [
+  {
+   "shot": "A1",
+   "t0": 0.0,
+   "t1": 2.944,
+   "text": "In dieser Stadt zählt nur eins: Aura."
+  },
+  {
+   "shot": "A2",
+   "t0": 6.204,
+   "t1": 12.204,
+   "text": "Siehst du den Typen da? Sein Eis ist runtergefallen. Er hat einfach am Stiel weitergeleckt. Plus fünfhundert Aura."
+  },
+  {
+   "shot": "A3",
+   "t0": 13.498,
+   "t1": 17.667,
+   "text": "Der Bäcker wirft Brötchen in die Tüte, ohne hinzusehen. Plus dreihundert."
+  },
+  {
+   "shot": "A4",
+   "t0": 17.974,
+   "t1": 22.19,
+   "text": "Meine Oma parkt ihren Rollator rückwärts. Mit einer Hand. Plus neunhundert."
+  },
+  {
+   "shot": "A5",
+   "t0": 23.958,
+   "t1": 29.391,
+   "text": "Unser Lehrer sagt nur: Test. Und lächelt. Die ganze Klasse: minus zweihundert."
+  },
+  {
+   "shot": "A6",
+   "t0": 29.8,
+   "t1": 34.332,
+   "text": "Nachbar Dieter trägt Sonnenbrille. Nachts. Im Keller. Plus tausend."
+  },
+  {
+   "shot": "A6a",
+   "t0": 35.99,
+   "t1": 39.686,
+   "text": "Meine Schwester nickt beim Zähneputzen ihrem Spiegelbild zu. Plus fünfzig."
+  },
+  {
+   "shot": "A6b",
+   "t0": 39.946,
+   "t1": 45.538,
+   "text": "Der Postbote wirft Pakete über die Schulter. Ohne hinzusehen. Durchs offene Fenster. Plus zweitausend."
+  },
+  {
+   "shot": "A7",
+   "t0": 45.798,
+   "t1": 48.612,
+   "text": "Sogar der Hund vom Bürgermeister hat mehr Aura als ich."
+  },
+  {
+   "shot": "A8",
+   "t0": 48.835,
+   "t1": 56.683,
+   "text": "Ich bin Kevin. Meine Aura: minus dreitausend. Ich bin über meinen eigenen Schnürsenkel gestolpert. Vor der ganzen Schule. In Zeitlupe."
+  },
+  {
+   "shot": "A9",
+   "t0": 56.99,
+   "t1": 58.903,
+   "text": "Wer wissen will, ob ich es schaffe, folgt mir."
+  },
+  {
+   "shot": "A10",
+   "t0": 59.163,
+   "t1": 61.399,
+   "text": "Also hab ich trainiert. Huss, huss, huss. Cool gucken."
+  },
+  {
+   "shot": "A11",
+   "t0": 61.623,
+   "t1": 66.469,
+   "text": "Huss, huss, huss. Lässig an die Wand lehnen. Die Wand war frisch gestrichen. Minus fünfhundert."
+  },
+  {
+   "shot": "A12",
+   "t0": 66.952,
+   "t1": 72.042,
+   "text": "Dann kam der große Aura-Wettbewerb. Der Bürgermeister hatte neunundneunzigtausend Aura."
+  },
+  {
+   "shot": "A13",
+   "t0": 73.594,
+   "t1": 76.102,
+   "text": "Plötzlich ließ ein kleines Mädchen ihren Luftballon los."
+  },
+  {
+   "shot": "A14",
+   "t0": 76.362,
+   "t1": 78.648,
+   "text": "Alle haben weggeschaut. Zu cool zum Helfen."
+  },
+  {
+   "shot": "A15",
+   "t0": 78.741,
+   "t1": 82.958,
+   "text": "Ich bin gerannt. Die Laterne hoch. Ballon geschnappt. Und in den Brunnen gefallen."
+  },
+  {
+   "shot": "A16",
+   "t0": 82.994,
+   "t1": 85.4,
+   "text": "Ich hab ihr den Ballon gegeben. Sie hat gelacht."
+  },
+  {
+   "shot": "A17",
+   "t0": 85.623,
+   "t1": 88.352,
+   "text": "Und meine Aura? Unendlich."
+  },
+  {
+   "shot": "A18",
+   "t0": 91.547,
+   "t1": 97.482,
+   "text": "Seitdem hilft die ganze Stadt jedem. Oma trägt den Bus über die Straße. Der Bürgermeister hält seit sechs Stunden die Tür auf."
+  },
+  {
+   "shot": "A19",
+   "t0": 97.705,
+   "t1": 101.064,
+   "text": "Und ich? Ich hab geniest. Minus unendlich."
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.121
+  },
+  {
+   "text": "dieser",
+   "start": 0.167,
+   "end": 0.446
+  },
+  {
+   "text": "Stadt",
+   "start": 0.502,
+   "end": 0.78
+  },
+  {
+   "text": "zählt",
+   "start": 0.818,
+   "end": 1.124
+  },
+  {
+   "text": "nur",
+   "start": 1.17,
+   "end": 1.31
+  },
+  {
+   "text": "eins:",
+   "start": 1.366,
+   "end": 1.96
+  },
+  {
+   "text": "Aura.",
+   "start": 2.22,
+   "end": 2.944
+  },
+  {
+   "text": "Siehst",
+   "start": 6.204,
+   "end": 6.455
+  },
+  {
+   "text": "du",
+   "start": 6.474,
+   "end": 6.52
+  },
+  {
+   "text": "den",
+   "start": 6.558,
+   "end": 6.641
+  },
+  {
+   "text": "Typen",
+   "start": 6.697,
+   "end": 6.947
+  },
+  {
+   "text": "da?",
+   "start": 6.975,
+   "end": 7.319
+  },
+  {
+   "text": "Sein",
+   "start": 7.514,
+   "end": 7.672
+  },
+  {
+   "text": "Eis",
+   "start": 7.746,
+   "end": 7.932
+  },
+  {
+   "text": "ist",
+   "start": 7.969,
+   "end": 8.062
+  },
+  {
+   "text": "runtergefallen.",
+   "start": 8.081,
+   "end": 8.907
+  },
+  {
+   "text": "Er",
+   "start": 9.167,
+   "end": 9.26
+  },
+  {
+   "text": "hat",
+   "start": 9.306,
+   "end": 9.409
+  },
+  {
+   "text": "einfach",
+   "start": 9.465,
+   "end": 9.706
+  },
+  {
+   "text": "am",
+   "start": 9.743,
+   "end": 9.808
+  },
+  {
+   "text": "Stiel",
+   "start": 9.854,
+   "end": 10.086
+  },
+  {
+   "text": "weitergeleckt.",
+   "start": 10.142,
+   "end": 10.867
+  },
+  {
+   "text": "Plus",
+   "start": 10.988,
+   "end": 11.202
+  },
+  {
+   "text": "fünfhundert",
+   "start": 11.238,
+   "end": 11.666
+  },
+  {
+   "text": "Aura.",
+   "start": 11.73,
+   "end": 12.204
+  },
+  {
+   "text": "Der",
+   "start": 13.498,
+   "end": 13.618
+  },
+  {
+   "text": "Bäcker",
+   "start": 13.655,
+   "end": 13.869
+  },
+  {
+   "text": "wirft",
+   "start": 13.915,
+   "end": 14.119
+  },
+  {
+   "text": "Brötchen",
+   "start": 14.157,
+   "end": 14.51
+  },
+  {
+   "text": "in",
+   "start": 14.556,
+   "end": 14.602
+  },
+  {
+   "text": "die",
+   "start": 14.63,
+   "end": 14.705
+  },
+  {
+   "text": "Tüte,",
+   "start": 14.751,
+   "end": 15.122
+  },
+  {
+   "text": "ohne",
+   "start": 15.243,
+   "end": 15.476
+  },
+  {
+   "text": "hinzusehen.",
+   "start": 15.522,
+   "end": 16.274
+  },
+  {
+   "text": "Plus",
+   "start": 16.414,
+   "end": 16.73
+  },
+  {
+   "text": "dreihundert.",
+   "start": 16.832,
+   "end": 17.667
+  },
+  {
+   "text": "Meine",
+   "start": 17.974,
+   "end": 18.169
+  },
+  {
+   "text": "Oma",
+   "start": 18.206,
+   "end": 18.447
+  },
+  {
+   "text": "parkt",
+   "start": 18.503,
+   "end": 18.754
+  },
+  {
+   "text": "ihren",
+   "start": 18.81,
+   "end": 18.995
+  },
+  {
+   "text": "Rollator",
+   "start": 19.033,
+   "end": 19.478
+  },
+  {
+   "text": "rückwärts.",
+   "start": 19.516,
+   "end": 20.138
+  },
+  {
+   "text": "Mit",
+   "start": 20.305,
+   "end": 20.426
+  },
+  {
+   "text": "einer",
+   "start": 20.472,
+   "end": 20.658
+  },
+  {
+   "text": "Hand.",
+   "start": 20.686,
+   "end": 21.086
+  },
+  {
+   "text": "Plus",
+   "start": 21.206,
+   "end": 21.41
+  },
+  {
+   "text": "neunhundert.",
+   "start": 21.503,
+   "end": 22.19
+  },
+  {
+   "text": "Unser",
+   "start": 23.958,
+   "end": 24.209
+  },
+  {
+   "text": "Lehrer",
+   "start": 24.246,
+   "end": 24.478
+  },
+  {
+   "text": "sagt",
+   "start": 24.515,
+   "end": 24.738
+  },
+  {
+   "text": "nur:",
+   "start": 24.784,
+   "end": 25.128
+  },
+  {
+   "text": "Test.",
+   "start": 25.23,
+   "end": 25.871
+  },
+  {
+   "text": "Und",
+   "start": 26.066,
+   "end": 26.298
+  },
+  {
+   "text": "lächelt.",
+   "start": 26.373,
+   "end": 26.949
+  },
+  {
+   "text": "Die",
+   "start": 27.07,
+   "end": 27.171
+  },
+  {
+   "text": "ganze",
+   "start": 27.209,
+   "end": 27.441
+  },
+  {
+   "text": "Klasse:",
+   "start": 27.478,
+   "end": 27.961
+  },
+  {
+   "text": "minus",
+   "start": 28.1,
+   "end": 28.434
+  },
+  {
+   "text": "zweihundert.",
+   "start": 28.527,
+   "end": 29.391
+  },
+  {
+   "text": "Nachbar",
+   "start": 29.8,
+   "end": 30.153
+  },
+  {
+   "text": "Dieter",
+   "start": 30.209,
+   "end": 30.497
+  },
+  {
+   "text": "trägt",
+   "start": 30.543,
+   "end": 30.831
+  },
+  {
+   "text": "Sonnenbrille.",
+   "start": 30.868,
+   "end": 31.602
+  },
+  {
+   "text": "Nachts.",
+   "start": 31.694,
+   "end": 32.363
+  },
+  {
+   "text": "Im",
+   "start": 32.456,
+   "end": 32.586
+  },
+  {
+   "text": "Keller.",
+   "start": 32.679,
+   "end": 33.125
+  },
+  {
+   "text": "Plus",
+   "start": 33.292,
+   "end": 33.542
+  },
+  {
+   "text": "tausend.",
+   "start": 33.608,
+   "end": 34.332
+  },
+  {
+   "text": "Meine",
+   "start": 35.99,
+   "end": 36.185
+  },
+  {
+   "text": "Schwester",
+   "start": 36.212,
+   "end": 36.51
+  },
+  {
+   "text": "nickt",
+   "start": 36.566,
+   "end": 36.76
+  },
+  {
+   "text": "beim",
+   "start": 36.826,
+   "end": 36.974
+  },
+  {
+   "text": "Zähneputzen",
+   "start": 37.039,
+   "end": 37.624
+  },
+  {
+   "text": "ihrem",
+   "start": 37.67,
+   "end": 37.847
+  },
+  {
+   "text": "Spiegelbild",
+   "start": 37.884,
+   "end": 38.386
+  },
+  {
+   "text": "zu.",
+   "start": 38.423,
+   "end": 38.758
+  },
+  {
+   "text": "Plus",
+   "start": 38.804,
+   "end": 39.026
+  },
+  {
+   "text": "fünfzig.",
+   "start": 39.082,
+   "end": 39.686
+  },
+  {
+   "text": "Der",
+   "start": 39.946,
+   "end": 40.067
+  },
+  {
+   "text": "Postbote",
+   "start": 40.114,
+   "end": 40.68
+  },
+  {
+   "text": "wirft",
+   "start": 40.745,
+   "end": 40.977
+  },
+  {
+   "text": "Pakete",
+   "start": 41.014,
+   "end": 41.367
+  },
+  {
+   "text": "über",
+   "start": 41.423,
+   "end": 41.581
+  },
+  {
+   "text": "die",
+   "start": 41.609,
+   "end": 41.665
+  },
+  {
+   "text": "Schulter.",
+   "start": 41.702,
+   "end": 42.092
+  },
+  {
+   "text": "Ohne",
+   "start": 42.231,
+   "end": 42.463
+  },
+  {
+   "text": "hinzusehen.",
+   "start": 42.5,
+   "end": 43.215
+  },
+  {
+   "text": "Durchs",
+   "start": 43.355,
+   "end": 43.569
+  },
+  {
+   "text": "offene",
+   "start": 43.624,
+   "end": 43.884
+  },
+  {
+   "text": "Fenster.",
+   "start": 43.922,
+   "end": 44.395
+  },
+  {
+   "text": "Plus",
+   "start": 44.488,
+   "end": 44.702
+  },
+  {
+   "text": "zweitausend.",
+   "start": 44.794,
+   "end": 45.538
+  },
+  {
+   "text": "Sogar",
+   "start": 45.798,
+   "end": 46.021
+  },
+  {
+   "text": "der",
+   "start": 46.049,
+   "end": 46.123
+  },
+  {
+   "text": "Hund",
+   "start": 46.16,
+   "end": 46.299
+  },
+  {
+   "text": "vom",
+   "start": 46.346,
+   "end": 46.466
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 46.513,
+   "end": 47.135
+  },
+  {
+   "text": "hat",
+   "start": 47.172,
+   "end": 47.302
+  },
+  {
+   "text": "mehr",
+   "start": 47.349,
+   "end": 47.59
+  },
+  {
+   "text": "Aura",
+   "start": 47.646,
+   "end": 48.054
+  },
+  {
+   "text": "als",
+   "start": 48.082,
+   "end": 48.231
+  },
+  {
+   "text": "ich.",
+   "start": 48.287,
+   "end": 48.612
+  },
+  {
+   "text": "Ich",
+   "start": 48.835,
+   "end": 48.956
+  },
+  {
+   "text": "bin",
+   "start": 48.993,
+   "end": 49.095
+  },
+  {
+   "text": "Kevin.",
+   "start": 49.15,
+   "end": 49.615
+  },
+  {
+   "text": "Meine",
+   "start": 49.838,
+   "end": 50.061
+  },
+  {
+   "text": "Aura:",
+   "start": 50.098,
+   "end": 50.534
+  },
+  {
+   "text": "minus",
+   "start": 50.655,
+   "end": 50.943
+  },
+  {
+   "text": "dreitausend.",
+   "start": 50.999,
+   "end": 51.798
+  },
+  {
+   "text": "Ich",
+   "start": 52.058,
+   "end": 52.178
+  },
+  {
+   "text": "bin",
+   "start": 52.216,
+   "end": 52.309
+  },
+  {
+   "text": "über",
+   "start": 52.346,
+   "end": 52.466
+  },
+  {
+   "text": "meinen",
+   "start": 52.504,
+   "end": 52.671
+  },
+  {
+   "text": "eigenen",
+   "start": 52.764,
+   "end": 53.107
+  },
+  {
+   "text": "Schnürsenkel",
+   "start": 53.154,
+   "end": 53.804
+  },
+  {
+   "text": "gestolpert.",
+   "start": 53.841,
+   "end": 54.51
+  },
+  {
+   "text": "Vor",
+   "start": 54.863,
+   "end": 54.993
+  },
+  {
+   "text": "der",
+   "start": 55.011,
+   "end": 55.086
+  },
+  {
+   "text": "ganzen",
+   "start": 55.114,
+   "end": 55.355
+  },
+  {
+   "text": "Schule.",
+   "start": 55.393,
+   "end": 55.792
+  },
+  {
+   "text": "In",
+   "start": 55.913,
+   "end": 56.024
+  },
+  {
+   "text": "Zeitlupe.",
+   "start": 56.07,
+   "end": 56.683
+  },
+  {
+   "text": "Wer",
+   "start": 56.99,
+   "end": 57.12
+  },
+  {
+   "text": "wissen",
+   "start": 57.166,
+   "end": 57.352
+  },
+  {
+   "text": "will,",
+   "start": 57.39,
+   "end": 57.603
+  },
+  {
+   "text": "ob",
+   "start": 57.622,
+   "end": 57.706
+  },
+  {
+   "text": "ich",
+   "start": 57.752,
+   "end": 57.817
+  },
+  {
+   "text": "es",
+   "start": 57.863,
+   "end": 57.91
+  },
+  {
+   "text": "schaffe,",
+   "start": 57.928,
+   "end": 58.216
+  },
+  {
+   "text": "folgt",
+   "start": 58.244,
+   "end": 58.476
+  },
+  {
+   "text": "mir.",
+   "start": 58.522,
+   "end": 58.903
+  },
+  {
+   "text": "Also",
+   "start": 59.163,
+   "end": 59.396
+  },
+  {
+   "text": "hab",
+   "start": 59.433,
+   "end": 59.526
+  },
+  {
+   "text": "ich",
+   "start": 59.563,
+   "end": 59.618
+  },
+  {
+   "text": "trainiert.",
+   "start": 59.646,
+   "end": 60.102
+  },
+  {
+   "text": "Huss,",
+   "start": 60.13,
+   "end": 60.27
+  },
+  {
+   "text": "huss,",
+   "start": 60.28,
+   "end": 60.365
+  },
+  {
+   "text": "huss.",
+   "start": 60.375,
+   "end": 60.61
+  },
+  {
+   "text": "Cool",
+   "start": 60.749,
+   "end": 60.944
+  },
+  {
+   "text": "gucken.",
+   "start": 60.991,
+   "end": 61.399
+  },
+  {
+   "text": "Huss,",
+   "start": 61.623,
+   "end": 61.76
+  },
+  {
+   "text": "huss,",
+   "start": 61.771,
+   "end": 61.884
+  },
+  {
+   "text": "huss.",
+   "start": 61.899,
+   "end": 62.103
+  },
+  {
+   "text": "Lässig",
+   "start": 62.363,
+   "end": 62.651
+  },
+  {
+   "text": "an",
+   "start": 62.689,
+   "end": 62.763
+  },
+  {
+   "text": "die",
+   "start": 62.791,
+   "end": 62.856
+  },
+  {
+   "text": "Wand",
+   "start": 62.893,
+   "end": 63.051
+  },
+  {
+   "text": "lehnen.",
+   "start": 63.116,
+   "end": 63.571
+  },
+  {
+   "text": "Die",
+   "start": 63.831,
+   "end": 63.934
+  },
+  {
+   "text": "Wand",
+   "start": 63.97,
+   "end": 64.147
+  },
+  {
+   "text": "war",
+   "start": 64.202,
+   "end": 64.295
+  },
+  {
+   "text": "frisch",
+   "start": 64.333,
+   "end": 64.518
+  },
+  {
+   "text": "gestrichen.",
+   "start": 64.556,
+   "end": 65.206
+  },
+  {
+   "text": "Minus",
+   "start": 65.373,
+   "end": 65.642
+  },
+  {
+   "text": "fünfhundert.",
+   "start": 65.689,
+   "end": 66.469
+  },
+  {
+   "text": "Dann",
+   "start": 66.952,
+   "end": 67.119
+  },
+  {
+   "text": "kam",
+   "start": 67.156,
+   "end": 67.323
+  },
+  {
+   "text": "der",
+   "start": 67.37,
+   "end": 67.454
+  },
+  {
+   "text": "große",
+   "start": 67.5,
+   "end": 67.844
+  },
+  {
+   "text": "Aura-Wettbewerb.",
+   "start": 67.899,
+   "end": 69.005
+  },
+  {
+   "text": "Der",
+   "start": 69.2,
+   "end": 69.302
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 69.339,
+   "end": 69.859
+  },
+  {
+   "text": "hatte",
+   "start": 69.896,
+   "end": 70.045
+  },
+  {
+   "text": "neunundneunzigtausend",
+   "start": 70.11,
+   "end": 71.299
+  },
+  {
+   "text": "Aura.",
+   "start": 71.392,
+   "end": 72.042
+  },
+  {
+   "text": "Plötzlich",
+   "start": 73.594,
+   "end": 73.938
+  },
+  {
+   "text": "ließ",
+   "start": 73.975,
+   "end": 74.106
+  },
+  {
+   "text": "ein",
+   "start": 74.152,
+   "end": 74.245
+  },
+  {
+   "text": "kleines",
+   "start": 74.282,
+   "end": 74.542
+  },
+  {
+   "text": "Mädchen",
+   "start": 74.598,
+   "end": 74.904
+  },
+  {
+   "text": "ihren",
+   "start": 74.96,
+   "end": 75.127
+  },
+  {
+   "text": "Luftballon",
+   "start": 75.155,
+   "end": 75.592
+  },
+  {
+   "text": "los.",
+   "start": 75.647,
+   "end": 76.102
+  },
+  {
+   "text": "Alle",
+   "start": 76.362,
+   "end": 76.604
+  },
+  {
+   "text": "haben",
+   "start": 76.632,
+   "end": 76.799
+  },
+  {
+   "text": "weggeschaut.",
+   "start": 76.827,
+   "end": 77.506
+  },
+  {
+   "text": "Zu",
+   "start": 77.598,
+   "end": 77.728
+  },
+  {
+   "text": "cool",
+   "start": 77.793,
+   "end": 77.998
+  },
+  {
+   "text": "zum",
+   "start": 78.044,
+   "end": 78.174
+  },
+  {
+   "text": "Helfen.",
+   "start": 78.23,
+   "end": 78.648
+  },
+  {
+   "text": "Ich",
+   "start": 78.741,
+   "end": 78.88
+  },
+  {
+   "text": "bin",
+   "start": 78.917,
+   "end": 79.019
+  },
+  {
+   "text": "gerannt.",
+   "start": 79.066,
+   "end": 79.595
+  },
+  {
+   "text": "Die",
+   "start": 79.734,
+   "end": 79.837
+  },
+  {
+   "text": "Laterne",
+   "start": 79.874,
+   "end": 80.292
+  },
+  {
+   "text": "hoch.",
+   "start": 80.319,
+   "end": 80.766
+  },
+  {
+   "text": "Ballon",
+   "start": 80.858,
+   "end": 81.202
+  },
+  {
+   "text": "geschnappt.",
+   "start": 81.248,
+   "end": 81.787
+  },
+  {
+   "text": "Und",
+   "start": 81.824,
+   "end": 81.945
+  },
+  {
+   "text": "in",
+   "start": 82.001,
+   "end": 82.038
+  },
+  {
+   "text": "den",
+   "start": 82.056,
+   "end": 82.15
+  },
+  {
+   "text": "Brunnen",
+   "start": 82.214,
+   "end": 82.446
+  },
+  {
+   "text": "gefallen.",
+   "start": 82.484,
+   "end": 82.958
+  },
+  {
+   "text": "Ich",
+   "start": 82.994,
+   "end": 83.115
+  },
+  {
+   "text": "hab",
+   "start": 83.152,
+   "end": 83.246
+  },
+  {
+   "text": "ihr",
+   "start": 83.31,
+   "end": 83.403
+  },
+  {
+   "text": "den",
+   "start": 83.44,
+   "end": 83.542
+  },
+  {
+   "text": "Ballon",
+   "start": 83.579,
+   "end": 83.867
+  },
+  {
+   "text": "gegeben.",
+   "start": 83.914,
+   "end": 84.397
+  },
+  {
+   "text": "Sie",
+   "start": 84.657,
+   "end": 84.778
+  },
+  {
+   "text": "hat",
+   "start": 84.824,
+   "end": 84.926
+  },
+  {
+   "text": "gelacht.",
+   "start": 84.963,
+   "end": 85.4
+  },
+  {
+   "text": "Und",
+   "start": 85.623,
+   "end": 85.762
+  },
+  {
+   "text": "meine",
+   "start": 85.809,
+   "end": 86.013
+  },
+  {
+   "text": "Aura?",
+   "start": 86.059,
+   "end": 86.607
+  },
+  {
+   "text": "Unendlich.",
+   "start": 87.59,
+   "end": 88.352
+  },
+  {
+   "text": "Seitdem",
+   "start": 91.547,
+   "end": 91.89
+  },
+  {
+   "text": "hilft",
+   "start": 91.937,
+   "end": 92.095
+  },
+  {
+   "text": "die",
+   "start": 92.114,
+   "end": 92.17
+  },
+  {
+   "text": "ganze",
+   "start": 92.198,
+   "end": 92.411
+  },
+  {
+   "text": "Stadt",
+   "start": 92.438,
+   "end": 92.615
+  },
+  {
+   "text": "jedem.",
+   "start": 92.68,
+   "end": 93.061
+  },
+  {
+   "text": "Oma",
+   "start": 93.284,
+   "end": 93.516
+  },
+  {
+   "text": "trägt",
+   "start": 93.554,
+   "end": 93.748
+  },
+  {
+   "text": "den",
+   "start": 93.767,
+   "end": 93.86
+  },
+  {
+   "text": "Bus",
+   "start": 93.906,
+   "end": 94.046
+  },
+  {
+   "text": "über",
+   "start": 94.11,
+   "end": 94.25
+  },
+  {
+   "text": "die",
+   "start": 94.269,
+   "end": 94.334
+  },
+  {
+   "text": "Straße.",
+   "start": 94.362,
+   "end": 94.844
+  },
+  {
+   "text": "Der",
+   "start": 94.937,
+   "end": 95.067
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 95.104,
+   "end": 95.634
+  },
+  {
+   "text": "hält",
+   "start": 95.671,
+   "end": 95.829
+  },
+  {
+   "text": "seit",
+   "start": 95.866,
+   "end": 96.024
+  },
+  {
+   "text": "sechs",
+   "start": 96.061,
+   "end": 96.266
+  },
+  {
+   "text": "Stunden",
+   "start": 96.321,
+   "end": 96.683
+  },
+  {
+   "text": "die",
+   "start": 96.739,
+   "end": 96.822
+  },
+  {
+   "text": "Tür",
+   "start": 96.869,
+   "end": 97.092
+  },
+  {
+   "text": "auf.",
+   "start": 97.129,
+   "end": 97.482
+  },
+  {
+   "text": "Und",
+   "start": 97.705,
+   "end": 97.844
+  },
+  {
+   "text": "ich?",
+   "start": 97.918,
+   "end": 98.178
+  },
+  {
+   "text": "Ich",
+   "start": 98.374,
+   "end": 98.494
+  },
+  {
+   "text": "hab",
+   "start": 98.55,
+   "end": 98.662
+  },
+  {
+   "text": "geniest.",
+   "start": 98.718,
+   "end": 99.274
+  },
+  {
+   "text": "Minus",
+   "start": 99.717,
+   "end": 100.154
+  },
+  {
+   "text": "unendlich.",
+   "start": 100.256,
+   "end": 101.064
+  }
+ ]
+}
