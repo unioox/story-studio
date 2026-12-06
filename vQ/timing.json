@@ -1,0 +1,881 @@
+{
+ "scenes": [
+  {
+   "shot": "H1",
+   "t0": 0.6,
+   "t1": 3.247,
+   "text": "Seit gestern sitzt ein Flugsaurier auf unserem Kirchturm."
+  },
+  {
+   "shot": "H2",
+   "t0": 3.564,
+   "t1": 5.459,
+   "text": "Und keiner traut sich, ihn runterzuholen."
+  },
+  {
+   "shot": "F1",
+   "t0": 5.626,
+   "t1": 8.812,
+   "text": "Die Feuerwehr hat's versucht. Die Leiter wohnt jetzt in seinem Nest."
+  },
+  {
+   "shot": "F2",
+   "t0": 9.007,
+   "t1": 11.552,
+   "text": "Die Polizei hat's versucht. Das Blaulicht auch."
+  },
+  {
+   "shot": "F3",
+   "t0": 11.747,
+   "t1": 16.744,
+   "text": "Der Bürgermeister hat ihm tausend Euro geboten. Er hat das Geld genommen. Und den Bürgermeister."
+  },
+  {
+   "shot": "K1",
+   "t0": 16.911,
+   "t1": 18.824,
+   "text": "Ich bin Kevin. Ich hab Angst vor Tauben."
+  },
+  {
+   "shot": "CTA",
+   "t0": 19.731,
+   "t1": 22.285,
+   "text": "Wer wissen will, ob ich ihn trotzdem runterhole, folgt mir."
+  },
+  {
+   "shot": "T1",
+   "t0": 22.592,
+   "t1": 25.424,
+   "text": "Dann hab ich was gemerkt: Er nimmt nur Sachen, die glänzen."
+  },
+  {
+   "shot": "T2",
+   "t0": 25.527,
+   "t1": 29.436,
+   "text": "Also hab ich Omas Alufolienhut aufgesetzt. Und bin auf den Kirchturm geklettert."
+  },
+  {
+   "shot": "T3",
+   "t0": 29.53,
+   "t1": 32.381,
+   "text": "Er hat mich geschnappt. Und ist mit mir über die ganze Stadt geflogen."
+  },
+  {
+   "shot": "T4",
+   "t0": 32.52,
+   "t1": 37.618,
+   "text": "Und von da oben hab ich es gesehen: Im Brunnen lag ein Ei. Sein Ei."
+  },
+  {
+   "shot": "T5",
+   "t0": 37.711,
+   "t1": 39.82,
+   "text": "Er hat gar nicht geklaut. Er hat gesucht."
+  },
+  {
+   "shot": "E1",
+   "t0": 40.614,
+   "t1": 46.642,
+   "text": "Ich hab ihm das Ei gebracht. Und er hat alles zurückgegeben. Die Leiter. Das Blaulicht. Den Bürgermeister."
+  },
+  {
+   "shot": "E2",
+   "t0": 46.763,
+   "t1": 47.738,
+   "text": "Nur das Geld nicht."
+  },
+  {
+   "shot": "E3",
+   "t0": 48.698,
+   "t1": 51.819,
+   "text": "Und dann ist das Baby geschlüpft. Und hat Mama zu mir gesagt."
+  }
+ ],
+ "words": [
+  {
+   "text": "Seit",
+   "start": 0.6,
+   "end": 0.804
+  },
+  {
+   "text": "gestern",
+   "start": 0.85,
+   "end": 1.138
+  },
+  {
+   "text": "sitzt",
+   "start": 1.166,
+   "end": 1.315
+  },
+  {
+   "text": "ein",
+   "start": 1.371,
+   "end": 1.446
+  },
+  {
+   "text": "Flugsaurier",
+   "start": 1.501,
+   "end": 2.105
+  },
+  {
+   "text": "auf",
+   "start": 2.142,
+   "end": 2.216
+  },
+  {
+   "text": "unserem",
+   "start": 2.29,
+   "end": 2.541
+  },
+  {
+   "text": "Kirchturm.",
+   "start": 2.588,
+   "end": 3.247
+  },
+  {
+   "text": "Und",
+   "start": 3.564,
+   "end": 3.685
+  },
+  {
+   "text": "keiner",
+   "start": 3.722,
+   "end": 3.954
+  },
+  {
+   "text": "traut",
+   "start": 3.982,
+   "end": 4.242
+  },
+  {
+   "text": "sich,",
+   "start": 4.27,
+   "end": 4.419
+  },
+  {
+   "text": "ihn",
+   "start": 4.437,
+   "end": 4.548
+  },
+  {
+   "text": "runterzuholen.",
+   "start": 4.596,
+   "end": 5.459
+  },
+  {
+   "text": "Die",
+   "start": 5.626,
+   "end": 5.719
+  },
+  {
+   "text": "Feuerwehr",
+   "start": 5.756,
+   "end": 6.137
+  },
+  {
+   "text": "hat's",
+   "start": 6.165,
+   "end": 6.304
+  },
+  {
+   "text": "versucht.",
+   "start": 6.341,
+   "end": 6.927
+  },
+  {
+   "text": "Die",
+   "start": 7.149,
+   "end": 7.261
+  },
+  {
+   "text": "Leiter",
+   "start": 7.308,
+   "end": 7.54
+  },
+  {
+   "text": "wohnt",
+   "start": 7.568,
+   "end": 7.716
+  },
+  {
+   "text": "jetzt",
+   "start": 7.763,
+   "end": 7.92
+  },
+  {
+   "text": "in",
+   "start": 7.957,
+   "end": 8.004
+  },
+  {
+   "text": "seinem",
+   "start": 8.05,
+   "end": 8.301
+  },
+  {
+   "text": "Nest.",
+   "start": 8.348,
+   "end": 8.812
+  },
+  {
+   "text": "Die",
+   "start": 9.007,
+   "end": 9.1
+  },
+  {
+   "text": "Polizei",
+   "start": 9.137,
+   "end": 9.601
+  },
+  {
+   "text": "hat's",
+   "start": 9.648,
+   "end": 9.815
+  },
+  {
+   "text": "versucht.",
+   "start": 9.861,
+   "end": 10.456
+  },
+  {
+   "text": "Das",
+   "start": 10.576,
+   "end": 10.707
+  },
+  {
+   "text": "Blaulicht",
+   "start": 10.753,
+   "end": 11.124
+  },
+  {
+   "text": "auch.",
+   "start": 11.18,
+   "end": 11.552
+  },
+  {
+   "text": "Der",
+   "start": 11.747,
+   "end": 11.868
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 11.914,
+   "end": 12.528
+  },
+  {
+   "text": "hat",
+   "start": 12.555,
+   "end": 12.657
+  },
+  {
+   "text": "ihm",
+   "start": 12.713,
+   "end": 12.778
+  },
+  {
+   "text": "tausend",
+   "start": 12.824,
+   "end": 13.149
+  },
+  {
+   "text": "Euro",
+   "start": 13.205,
+   "end": 13.465
+  },
+  {
+   "text": "geboten.",
+   "start": 13.512,
+   "end": 14.041
+  },
+  {
+   "text": "Er",
+   "start": 14.144,
+   "end": 14.273
+  },
+  {
+   "text": "hat",
+   "start": 14.301,
+   "end": 14.404
+  },
+  {
+   "text": "das",
+   "start": 14.422,
+   "end": 14.533
+  },
+  {
+   "text": "Geld",
+   "start": 14.589,
+   "end": 14.803
+  },
+  {
+   "text": "genommen.",
+   "start": 14.84,
+   "end": 15.314
+  },
+  {
+   "text": "Und",
+   "start": 15.416,
+   "end": 15.564
+  },
+  {
+   "text": "den",
+   "start": 15.611,
+   "end": 15.76
+  },
+  {
+   "text": "Bürgermeister.",
+   "start": 15.824,
+   "end": 16.744
+  },
+  {
+   "text": "Ich",
+   "start": 16.911,
+   "end": 17.051
+  },
+  {
+   "text": "bin",
+   "start": 17.097,
+   "end": 17.19
+  },
+  {
+   "text": "Kevin.",
+   "start": 17.227,
+   "end": 17.571
+  },
+  {
+   "text": "Ich",
+   "start": 17.672,
+   "end": 17.784
+  },
+  {
+   "text": "hab",
+   "start": 17.812,
+   "end": 17.905
+  },
+  {
+   "text": "Angst",
+   "start": 17.97,
+   "end": 18.165
+  },
+  {
+   "text": "vor",
+   "start": 18.202,
+   "end": 18.295
+  },
+  {
+   "text": "Tauben.",
+   "start": 18.341,
+   "end": 18.824
+  },
+  {
+   "text": "Wer",
+   "start": 19.731,
+   "end": 19.852
+  },
+  {
+   "text": "wissen",
+   "start": 19.889,
+   "end": 20.075
+  },
+  {
+   "text": "will,",
+   "start": 20.103,
+   "end": 20.26
+  },
+  {
+   "text": "ob",
+   "start": 20.279,
+   "end": 20.381
+  },
+  {
+   "text": "ich",
+   "start": 20.418,
+   "end": 20.484
+  },
+  {
+   "text": "ihn",
+   "start": 20.539,
+   "end": 20.613
+  },
+  {
+   "text": "trotzdem",
+   "start": 20.66,
+   "end": 21.012
+  },
+  {
+   "text": "runterhole,",
+   "start": 21.059,
+   "end": 21.635
+  },
+  {
+   "text": "folgt",
+   "start": 21.653,
+   "end": 21.895
+  },
+  {
+   "text": "mir.",
+   "start": 21.941,
+   "end": 22.285
+  },
+  {
+   "text": "Dann",
+   "start": 22.592,
+   "end": 22.722
+  },
+  {
+   "text": "hab",
+   "start": 22.749,
+   "end": 22.833
+  },
+  {
+   "text": "ich",
+   "start": 22.87,
+   "end": 22.926
+  },
+  {
+   "text": "was",
+   "start": 22.954,
+   "end": 23.056
+  },
+  {
+   "text": "gemerkt:",
+   "start": 23.103,
+   "end": 23.669
+  },
+  {
+   "text": "Er",
+   "start": 24.078,
+   "end": 24.171
+  },
+  {
+   "text": "nimmt",
+   "start": 24.189,
+   "end": 24.356
+  },
+  {
+   "text": "nur",
+   "start": 24.384,
+   "end": 24.496
+  },
+  {
+   "text": "Sachen,",
+   "start": 24.532,
+   "end": 24.765
+  },
+  {
+   "text": "die",
+   "start": 24.784,
+   "end": 24.848
+  },
+  {
+   "text": "glänzen.",
+   "start": 24.886,
+   "end": 25.424
+  },
+  {
+   "text": "Also",
+   "start": 25.527,
+   "end": 25.731
+  },
+  {
+   "text": "hab",
+   "start": 25.777,
+   "end": 25.88
+  },
+  {
+   "text": "ich",
+   "start": 25.916,
+   "end": 25.972
+  },
+  {
+   "text": "Omas",
+   "start": 26.047,
+   "end": 26.269
+  },
+  {
+   "text": "Alufolienhut",
+   "start": 26.363,
+   "end": 27.068
+  },
+  {
+   "text": "aufgesetzt.",
+   "start": 27.124,
+   "end": 27.765
+  },
+  {
+   "text": "Und",
+   "start": 27.886,
+   "end": 27.997
+  },
+  {
+   "text": "bin",
+   "start": 28.034,
+   "end": 28.155
+  },
+  {
+   "text": "auf",
+   "start": 28.211,
+   "end": 28.294
+  },
+  {
+   "text": "den",
+   "start": 28.332,
+   "end": 28.443
+  },
+  {
+   "text": "Kirchturm",
+   "start": 28.517,
+   "end": 28.898
+  },
+  {
+   "text": "geklettert.",
+   "start": 28.936,
+   "end": 29.436
+  },
+  {
+   "text": "Er",
+   "start": 29.53,
+   "end": 29.623
+  },
+  {
+   "text": "hat",
+   "start": 29.641,
+   "end": 29.744
+  },
+  {
+   "text": "mich",
+   "start": 29.78,
+   "end": 29.892
+  },
+  {
+   "text": "geschnappt.",
+   "start": 29.92,
+   "end": 30.459
+  },
+  {
+   "text": "Und",
+   "start": 30.56,
+   "end": 30.672
+  },
+  {
+   "text": "ist",
+   "start": 30.719,
+   "end": 30.793
+  },
+  {
+   "text": "mit",
+   "start": 30.83,
+   "end": 30.923
+  },
+  {
+   "text": "mir",
+   "start": 30.96,
+   "end": 31.072
+  },
+  {
+   "text": "über",
+   "start": 31.118,
+   "end": 31.248
+  },
+  {
+   "text": "die",
+   "start": 31.267,
+   "end": 31.322
+  },
+  {
+   "text": "ganze",
+   "start": 31.36,
+   "end": 31.582
+  },
+  {
+   "text": "Stadt",
+   "start": 31.62,
+   "end": 31.796
+  },
+  {
+   "text": "geflogen.",
+   "start": 31.833,
+   "end": 32.381
+  },
+  {
+   "text": "Und",
+   "start": 32.52,
+   "end": 32.651
+  },
+  {
+   "text": "von",
+   "start": 32.697,
+   "end": 32.827
+  },
+  {
+   "text": "da",
+   "start": 32.864,
+   "end": 32.938
+  },
+  {
+   "text": "oben",
+   "start": 33.032,
+   "end": 33.3
+  },
+  {
+   "text": "hab",
+   "start": 33.366,
+   "end": 33.532
+  },
+  {
+   "text": "ich",
+   "start": 33.588,
+   "end": 33.644
+  },
+  {
+   "text": "es",
+   "start": 33.7,
+   "end": 33.756
+  },
+  {
+   "text": "gesehen:",
+   "start": 33.793,
+   "end": 34.35
+  },
+  {
+   "text": "Im",
+   "start": 34.517,
+   "end": 34.648
+  },
+  {
+   "text": "Brunnen",
+   "start": 34.74,
+   "end": 35.186
+  },
+  {
+   "text": "lag",
+   "start": 35.26,
+   "end": 35.484
+  },
+  {
+   "text": "ein",
+   "start": 35.548,
+   "end": 35.697
+  },
+  {
+   "text": "Ei.",
+   "start": 35.79,
+   "end": 36.152
+  },
+  {
+   "text": "Sein",
+   "start": 36.875,
+   "end": 37.191
+  },
+  {
+   "text": "Ei.",
+   "start": 37.265,
+   "end": 37.618
+  },
+  {
+   "text": "Er",
+   "start": 37.711,
+   "end": 37.813
+  },
+  {
+   "text": "hat",
+   "start": 37.86,
+   "end": 37.971
+  },
+  {
+   "text": "gar",
+   "start": 38.017,
+   "end": 38.129
+  },
+  {
+   "text": "nicht",
+   "start": 38.156,
+   "end": 38.296
+  },
+  {
+   "text": "geklaut.",
+   "start": 38.333,
+   "end": 38.844
+  },
+  {
+   "text": "Er",
+   "start": 38.984,
+   "end": 39.113
+  },
+  {
+   "text": "hat",
+   "start": 39.16,
+   "end": 39.262
+  },
+  {
+   "text": "gesucht.",
+   "start": 39.308,
+   "end": 39.82
+  },
+  {
+   "text": "Ich",
+   "start": 40.614,
+   "end": 40.791
+  },
+  {
+   "text": "hab",
+   "start": 40.837,
+   "end": 40.976
+  },
+  {
+   "text": "ihm",
+   "start": 41.051,
+   "end": 41.153
+  },
+  {
+   "text": "das",
+   "start": 41.19,
+   "end": 41.311
+  },
+  {
+   "text": "Ei",
+   "start": 41.404,
+   "end": 41.534
+  },
+  {
+   "text": "gebracht.",
+   "start": 41.58,
+   "end": 42.1
+  },
+  {
+   "text": "Und",
+   "start": 42.193,
+   "end": 42.332
+  },
+  {
+   "text": "er",
+   "start": 42.379,
+   "end": 42.444
+  },
+  {
+   "text": "hat",
+   "start": 42.481,
+   "end": 42.584
+  },
+  {
+   "text": "alles",
+   "start": 42.63,
+   "end": 42.788
+  },
+  {
+   "text": "zurückgegeben.",
+   "start": 42.825,
+   "end": 43.466
+  },
+  {
+   "text": "Die",
+   "start": 43.726,
+   "end": 43.837
+  },
+  {
+   "text": "Leiter.",
+   "start": 43.893,
+   "end": 44.329
+  },
+  {
+   "text": "Das",
+   "start": 44.636,
+   "end": 44.794
+  },
+  {
+   "text": "Blaulicht.",
+   "start": 44.85,
+   "end": 45.444
+  },
+  {
+   "text": "Den",
+   "start": 45.704,
+   "end": 45.862
+  },
+  {
+   "text": "Bürgermeister.",
+   "start": 45.899,
+   "end": 46.642
+  },
+  {
+   "text": "Nur",
+   "start": 46.763,
+   "end": 46.921
+  },
+  {
+   "text": "das",
+   "start": 46.958,
+   "end": 47.069
+  },
+  {
+   "text": "Geld",
+   "start": 47.116,
+   "end": 47.311
+  },
+  {
+   "text": "nicht.",
+   "start": 47.357,
+   "end": 47.738
+  },
+  {
+   "text": "Und",
+   "start": 48.698,
+   "end": 48.819
+  },
+  {
+   "text": "dann",
+   "start": 48.856,
+   "end": 48.986
+  },
+  {
+   "text": "ist",
+   "start": 49.014,
+   "end": 49.088
+  },
+  {
+   "text": "das",
+   "start": 49.107,
+   "end": 49.191
+  },
+  {
+   "text": "Baby",
+   "start": 49.246,
+   "end": 49.404
+  },
+  {
+   "text": "geschlüpft.",
+   "start": 49.441,
+   "end": 49.952
+  },
+  {
+   "text": "Und",
+   "start": 50.36,
+   "end": 50.481
+  },
+  {
+   "text": "hat",
+   "start": 50.519,
+   "end": 50.602
+  },
+  {
+   "text": "Mama",
+   "start": 50.658,
+   "end": 50.835
+  },
+  {
+   "text": "zu",
+   "start": 50.881,
+   "end": 50.964
+  },
+  {
+   "text": "mir",
+   "start": 51.02,
+   "end": 51.141
+  },
+  {
+   "text": "gesagt.",
+   "start": 51.169,
+   "end": 51.819
+  }
+ ]
+}
