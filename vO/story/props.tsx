@@ -195,7 +195,7 @@ export const SigmaJaw: React.FC<{p: V3; ry: number; s?: number; skin?: string}> 
   const geo = React.useMemo(() => { const sh = new THREE.Shape(); sh.moveTo(-0.23, 0.0); sh.lineTo(0.23, 0.0); sh.lineTo(0.21, -0.07); sh.lineTo(0.1, -0.15); sh.lineTo(-0.1, -0.15); sh.lineTo(-0.21, -0.07); sh.closePath();
     const g = new THREE.ExtrudeGeometry(sh, {depth: 0.07, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1}); g.translate(0, 0, -0.03); return g; }, []);
   return (<group position={p} rotation={[0, ry, 0]} scale={s}>
-    <group position={[0, -0.17, 0.0]}>
+    <group position={[0, -0.11, 0.0]}>
       <mesh geometry={geo} castShadow receiveShadow><meshStandardMaterial color={skin} roughness={0.6} flatShading /></mesh>
       <mesh position={[0, -0.09, 0.06]}><boxGeometry args={[0.01, 0.06, 0.01]} /><meshStandardMaterial color="#3a2418" /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.16, -0.06, 0.06]} rotation={[0, 0, sd * 0.75]}><boxGeometry args={[0.01, 0.11, 0.01]} /><meshStandardMaterial color="#4a2e1e" /></mesh>)}

@@ -49,7 +49,7 @@ export const TAKES: Take[] = [
   {name: 'edit3', why: 'AURA EDIT 3: Dieter (half orbit, the open side of the room)', keys: EDITK(R.edit3, R.schwester, [BASE[0], BASE[1], BASE[2] - 0.6], 0)},
   {name: 'schwester', why: 'sister nods at her mirror image (the twin behind the mirror nods back)', keys: [
     K(R.schwester, [bx([BATH[0] + 0.2, -50 + 1.6, -1.35], [0.8, 1.6, 0.8])], 'MS', -30, 4, 48),
-    K(w(70) - 0.15, [bx([BATH[0] + 0.15, -50 + 2.0, -1.9], [0.55, 0.85, 1.0])], 'MS', -30, 2, 46, {push: 1.03})]},
+    K(w(70) - 0.15, [bx([BATH[0] + 0.3, -50 + 2.0, -1.8], [0.8, 0.85, 1.0])], 'MS', -30, 2, 46, {push: 1.02})]},
   {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, [bx([24.1, 1.8, 4.6], [1.1, 1.9, 2.2])], 'MS', 15, 10, 50, {push: 1.04})]},
   {name: 'hund', why: "the mayor's pitbull has more aura than Kevin", keys: [K(R.hund, [grp(MAYOR, DOG)], 'MS', -22, 5, 48, {push: 1.05})]},
   {name: 'kevin', why: 'Kevin: minus 3000', keys: [K(R.kevin, [bx([KEV[0] - 0.05, fl(KEV) + 1.5, KEV[2]], [1.0, 1.5, 0.5])], 'MS', 30, 3, 46, {push: 1.05})]},
