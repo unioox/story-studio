@@ -250,13 +250,15 @@ export const Desk: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => (<group pos
 </group>);
 /** v3 (user: "der Kiefer soll aus dem Gesicht rausstehen"): a chiseled sigma jaw that sticks out under the mouth. p = front of the face (between the eyes), s = head scale */
 export const SigmaJaw: React.FC<{p: V3; ry: number; s?: number; skin?: string}> = ({p, ry, s = 1, skin = '#93624a'}) => {
-  const geo = React.useMemo(() => { const sh = new THREE.Shape(); sh.moveTo(-0.23, 0.0); sh.lineTo(0.23, 0.0); sh.lineTo(0.21, -0.07); sh.lineTo(0.1, -0.15); sh.lineTo(-0.1, -0.15); sh.lineTo(-0.21, -0.07); sh.closePath();
-    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.42, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3}); g.translate(0, 0, -0.42); return g; }, []);   // v5: deep block -> grows out of the head, not a plate in front of it
+  // v6 (user: "der Kiefer soll an das Gesicht passen, nicht abstehen"): a squarer LOWER FACE that sits flush in the head - same width as the
+  // head, only 1 cm in front of the face, top hidden inside the head, bottom = chin line; plus a soft chin cleft + jaw-line shading
+  const geo = React.useMemo(() => { const sh = new THREE.Shape(); sh.moveTo(-0.235, 0.0); sh.lineTo(0.235, 0.0); sh.lineTo(0.235, -0.07); sh.lineTo(0.15, -0.135); sh.lineTo(-0.15, -0.135); sh.lineTo(-0.235, -0.07); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.4, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3}); g.translate(0, 0, -0.41); return g; }, []);
   return (<group position={p} rotation={[0, ry, 0]} scale={s}>
-    <group position={[0, -0.11, 0.0]}>
+    <group position={[0, -0.075, 0.0]}>
       <mesh geometry={geo} castShadow receiveShadow><meshStandardMaterial color={skin} roughness={0.55} /></mesh>
-      <mesh position={[0, -0.09, 0.025]}><boxGeometry args={[0.01, 0.06, 0.01]} /><meshStandardMaterial color="#3a2418" /></mesh>
-      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.16, -0.06, 0.025]} rotation={[0, 0, sd * 0.75]}><boxGeometry args={[0.01, 0.11, 0.01]} /><meshStandardMaterial color="#4a2e1e" /></mesh>)}
+      <mesh position={[0, -0.095, 0.004]}><boxGeometry args={[0.008, 0.045, 0.004]} /><meshStandardMaterial color="#5a3424" /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.195, -0.1, 0.0]} rotation={[0, 0, sd * 0.62]}><boxGeometry args={[0.006, 0.08, 0.004]} /><meshStandardMaterial color="#6a3e2a" /></mesh>)}
     </group></group>);
 };
 /** postman cap (dark blue, yellow band) */

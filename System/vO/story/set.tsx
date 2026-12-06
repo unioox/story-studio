@@ -51,7 +51,7 @@ export const OMA0: V3 = [-3.6, 0, 6.6], OMA1: V3 = [-11.9, 0, 5.15];
 export const CLASS: V3 = [60, -50, 0], TEACH: V3 = [60.9, -50, -3.4];
 export const BASE: V3 = [0, -50, 0], BATH: V3 = [30, -50, 0];
 export const SISTER: V3 = [30.3, -50, -0.95], MIRZ = -1.92;   // the bathroom mirror plane (z)
-export const POST: V3 = [24.2, 0, 6.6], WIN: V3 = [24.0, 2.1, -1.0];
+export const POST: V3 = [26.0, 0, 6.6], WIN: V3 = [27.54, 1.75, -1.0];   // v6: a real ground-floor window of house 25N (right of the door, not behind the tree)
 export const MAYOR: V3 = [8.4, 0, 6.2], DOG: V3 = [7.1, 0, 6.9], KEV: V3 = [4.3, 0, 6.4];
 export const WALL: V3 = [-6, 0, 4.75];
 export const STAGE: V3 = [11, 0, 12.5], FOUNT: V3 = [16.4, 0, 12.6], LAMP: V3 = [20, 0, 8.0], GIRL: V3 = [18.6, 0, 9.5], KEND: V3 = [14.6, 0, 9.0], GEND: V3 = [15.8, 0, 9.1];
@@ -85,7 +85,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
   if (n === 'hook' || n === 'edit0') {
     const c = n === 'hook' ? carAt(T) : carAt(9), door = sm((t - 1.15) / 0.35);
     X.push(<SportsCar key="car" p={c.p} ry={c.ry} door={door} roll={c.dist / 0.36} />);
-    X.push(<RCar key="gapA" p={[CARP[0] - 5.3, 0, CARP[2]]} ry={0} col="#3fae6a" />, <RCar key="gapB" p={[CARP[0] + 5.2, 0, CARP[2]]} ry={0} col="#f2b632" />);
+    X.push(<RCar key="gapA" p={[CARP[0] - 6.4, 0, CARP[2]]} ry={0} col="#3fae6a" />, <RCar key="gapB" p={[CARP[0] + 6.0, 0, CARP[2]]} ry={0} col="#f2b632" />);   // v6: wider gap (the drift hit the green car)
     const rear = (tt: number): V3[] => { const q = carAt(tt); return [-0.95, 0.95].map((z) => fwd(q.p, q.ry, [-1.4, 0, z])); };
     const sk: V3[][] = [[], []]; const tEnd = n === 'hook' ? Math.min(T, 1.3) : 1.3;
     for (let tt = 0.05; tt <= tEnd + 1e-6; tt += 0.05) { const r = rear(tt); sk[0].push(r[0]); sk[1].push(r[1]); }
@@ -199,7 +199,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
       <Shelf key="shelf" p={[B0 + 0.85, Y + 1.25, MIRZ + 0.12]} />, <Plant2 key="plant" p={[B0 - 2.1, Y, 1.4]} />,
       <mesh key="mat" position={[SISTER[0], Y + 0.015, SISTER[2] + 0.1]}><boxGeometry args={[0.9, 0.02, 0.6]} /><meshStandardMaterial color="#7ec8f0" roughness={1} /></mesh>);
     X.push(<Room key="twinroom" p={[B0, Y, MIRZ - 1.2]} w={3} d={2.3} h={H} wall="#f2f4f6" floor="#9fc8e6" tiles open={[1]} />);
-    X.push(<pointLight key="bl1" position={[B0, Y + 2.8, 0.4]} intensity={16} distance={10} decay={1.3} color="#fff6e8" />, <pointLight key="bl2" position={[B0, Y + 2.6, MIRZ - 1.3]} intensity={6} distance={4} decay={1.3} color="#fff6e8" />);
+    X.push(<pointLight key="bl1" position={[B0, Y + 2.8, 0.4]} intensity={7} distance={10} decay={1.3} color="#fff6e8" />, <pointLight key="bl2" position={[B0, Y + 2.6, MIRZ - 1.3]} intensity={3} distance={4} decay={1.3} color="#fff6e8" />);
     const nodK = Math.max(0, Math.sin((t - w(70)) * 7)) * (t > w(70) && t < w(75) + 0.6 ? 1 : 0), brush = t < w(70) ? 0.02 * Math.sin(t * 20) : 0;
     const mc = add({who: 'maya', p: SISTER, ry: Math.PI, expr: t > w(70) ? 'sigma' : 'smile', nod: 0.28 * nodK, hands: {r: {at: 'ear'}, k: 0.8}}, 0); const [fp] = face(mc);
     X.push(<Toothbrush key="tb" p={[fp[0] + 0.02, fp[1] - 0.08 + brush, fp[2]]} r={[0, 0, Math.PI / 2]} />);
@@ -214,6 +214,15 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const q = fly(t, t0, hand({...pc, hands: {r: {at: [-0.15, 1.8, -0.1]}, k: 1}}), WIN, 1.6, 0.9);
     if (!q) { const h2 = hand(pc); X.push(<Parcel key="pc0" p={[h2[0], h2[1] + 0.05, h2[2]]} />); } else if (t < t0 + 0.92) X.push(<Parcel key="pc" p={q} r={[t * 4, t * 2, 0]} />);
     { const hd = robloxPoint(pc, 'head'), ch = robloxPoint(pc, 'chest'); void hd; X.push(<PostBag key="pbag" p={[ch[0] + 0.32, ch[1] - 0.45, ch[2] + 0.05]} ry={pc.ry} />); }
+    // v6 (user: "das Fenster ist nicht offen"): an OPEN window - dark room behind, both casements swung out, curtain blowing out
+    X.push(<group key="openwin" position={[WIN[0], WIN[1], -1.1]}>
+      <mesh><boxGeometry args={[1.25, 1.45, 0.05]} /><meshStandardMaterial color="#2a2430" roughness={1} /></mesh>
+      <mesh position={[0, 0, 0.03]}><boxGeometry args={[1.42, 1.62, 0.04]} /><meshStandardMaterial color="#ffffff" roughness={0.5} /></mesh>
+      <mesh position={[0, 0, 0.035]}><boxGeometry args={[1.25, 1.45, 0.06]} /><meshStandardMaterial color="#2a2430" roughness={1} /></mesh>
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.62, 0, 0.07]} rotation={[0, sd * 1.15, 0]}><mesh position={[-sd * 0.31, 0, 0]}><boxGeometry args={[0.62, 1.42, 0.04]} /><meshStandardMaterial color="#ffffff" roughness={0.5} /></mesh>
+        <mesh position={[-sd * 0.31, 0, 0.025]}><planeGeometry args={[0.5, 1.28]} /><meshStandardMaterial color="#bfe4ff" roughness={0.05} metalness={0.3} transparent opacity={0.7} /></mesh></group>)}
+      <mesh position={[-0.35, -0.1, 0.2 + 0.08 * Math.sin(T * 5)]} rotation={[0.25 + 0.1 * Math.sin(T * 4), 0, 0]}><planeGeometry args={[0.4, 1.2]} /><meshStandardMaterial color="#f2c8d8" side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, -0.8, 0.12]}><boxGeometry args={[1.5, 0.08, 0.25]} /><meshStandardMaterial color="#ffffff" /></mesh></group>);
     tag('p', POST, '+2.000', w(90));
   }
   // ================================================================ even the mayor's dog (a pitbull) has more aura than me / Kevin / the trip
@@ -294,13 +303,14 @@ export const SetBefore: React.FC<P> = ({f}) => {
   }
   // ================================================================ since then everybody helps everybody
   if (n === 'seitdem' || n === 'oma2') { const x = 4 - 2.2 * cl((t - R.seitdem) / 3.5);
-    const oc = add({who: 'mrsgreen', p: [x, 0, 11.5], ry: Math.PI, walk: (t - R.seitdem) * 2, stepLen: 0.4, expr: 'grin', hands: {l: {at: [0.3, 2.25, 0]}, r: {at: [-0.3, 2.25, 0]}, k: 1}}); shades('sgO2', oc);
-    X.push(<Bus key="bus" p={[x, 2.25, 11.5]} r={[0, Math.PI / 2, 0.03 * Math.sin(T * 3)]} s={0.42} />); tag('oma3', [x, 1.25, 11.5], '+900');
+    const oc = add({who: 'mrsgreen', p: [x, 0, 11.5], ry: -Math.PI / 2, walk: (t - R.seitdem) * 2, stepLen: 0.4, expr: 'grin', hands: {l: {at: [0.3, 2.25, 0]}, r: {at: [-0.3, 2.25, 0]}, k: 1}}); shades('sgO2', oc);
+    X.push(<Bus key="bus" p={[x, 2.25, 11.5]} r={[0.03 * Math.sin(T * 3), 0, 0]} s={0.42} />); tag('oma3', [x, 1.25, 11.5], '+900');
     add({who: 'leo', p: [-2.6, 0, 7.4], ry: 0.4, expr: 'smile', hands: {l: {at: [0.25, 1.0, 0.4]}, r: {at: [-0.25, 1.0, 0.4]}, k: 1}}); X.push(<Parcel key="help" p={[-2.45, 1.15, 7.8]} />);
     add({who: 'kid', p: [8.2, 0, 7.2], ry: -0.5, expr: 'laugh', wave: 1, waveT: t * 2}); }
   // ================================================================ the mayor holds the door of his house open - for six hours (cobweb, pigeon on the hat, people walking in)
   if (n === 'bm2') {
-    X.push(<mesh key="hole" position={[DOOR_X, 1.25, DOOR_Z - 0.02]}><boxGeometry args={[1.12, 2.26, 0.12]} /><meshStandardMaterial color="#2a2018" roughness={1} /></mesh>);
+    X.push(<mesh key="hole" position={[DOOR_X, 1.25, DOOR_Z - 0.02]}><boxGeometry args={[1.12, 2.26, 0.12]} /><meshStandardMaterial color="#f2d9a0" emissive="#e8b860" emissiveIntensity={0.55} roughness={1} /></mesh>,   // v6: warm lit hallway behind the open door (reads as OPEN)
+      <mesh key="rug" position={[DOOR_X, 0.14, DOOR_Z + 0.55]}><boxGeometry args={[1.0, 0.02, 0.9]} /><meshStandardMaterial color="#c8202a" roughness={1} /></mesh>);
     X.push(<group key="leaf" position={HINGE} rotation={[0, -Math.PI / 2 + 0.1, 0]}><mesh position={[0.55, 1.12, 0]} castShadow><boxGeometry args={[1.1, 2.25, 0.07]} /><meshStandardMaterial color="#2f63a8" roughness={0.5} /></mesh>
       <mesh position={[0.95, 1.1, 0.06]}><sphereGeometry args={[0.05, 8, 6]} /><meshStandardMaterial color="#ffc93a" metalness={0.8} roughness={0.3} /></mesh></group>);
     const mc = add({who: 'mayor', p: MAY2, ry: 0.35, expr: 'tired', nod: 0.12, hands: {space: 'world', l: [HINGE[0] + 0.1, 1.5, HINGE[2] + 1.05], k: 1, kl: 1, kr: 0}}, MAY2[1]);

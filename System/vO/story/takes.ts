@@ -22,15 +22,15 @@ const ORBIT = (at: number, sub: string, az: number, arc = 360, el = -10) => K(at
 /** v3 aura edit (user: "der Aura-Edit muss besser sein"): 3 cuts on the beat of "Numbers" (124.6 BPM, beat 0 at 0.27 s) - orbit -> face close-up -> low hero shot */
 const NB = 60 / 124.6, NB0 = 0.27;
 export const snapBeat = (t: number) => NB0 + Math.round((t - NB0) / NB) * NB;
-const EDITK = (a: number, b: number, p: V3, front: number, faceY = 1.72) => { const d = b - a, c1 = snapBeat(a + d * 0.36), c2 = snapBeat(a + d * 0.68);
-  return [K(a, [head(p)], 'MS', front + 55, -12, 46, {arc: -80, ease: 'io', smooth: 1}), K(c1, [face(p, faceY)], 'MS', front, -4, 40, {push: 1.12}), K(c2, [who(p)], 'MS', front + 25, -16, 50, {push: 1.06})]; };
+const EDITK = (a: number, b: number, p: V3, front: number, faceY = 1.72, headY = 2.05) => { const d = b - a, c1 = snapBeat(a + d * 0.36), c2 = snapBeat(a + d * 0.68);
+  return [K(a, [bx([p[0], fl(p) + headY, p[2]], [0.9, 0.95 * headY / 2.05, 0.9])], 'MS', front + 55, -12, 46, {arc: -80, ease: 'io', smooth: 1}), K(c1, [face(p, faceY)], 'MS', front, -4, 40, {push: 1.12}), K(c2, [bx([p[0], fl(p) + headY * 0.72, p[2]], [0.75, headY * 0.72, 0.5])], 'MS', front + 25, -16, 50, {push: 1.06})]; };
 export const EDIT_CUTS: number[] = [];
 const c0 = carAt(0).p, c1 = carAt(1.3).p;
 const tt = tripT(), x0 = TRIP_X - 1.25 * (tt - R.stolper);
 export const TAKES: Take[] = [
   {name: 'hook', why: 'HOOK: a red sports car drifts in (smoke, skid marks) - the sigma guy steps out; people with scores everywhere', keys: [
     K(0, [bx([c0[0] + 2.5, 0.9, c0[2]], [2.4, 0.9, 1.2])], 'MS', 55, 12, 52),
-    K(0.03, [bx([c1[0], 0.9, c1[2]], [2.4, 0.9, 1.2])], 'MS', 20, 10, 52, {move: 'dolly', lead: 0, dur: 1.3, ease: 'out'}),
+    K(0.03, [bx([c1[0], 0.9, c1[2]], [2.4, 0.9, 1.2])], 'MS', 20, 19, 52, {move: 'dolly', lead: 0, dur: 1.3, ease: 'out'}),
     K(1.95, [bx([SIG[0] - 0.1, fl(SIG) + 1.45, 7.9], [0.75, 1.0, 0.7])], 'MS', -155, 6, 48, {push: 1.05})]},
   {name: 'edit0', why: 'SIGMA EDIT (phonk): 320 deg slow-mo orbit (glasses sparkle) -> face close-up, smirk, teeth sparkle', keys: [   // v4 (user: "der Aura-Edit kann laenger sein", Vorbild: viele schnelle Schnitte) - 6 s, 7 cuts
     // v5 (user: "die Kamera darf nicht durch etwas fliegen"): every cut stays on the free side in front of him (he faces az -73; the sports car is
@@ -44,7 +44,7 @@ export const TAKES: Take[] = [
     K(R.edit0 + 5.15, [head(SIG)], 'MS', -130, -12, 52, {push: 1.08, roll: -5})]},
   {name: 'eis', why: 'his popsicle falls off - he keeps licking the stick', keys: [K(R.eis, [who(G)], 'MS', 25, 4, 46, {push: 1.06, arc: -10})]},
   {name: 'plus500', why: '+500', keys: [K(R.plus500, [bx([G[0] + 0.55, fl(G) + 1.5, G[2]], [1.3, 1.5, 0.5])], 'MS', 5, 2, 46, {push: 1.05})]},
-  {name: 'edit1', why: 'AURA EDIT 1', keys: EDITK(R.edit1, R.baecker, G, 11)},
+  {name: 'edit1', why: 'AURA EDIT 1 (leo is a kid: lower face + head boxes, camera at his height)', keys: EDITK(R.edit1, R.baecker, G, 11, 1.18, 1.35)},
   {name: 'baecker', why: 'the baker throws rolls into the bag without looking', keys: [K(R.baecker, [grp(BAKER, CUSTOMER)], 'MS', 38, 4, 48, {push: 1.04, arc: 8})]},
   {name: 'oma', why: 'Oma DRIFTS her rollator backwards into the gap, one hand (camera follows the slide)', keys: [
     K(R.oma, [who(OMA0, 0.9)], 'MS', -40, 8, 50), K(w(38) - 0.2, [who(OMA1, 1.6)], 'MS', -40, 9, 50, {move: 'dolly', lead: 0, dur: 1.6, ease: 'out'})]},
@@ -58,7 +58,7 @@ export const TAKES: Take[] = [
   {name: 'schwester', why: 'sister nods at her mirror image (the twin behind the mirror nods back)', keys: [
     K(R.schwester, [bx([BATH[0] + 0.2, -50 + 1.6, -1.35], [0.8, 1.6, 0.8])], 'MS', -30, 4, 48),
     K(w(70) - 0.15, [bx([BATH[0] + 0.3, -50 + 2.0, -1.8], [0.8, 0.85, 1.0])], 'MS', -30, 2, 46, {push: 1.02})]},
-  {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, [bx([24.1, 1.8, 4.6], [1.1, 1.9, 2.2])], 'MS', 15, 10, 50, {push: 1.04})]},
+  {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, [bx([26.8, 1.9, 3.4], [1.5, 1.9, 3.3])], 'MS', -10, 8, 54, {push: 1.03})]},
   {name: 'hund', why: "the mayor's pitbull has more aura than Kevin", keys: [K(R.hund, [grp(MAYOR, DOG)], 'MS', -22, 5, 48, {push: 1.05})]},
   {name: 'kevin', why: 'Kevin walks (minus 3000) - the camera pans along with him', keys: [
     K(R.kevin, [bx([KEV[0] - 0.9, fl(KEV) + 1.5, KEV[2] - 0.6], [1.3, 1.5, 0.8])], 'MS', 35, 3, 48),
@@ -81,9 +81,9 @@ export const TAKES: Take[] = [
   {name: 'gibt', why: 'he gives her the balloon, she laughs', keys: [K(R.gibt, [grp(KEND, GEND)], 'MS', 180, 13, 48, {push: 1.05})]},
   {name: 'unendlich', why: 'his aura: infinite', keys: [K(R.unendlich, [who(KEND)], 'MS', 190, -2, 46, {push: 1.06})]},
   {name: 'edit5', why: 'AURA EDIT 5 (big, phonk): Kevin infinite -> face close-up + sparkle', keys: [ORBIT(R.edit5, head(KEND), 200, 200, -12), K(snapBeat(R.edit5 + 1.25), [who(KEND)], 'MS', 185, -18, 50, {push: 1.06}), K(R.edit5 + 2.0, [face(KEND)], 'MS', 160, -4, 40, {push: 1.12})]},
-  {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 11.0], [2.2, 2.65, 1.2])], 'MS', 196, 8, 54, {arc: 6})]},
-  {name: 'oma2', why: 'Oma carries the bus across the street', keys: [K(R.oma2, [bx([2.4, 2.4, 11.5], [2.0, 2.45, 1.4])], 'MS', 202, 8, 54, {push: 1.04})]},
-  {name: 'bm2', why: 'the mayor holds his own front door open - for six hours (cobweb, pigeon)', keys: [K(R.bm2, [bx([(MAY2[0] + DOOR_X) / 2 - 0.3, 1.6, -0.1], [1.9, 1.6, 1.0])], 'MS', 10, 13, 50, {push: 1.04})]},
+  {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 11.5], [2.6, 2.65, 1.0])], 'MS', -140, 8, 54, {arc: 6})]},
+  {name: 'oma2', why: 'Oma carries the bus across the street', keys: [K(R.oma2, [bx([2.0, 2.4, 11.5], [2.6, 2.45, 1.0])], 'MS', -125, 8, 54, {push: 1.04})]},
+  {name: 'bm2', why: 'the mayor holds his own front door open - for six hours (cobweb, pigeon)', keys: [K(R.bm2, [bx([(MAY2[0] + DOOR_X) / 2 - 0.1, 1.5, -0.2], [1.6, 1.5, 0.9])], 'MS', -32, 9, 50, {push: 1.04})]},
   {name: 'nies', why: 'Kevin sneezes - onto the sigma guy - minus infinite', keys: [K(R.nies, [grp(KEV, SNEEZE)], 'MS', 8, 3, 46, {push: 1.04}), K(w(233), [head(KEV)], 'MS', 15, -4, 44, {push: 1.08})]},
 ];
 /** kicks on every beat of "Numbers" inside the edits, flash on the edit start + each cut */
