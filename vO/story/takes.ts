@@ -23,7 +23,7 @@ const ORBIT = (at: number, sub: string, az: number, arc = 360, el = -10) => K(at
 const NB = 60 / 124.6, NB0 = 0.27;
 export const snapBeat = (t: number) => NB0 + Math.round((t - NB0) / NB) * NB;
 const EDITK = (a: number, b: number, p: V3, front: number, faceY = 1.72) => { const d = b - a, c1 = snapBeat(a + d * 0.36), c2 = snapBeat(a + d * 0.68);
-  return [K(a, [head(p)], 'MS', front - 70, -12, 46, {arc: 80, ease: 'io', smooth: 1}), K(c1, [face(p, faceY)], 'MS', front, -4, 40, {push: 1.12}), K(c2, [who(p)], 'MS', front + 25, -16, 50, {push: 1.06})]; };
+  return [K(a, [head(p)], 'MS', front + 55, -12, 46, {arc: -80, ease: 'io', smooth: 1}), K(c1, [face(p, faceY)], 'MS', front, -4, 40, {push: 1.12}), K(c2, [who(p)], 'MS', front + 25, -16, 50, {push: 1.06})]; };
 export const EDIT_CUTS: number[] = [];
 const c0 = carAt(0).p, c1 = carAt(1.3).p;
 const tt = tripT(), x0 = TRIP_X - 1.25 * (tt - R.stolper);
@@ -31,19 +31,21 @@ export const TAKES: Take[] = [
   {name: 'hook', why: 'HOOK: a red sports car drifts in (smoke, skid marks) - the sigma guy steps out; people with scores everywhere', keys: [
     K(0, [bx([c0[0] + 2.5, 0.9, c0[2]], [2.4, 0.9, 1.2])], 'MS', 55, 12, 52),
     K(0.03, [bx([c1[0], 0.9, c1[2]], [2.4, 0.9, 1.2])], 'MS', 20, 10, 52, {move: 'dolly', lead: 0, dur: 1.3, ease: 'out'}),
-    K(1.42, [bx([SIG[0], fl(SIG) + 1.5, 7.75], [0.8, 1.5, 0.8])], 'MS', -100, 5, 48, {push: 1.06})]},
+    K(1.95, [bx([SIG[0] - 0.1, fl(SIG) + 1.45, 7.9], [0.75, 1.0, 0.7])], 'MS', -155, 6, 48, {push: 1.05})]},
   {name: 'edit0', why: 'SIGMA EDIT (phonk): 320 deg slow-mo orbit (glasses sparkle) -> face close-up, smirk, teeth sparkle', keys: [   // v4 (user: "der Aura-Edit kann laenger sein", Vorbild: viele schnelle Schnitte) - 6 s, 7 cuts
-    ORBIT(R.edit0, head(SIG), -33, 90, -8),
-    K(R.edit0 + 0.9, [face(SIG)], 'MS', -73, -4, 40, {push: 1.12, roll: -6}),
-    K(R.edit0 + 1.75, [who(SIG)], 'MS', -45, -17, 56, {push: 1.08, roll: 8}),
-    K(R.edit0 + 2.6, [face(SIG, 1.62)], 'MS', 10, -3, 40, {push: 1.1}),
-    K(R.edit0 + 3.45, [bx([SIG[0], 1.6, 8.4], [2.6, 1.7, 1.4])], 'MS', -95, -7, 58, {push: 1.05, arc: 25}),
-    K(R.edit0 + 4.3, [face(SIG)], 'MS', -73, 0, 38, {push: 1.15}),
-    K(R.edit0 + 5.15, [head(SIG)], 'MS', -40, -20, 52, {push: 1.08, roll: -5})]},
+    // v5 (user: "die Kamera darf nicht durch etwas fliegen"): every cut stays on the free side in front of him (he faces az -73; the sports car is
+    // behind him at +z, the green car further -x) - az -150 .. -80 only, never through a car, never under the floor
+    ORBIT(R.edit0, head(SIG), -150, 70, -8),
+    K(R.edit0 + 0.9, [face(SIG)], 'MS', -80, -4, 40, {push: 1.12, roll: -6}),
+    K(R.edit0 + 1.75, [who(SIG)], 'MS', -120, -15, 56, {push: 1.08, roll: 8}),
+    K(R.edit0 + 2.6, [face(SIG, 1.62)], 'MS', -95, -3, 40, {push: 1.1}),
+    K(R.edit0 + 3.45, [bx([SIG[0] - 0.3, 1.5, 7.9], [2.0, 1.6, 1.2])], 'MS', -112, -6, 58, {push: 1.05, arc: 20}),
+    K(R.edit0 + 4.3, [face(SIG)], 'MS', -85, 0, 38, {push: 1.15}),
+    K(R.edit0 + 5.15, [head(SIG)], 'MS', -130, -12, 52, {push: 1.08, roll: -5})]},
   {name: 'eis', why: 'his popsicle falls off - he keeps licking the stick', keys: [K(R.eis, [who(G)], 'MS', 25, 4, 46, {push: 1.06, arc: -10})]},
   {name: 'plus500', why: '+500', keys: [K(R.plus500, [bx([G[0] + 0.55, fl(G) + 1.5, G[2]], [1.3, 1.5, 0.5])], 'MS', 5, 2, 46, {push: 1.05})]},
   {name: 'edit1', why: 'AURA EDIT 1', keys: EDITK(R.edit1, R.baecker, G, 11)},
-  {name: 'baecker', why: 'the baker throws rolls into the bag without looking', keys: [K(R.baecker, [grp(BAKER, CUSTOMER)], 'MS', 20, 4, 48, {push: 1.04, arc: 8})]},
+  {name: 'baecker', why: 'the baker throws rolls into the bag without looking', keys: [K(R.baecker, [grp(BAKER, CUSTOMER)], 'MS', 38, 4, 48, {push: 1.04, arc: 8})]},
   {name: 'oma', why: 'Oma DRIFTS her rollator backwards into the gap, one hand (camera follows the slide)', keys: [
     K(R.oma, [who(OMA0, 0.9)], 'MS', -40, 8, 50), K(w(38) - 0.2, [who(OMA1, 1.6)], 'MS', -40, 9, 50, {move: 'dolly', lead: 0, dur: 1.6, ease: 'out'})]},
   {name: 'edit2', why: 'AURA EDIT 2: Oma with sunglasses', keys: EDITK(R.edit2, R.lehrer, OMA1, -60)},
@@ -79,8 +81,8 @@ export const TAKES: Take[] = [
   {name: 'gibt', why: 'he gives her the balloon, she laughs', keys: [K(R.gibt, [grp(KEND, GEND)], 'MS', 180, 13, 48, {push: 1.05})]},
   {name: 'unendlich', why: 'his aura: infinite', keys: [K(R.unendlich, [who(KEND)], 'MS', 190, -2, 46, {push: 1.06})]},
   {name: 'edit5', why: 'AURA EDIT 5 (big, phonk): Kevin infinite -> face close-up + sparkle', keys: [ORBIT(R.edit5, head(KEND), 200, 200, -12), K(snapBeat(R.edit5 + 1.25), [who(KEND)], 'MS', 185, -18, 50, {push: 1.06}), K(R.edit5 + 2.0, [face(KEND)], 'MS', 160, -4, 40, {push: 1.12})]},
-  {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 10.4], [2.2, 2.65, 1.6])], 'MS', 12, 6, 54, {arc: 6})]},
-  {name: 'oma2', why: 'Oma carries the bus across the street', keys: [K(R.oma2, [bx([2.4, 2.4, 11.5], [2.0, 2.45, 1.4])], 'MS', 22, -4, 54, {push: 1.04})]},
+  {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 11.0], [2.2, 2.65, 1.2])], 'MS', 196, 8, 54, {arc: 6})]},
+  {name: 'oma2', why: 'Oma carries the bus across the street', keys: [K(R.oma2, [bx([2.4, 2.4, 11.5], [2.0, 2.45, 1.4])], 'MS', 202, 8, 54, {push: 1.04})]},
   {name: 'bm2', why: 'the mayor holds his own front door open - for six hours (cobweb, pigeon)', keys: [K(R.bm2, [bx([(MAY2[0] + DOOR_X) / 2 - 0.3, 1.6, -0.1], [1.9, 1.6, 1.0])], 'MS', 10, 13, 50, {push: 1.04})]},
   {name: 'nies', why: 'Kevin sneezes - onto the sigma guy - minus infinite', keys: [K(R.nies, [grp(KEV, SNEEZE)], 'MS', 8, 3, 46, {push: 1.04}), K(w(233), [head(KEV)], 'MS', 15, -4, 44, {push: 1.08})]},
 ];

@@ -79,7 +79,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
   /** score over a head: p = the character's floor point (y = its floor height or room floor) */
   const tag = (key: string, p: V3, text: string, t0 = -1, big = false, dy = 0) => X.push(<AuraTag key={'tag' + key} p={[p[0], p[1] + (p[1] < -10 ? 0 : gy(p[0], p[2])) + 2.5 + dy, p[2]]} text={text} t={T} t0={t0} big={big} />);
   const street = STREET.includes(n);
-  const carParked = street && !FAIR.includes(n) && !['hook', 'edit0'].includes(n);
+  const carParked = street && !FAIR.includes(n) && !['hook', 'edit0', 'wand'].includes(n);   // v5: not in 'wand' (it stood right in front of the camera)
 
   // ================================================================ HOOK: the sigma guy drifts in with a sports car; people with scores all around
   if (n === 'hook' || n === 'edit0') {
@@ -90,7 +90,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const sk: V3[][] = [[], []]; const tEnd = n === 'hook' ? Math.min(T, 1.3) : 1.3;
     for (let tt = 0.05; tt <= tEnd + 1e-6; tt += 0.05) { const r = rear(tt); sk[0].push(r[0]); sk[1].push(r[1]); }
     X.push(<Skid key="sk0" pts={sk[0]} />, <Skid key="sk1" pts={sk[1]} />);
-    if (n === 'hook') for (let k = 0; k < 18; k++) { const t0 = 0.02 + k * 0.075, r = rear(t0)[k % 2]; X.push(<Puff key={'pf' + k} p={r} t={n === 'hook' ? T : 1.7} t0={t0} life={1.6} s={1.3} />); }
+    if (n === 'hook') for (let k = 0; k < 18; k++) { const t0 = 0.02 + k * 0.075, r = rear(t0)[k % 2]; X.push(<Puff key={'pf' + k} p={r} t={n === 'hook' ? T : 1.7} t0={t0} life={0.9} s={0.75} />); }
     // the sigma guy: steps out (1.45 .. 2.25), then stands. Edit: adjusts the glasses, smirk, teeth sparkle
     const out = cl((t - 1.45) / 0.8), sp = L3([CARP[0] - 0.05, 0, 8.75], SIG, sm(out));
     if (t > 1.42) {
@@ -147,7 +147,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
     X.push(<Skid key="osk" pts={trail} w={0.12} />);
     for (let k = 0; k < 14; k++) { const t0 = w(38) - 0.15 + k * 0.1, q = omaAt(t0); X.push(<Puff key={'op' + k} p={fwd([q.p[0], 0.12, q.p[2]], q.ry, [0, -0.25, 0.4])} t={n === 'oma' ? t : w(38) + 3.2} t0={t0} life={1.5} s={0.7} />); }
     X.push(<Rollator key="r1" p={[OMA1[0] - 1.3, 0.12, OMA1[2]]} ry={-Math.PI / 2} col="#2f63a8" />, <Rollator key="r2" p={[OMA1[0] + 1.3, 0.12, OMA1[2]]} ry={-Math.PI / 2} col="#2aa860" />);
-    add({who: 'dad', p: [-15.2, 0, 6.4], ry: 1.2, expr: o.k > 0.4 ? 'wow' : 'neutral'}); add({who: 'kid', p: [-14.4, 0, 7.6], ry: 1.9, expr: o.k > 0.4 ? 'wow' : 'smile'});
+    add({who: 'dad', p: [-8.6, 0, 6.2], ry: -1.3, expr: o.k > 0.4 ? 'wow' : 'neutral'}); add({who: 'kid', p: [-9.2, 0, 7.4], ry: -1.9, expr: o.k > 0.4 ? 'wow' : 'smile'});
     tag('o', op, '+900', w(45), n === 'edit2');
   }
   // ================================================================ teacher: "Test." - whole class minus 200 (classroom under the town)
@@ -322,10 +322,10 @@ export const SetBefore: React.FC<P> = ({f}) => {
 
   return (<>
     {street && <>{PLZ.includes(n) ? <><Suburb night={false} skip={[13, 14]} clear={[2.5, 23.5]} /><Rathaus x={11} z={21.2} t={T} />
-      <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 13.2, 16.2], [20.6, 23.2, 11.8, 16.2]]} benches={[[5.2, 11.6, Math.PI / 2], [21.8, 10.4, -Math.PI / 2], [4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]}
-        lamps={[[3.4, 10.0], [23.0, 10.2], [6.2, 16.1], [15.4, 16.1]]} trees={[[4.8, 14.7]]} /></> : <Suburb night={false} />}<SkyDome /><Woods /><Hills /><Clouds /><StreetDetails clear={[[-16, 27]]} />
-      {!['hook', 'edit0', 'oma', 'edit2'].includes(n) && <RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />}{carParked && <><SportsCar p={CARP} ry={0} /><RCar p={[CARP[0] - 5.3, 0, CARP[2]]} ry={0} col="#3fae6a" /><RCar p={[CARP[0] + 5.2, 0, CARP[2]]} ry={0} col="#f2b632" /></>}
-      {!FAIR.includes(n) && !['hook', 'edit0', 'post'].includes(n) && <><RCar p={[-40 + 9 * (T % 9), 0, 11.1]} ry={0} col="#f2b632" /><RCar p={[30 - 8 * (T % 8), 0, 13.6]} ry={Math.PI} col="#3fae6a" /></>}</>}
+      <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 13.2, 16.2], [7.0, 8.0, 15.4, 16.4]]} benches={[[5.2, 11.6, Math.PI / 2], [17.6, 16.2, Math.PI], [4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]}
+        lamps={[[3.4, 10.0], [23.2, 16.0], [6.2, 16.1], [15.4, 16.1]]} trees={[[4.8, 14.7]]} /></> : <Suburb night={false} />}<SkyDome /><Woods /><Hills /><Clouds /><StreetDetails clear={[[-16, 27]]} />
+      {!['hook', 'edit0', 'oma', 'edit2'].includes(n) && <RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />}{carParked && <><SportsCar p={CARP} ry={0} /></>}
+      </>}
     {ppl.map((c, i) => <Roblox key={'p' + i + c.who} c={c} />)}
     {X}
   </>);

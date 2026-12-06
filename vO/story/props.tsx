@@ -151,6 +151,9 @@ export const Banner: React.FC<{p: V3; w: number; text: string; sub?: string}> = 
 };
 
 // ---------------------------------------------------------------- v2 props
+let CABIN: THREE.ExtrudeGeometry | null = null;
+const cabinGeo = () => { if (CABIN) return CABIN; const sh = new THREE.Shape(); sh.moveTo(-1.32, 0.72); sh.lineTo(0.95, 0.72); sh.lineTo(0.33, 1.12); sh.lineTo(-0.86, 1.12); sh.closePath();
+  CABIN = new THREE.ExtrudeGeometry(sh, {depth: 1.5, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2}); CABIN.translate(0, 0, -0.75); return CABIN; };
 /** low red sports car (faces local +x like RCar). door = 0..1 driver door (local -z side) swung open; wheels spin with `roll` */
 export const SportsCar: React.FC<{p: V3; ry: number; door?: number; roll?: number; col?: string}> = ({p, ry, door = 0, roll = 0, col = '#d8121e'}) => {
   const plate = React.useMemo(() => canvasTex(256, 64, (g) => { g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1f4fb0'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#111'; g.lineWidth = 4; g.strokeRect(2, 2, 252, 60);
@@ -161,13 +164,18 @@ export const SportsCar: React.FC<{p: V3; ry: number; door?: number; roll?: numbe
     <mesh position={[0, 0.5, 0]} castShadow receiveShadow><boxGeometry args={[4.4, 0.46, 1.95]} />{paint}</mesh>
     <mesh position={[1.62, 0.44, 0]} rotation={[0, 0, -0.17]} castShadow><boxGeometry args={[1.35, 0.32, 1.92]} />{paint}</mesh>
     <mesh position={[-1.75, 0.55, 0]} rotation={[0, 0, 0.08]} castShadow><boxGeometry args={[0.95, 0.4, 1.92]} />{paint}</mesh>
-    <mesh position={[-0.25, 0.92, 0]} castShadow><boxGeometry args={[1.85, 0.4, 1.58]} />{paint}</mesh>
-    <mesh position={[0.78, 0.9, 0]} rotation={[0, 0, 0.78]}><boxGeometry args={[0.55, 0.05, 1.5]} /><meshStandardMaterial color="#1a2a3a" roughness={0.05} metalness={0.7} /></mesh>
-    <mesh position={[-1.25, 0.9, 0]} rotation={[0, 0, -0.6]}><boxGeometry args={[0.45, 0.05, 1.45]} /><meshStandardMaterial color="#1a2a3a" roughness={0.05} metalness={0.7} /></mesh>
-    {[-0.79, 0.79].map((z) => <mesh key={'sw' + z} position={[-0.25, 0.95, z]}><boxGeometry args={[1.55, 0.3, 0.02]} /><meshStandardMaterial color="#1a2a3a" roughness={0.05} metalness={0.7} /></mesh>)}
+    {/* v5 (user: "komische Fenster"): a real glass cabin - side profile extruded across the car, dark tinted glass all round,
+        painted roof, A/B/C pillars and a window frame line, so it reads like a sports-car greenhouse */}
+    <mesh geometry={cabinGeo()} castShadow><meshStandardMaterial color="#16222e" roughness={0.06} metalness={0.8} envMapIntensity={1.2} /></mesh>
+    <mesh position={[-0.25, 1.135, 0]} castShadow><boxGeometry args={[1.25, 0.045, 1.52]} />{paint}</mesh>
+    {[-1, 1].map((sd) => <group key={'pil' + sd}>
+      <mesh position={[0.64, 0.92, sd * 0.77]} rotation={[0, 0, -0.573]}><boxGeometry args={[0.76, 0.05, 0.05]} />{paint}</mesh>
+      <mesh position={[-1.09, 0.92, sd * 0.77]} rotation={[0, 0, 0.716]}><boxGeometry args={[0.63, 0.05, 0.05]} />{paint}</mesh>
+      <mesh position={[-0.3, 0.92, sd * 0.77]}><boxGeometry args={[0.06, 0.4, 0.04]} />{paint}</mesh>
+      <mesh position={[-0.2, 0.74, sd * 0.775]}><boxGeometry args={[2.2, 0.035, 0.03]} /><meshStandardMaterial color="#c8ccd4" metalness={0.9} roughness={0.2} /></mesh></group>)}
     {/* white racing stripes over the whole car */}
     {[-0.17, 0.17].map((z) => <group key={'st' + z}><mesh position={[0.2, 0.735, z]}><boxGeometry args={[4.2, 0.01, 0.2]} /><meshStandardMaterial color="#ffffff" roughness={0.3} /></mesh>
-      <mesh position={[-0.25, 1.125, z]}><boxGeometry args={[1.8, 0.01, 0.2]} /><meshStandardMaterial color="#ffffff" roughness={0.3} /></mesh></group>)}
+      <mesh position={[-0.25, 1.16, z]}><boxGeometry args={[1.2, 0.01, 0.2]} /><meshStandardMaterial color="#ffffff" roughness={0.3} /></mesh></group>)}
     {/* spoiler, side skirts, side vents, mirrors, door seams */}
     <mesh position={[-2.05, 1.06, 0]}><boxGeometry args={[0.4, 0.05, 1.95]} />{black}</mesh>{[-0.75, 0.75].map((z) => <mesh key={'sp' + z} position={[-2.0, 0.88, z]}><boxGeometry args={[0.08, 0.34, 0.06]} />{black}</mesh>)}
     {[-1, 1].map((sd) => <group key={'sd' + sd}>
@@ -243,12 +251,12 @@ export const Desk: React.FC<{p: V3; ry?: number}> = ({p, ry = 0}) => (<group pos
 /** v3 (user: "der Kiefer soll aus dem Gesicht rausstehen"): a chiseled sigma jaw that sticks out under the mouth. p = front of the face (between the eyes), s = head scale */
 export const SigmaJaw: React.FC<{p: V3; ry: number; s?: number; skin?: string}> = ({p, ry, s = 1, skin = '#93624a'}) => {
   const geo = React.useMemo(() => { const sh = new THREE.Shape(); sh.moveTo(-0.23, 0.0); sh.lineTo(0.23, 0.0); sh.lineTo(0.21, -0.07); sh.lineTo(0.1, -0.15); sh.lineTo(-0.1, -0.15); sh.lineTo(-0.21, -0.07); sh.closePath();
-    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.07, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1}); g.translate(0, 0, -0.03); return g; }, []);
+    const g = new THREE.ExtrudeGeometry(sh, {depth: 0.42, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3}); g.translate(0, 0, -0.42); return g; }, []);   // v5: deep block -> grows out of the head, not a plate in front of it
   return (<group position={p} rotation={[0, ry, 0]} scale={s}>
     <group position={[0, -0.11, 0.0]}>
-      <mesh geometry={geo} castShadow receiveShadow><meshStandardMaterial color={skin} roughness={0.6} flatShading /></mesh>
-      <mesh position={[0, -0.09, 0.06]}><boxGeometry args={[0.01, 0.06, 0.01]} /><meshStandardMaterial color="#3a2418" /></mesh>
-      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.16, -0.06, 0.06]} rotation={[0, 0, sd * 0.75]}><boxGeometry args={[0.01, 0.11, 0.01]} /><meshStandardMaterial color="#4a2e1e" /></mesh>)}
+      <mesh geometry={geo} castShadow receiveShadow><meshStandardMaterial color={skin} roughness={0.55} /></mesh>
+      <mesh position={[0, -0.09, 0.025]}><boxGeometry args={[0.01, 0.06, 0.01]} /><meshStandardMaterial color="#3a2418" /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.16, -0.06, 0.025]} rotation={[0, 0, sd * 0.75]}><boxGeometry args={[0.01, 0.11, 0.01]} /><meshStandardMaterial color="#4a2e1e" /></mesh>)}
     </group></group>);
 };
 /** postman cap (dark blue, yellow band) */
@@ -352,24 +360,37 @@ export const Rathaus: React.FC<{x: number; z: number; t: number}> = ({x, z, t}) 
     {S([0, H / 2, D / 2], [W, H, D], stone)}
     {S([0, 0.4, -0.02], [W + 0.1, 0.8, 0.1], dark)}{S([0, H + 0.2, D / 2], [W + 0.4, 0.4, D + 0.4], dark)}{S([0, H / 2 + 0.3, -0.05], [W, 0.15, 0.15], dark)}
     <mesh position={[0, H + 1.6, D / 2]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[W * 0.72, 2.6, 4, 1]} /><M c={roof} r={0.6} /></mesh>
+    {/* v5 (user: "normale Fenster wie immer"): house-style windows - white frame, cross bars, sill, green shutters */}
     {[0, 1].map((r) => [-7, -5.2, -3.4, 3.4, 5.2, 7].map((wx) => <group key={r + ':' + wx} position={[wx, 2.4 + r * 3.6, -0.03]}>
-      <mesh><planeGeometry args={[1.1, 1.9]} /><meshStandardMaterial color="#7aa8c8" roughness={0.1} metalness={0.3} emissive="#203040" emissiveIntensity={0.3} /></mesh>
-      {S([0, 1.08, -0.06], [1.4, 0.18, 0.14], dark)}{S([0, -1.02, -0.08], [1.3, 0.1, 0.2], dark)}{S([0, 0, -0.02], [0.06, 1.9, 0.05], '#f4f0e6')}{S([0, 0.25, -0.02], [1.1, 0.05, 0.05], '#f4f0e6')}</group>))}
+      <mesh position={[0, 0, -0.02]}><boxGeometry args={[1.3, 2.0, 0.08]} /><M c="#ffffff" r={0.5} /></mesh>
+      <mesh position={[0, 0, -0.07]} rotation={[0, Math.PI, 0]}><planeGeometry args={[1.08, 1.78]} /><meshStandardMaterial color="#9fd0f0" roughness={0.05} metalness={0.2} emissive="#5a8ab0" emissiveIntensity={0.25} /></mesh>
+      {S([0, 0, -0.09], [0.07, 1.78, 0.05], '#ffffff', 0.5)}{S([0, 0.2, -0.09], [1.08, 0.07, 0.05], '#ffffff', 0.5)}
+      {S([0, -1.07, -0.12], [1.45, 0.1, 0.22], '#ffffff', 0.5)}
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.92, 0, -0.08]}>{S([0, 0, 0], [0.5, 2.0, 0.06], '#2f6a4a', 0.7)}
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <mesh key={k} position={[0, -0.85 + k * 0.24, -0.035]}><boxGeometry args={[0.42, 0.04, 0.02]} /><M c="#24583c" /></mesh>)}</group>)}</group>))}
     {/* portico: 6 columns, entablature with the RATHAUS frieze, pediment, steps, doors */}
     {[-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((cx) => <group key={'col' + cx} position={[cx * 1.15, 0, -1.6]}><mesh position={[0, 3.0, 0]} castShadow><cylinderGeometry args={[0.24, 0.28, 5.4, 16]} /><M c="#f4f0e6" r={0.6} /></mesh>
       {S([0, 0.25, 0], [0.7, 0.3, 0.7], dark)}{S([0, 5.8, 0], [0.7, 0.25, 0.7], dark)}</group>)}
     {S([0, 6.35, -1.4], [7.6, 0.9, 1.6], stone)}
-    <mesh position={[0, 6.35, -2.22]}><planeGeometry args={[6.6, 0.8]} /><meshStandardMaterial map={frieze} roughness={0.8} /></mesh>
+    <mesh position={[0, 6.35, -2.22]} rotation={[0, Math.PI, 0]}><planeGeometry args={[6.6, 0.8]} /><meshStandardMaterial map={frieze} roughness={0.8} /></mesh>
     <mesh position={[0, 7.45, -1.4]} rotation={[-Math.PI / 2, 0, 0]} scale={[4.4, 1.6, 1.0]} castShadow><cylinderGeometry args={[1, 1, 1, 3, 1]} /><M c={stone} /></mesh>
     {[0, 1, 2].map((k) => S([0, -0.06 + k * 0.0, -2.4 + k * 0.4 + 0.2], [8.4 - k * 0.4, 0.12 + k * 0.12, 0.4 + 0.0], '#d8ccb0'))}
     {S([0, 0.12, -1.6], [7.6, 0.24, 2.2], '#d8ccb0')}
-    {[-0.62, 0.62].map((dx) => <mesh key={'dr' + dx} position={[dx, 1.65, -0.04]}><planeGeometry args={[1.15, 2.9]} /><M c="#6a3a1e" r={0.5} /></mesh>)}
-    {S([0, 3.25, -0.06], [2.7, 0.2, 0.12], dark)}
+    {/* v5: big wooden double door - stone frame with an arch, planked leaves with panels, brass handles + studs */}
+    {S([0, 1.95, -0.05], [3.3, 3.9, 0.12], dark)}
+    <mesh position={[0, 3.6, -0.12]} rotation={[0, Math.PI, 0]}><circleGeometry args={[1.35, 24, 0, Math.PI]} /><M c="#7a4a26" r={0.7} /></mesh>
+    {[-0.65, 0.65].map((dx) => <group key={'dr' + dx} position={[dx, 0.24, -0.13]}>
+      <mesh position={[0, 1.68, 0]} castShadow><boxGeometry args={[1.28, 3.36, 0.1]} /><M c="#7a4a26" r={0.75} /></mesh>
+      {[-0.42, -0.14, 0.14, 0.42].map((px) => <mesh key={px} position={[px, 1.68, -0.055]}><boxGeometry args={[0.02, 3.3, 0.01]} /><M c="#5a3418" /></mesh>)}
+      {[0.75, 2.45].map((py) => <mesh key={py} position={[0, py, -0.06]}><boxGeometry args={[1.0, 1.2, 0.03]} /><M c="#8a5a30" r={0.7} /></mesh>)}
+      {[0.4, 1.68, 2.96].map((py) => <mesh key={'h' + py} position={[0, py, -0.06]}><boxGeometry args={[1.28, 0.08, 0.03]} /><M c="#2a2a2a" m={0.6} r={0.4} /></mesh>)}
+      <mesh position={[-Math.sign(dx) * 0.48, 1.6, -0.12]}><torusGeometry args={[0.09, 0.02, 8, 16]} /><M c="#c8a040" m={0.85} r={0.25} /></mesh></group>)}
+    {S([0, 3.95, -0.1], [3.4, 0.2, 0.2], dark)}
     {/* clock tower + flag */}
     {S([0, H + 3.0, 3.0], [3.6, 6.0, 3.6], stone)}{S([0, H + 6.1, 3.0], [4.0, 0.3, 4.0], dark)}
     <mesh position={[0, H + 7.4, 3.0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.8, 2.6, 4]} /><M c="#3a8a6a" r={0.5} m={0.3} /></mesh>
-    <mesh position={[0, H + 3.6, 1.17]}><circleGeometry args={[1.25, 32]} /><meshStandardMaterial map={clock} roughness={0.6} /></mesh>
-    <mesh position={[0, H + 3.6, 1.16]}><ringGeometry args={[1.25, 1.42, 32]} /><M c="#c8a040" m={0.6} r={0.3} /></mesh>
+    <mesh position={[0, H + 3.6, 1.17]} rotation={[0, Math.PI, 0]}><circleGeometry args={[1.25, 32]} /><meshStandardMaterial map={clock} roughness={0.6} /></mesh>
+    <mesh position={[0, H + 3.6, 1.16]} rotation={[0, Math.PI, 0]}><ringGeometry args={[1.25, 1.42, 32]} /><M c="#c8a040" m={0.6} r={0.3} /></mesh>
     <mesh position={[0, H + 10.2, 3.0]}><cylinderGeometry args={[0.05, 0.05, 3.2, 6]} /><M c="#c8ccd4" m={0.7} r={0.3} /></mesh>
     <mesh position={[0.75, H + 11.3, 3.0]} rotation={[0, 0.12 * Math.sin(t * 2), 0.04 * Math.sin(t * 3)]}><planeGeometry args={[1.4, 0.9, 6, 1]} /><meshStandardMaterial map={flag} side={THREE.DoubleSide} /></mesh>
     {/* planters with bushes along the facade */}
