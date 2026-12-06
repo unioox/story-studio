@@ -1,0 +1,1062 @@
+{
+ "scenes": [
+  {
+   "shot": "hook",
+   "t0": 0.0,
+   "t1": 3.622,
+   "text": "In dieser Stadt wächst jeder, der lügt. Einen Meter pro Lüge."
+  },
+  {
+   "shot": "typ",
+   "t0": 3.975,
+   "t1": 7.774,
+   "text": "Siehst du den Typen? Er hat nur gesagt: Ich hab nicht gefurzt."
+  },
+  {
+   "shot": "baecker",
+   "t0": 8.034,
+   "t1": 10.7,
+   "text": "Der Bäcker sagt jeden Morgen: Alles frisch von heute."
+  },
+  {
+   "shot": "oma",
+   "t0": 10.922,
+   "t1": 13.914,
+   "text": "Oma sagt seit dreißig Jahren, sie ist neununddreißig."
+  },
+  {
+   "shot": "bm",
+   "t0": 14.053,
+   "t1": 16.412,
+   "text": "Und der Bürgermeister? Der hat Wahlkampf gemacht."
+  },
+  {
+   "shot": "papa",
+   "t0": 16.551,
+   "t1": 19.291,
+   "text": "Papa sagt jeden Abend: Ich bin in fünf Minuten fertig."
+  },
+  {
+   "shot": "schwester",
+   "t0": 19.486,
+   "t1": 21.288,
+   "text": "Meine Schwester sagt: Ich hab dein Handy nicht."
+  },
+  {
+   "shot": "lehrer",
+   "t0": 21.409,
+   "t1": 23.713,
+   "text": "Und der Lehrer: Das kommt nicht im Test dran."
+  },
+  {
+   "shot": "kevin",
+   "t0": 23.834,
+   "t1": 26.657,
+   "text": "Ich bin Kevin. Und ich bin der Kleinste in der ganzen Stadt."
+  },
+  {
+   "shot": "ehrlich",
+   "t0": 27.01,
+   "t1": 29.758,
+   "text": "Weil ich noch nie gelogen hab. Kein einziges Mal."
+  },
+  {
+   "shot": "folgt",
+   "t0": 29.982,
+   "t1": 32.21,
+   "text": "Wer wissen will, ob ich jemals lüge: Folgt mir."
+  },
+  {
+   "shot": "huss1",
+   "t0": 32.564,
+   "t1": 35.461,
+   "text": "Also hab ich trainiert. Huss, huss, huss. Lügen üben."
+  },
+  {
+   "shot": "huss2",
+   "t0": 35.517,
+   "t1": 37.142,
+   "text": "Huss, huss, huss. Pokerface."
+  },
+  {
+   "shot": "huss3",
+   "t0": 37.207,
+   "t1": 39.594,
+   "text": "Huss, huss, huss. Finger kreuzen hinterm Rücken."
+  },
+  {
+   "shot": "nichts",
+   "t0": 39.901,
+   "t1": 41.833,
+   "text": "Nichts. Ich bin einfach zu ehrlich."
+  },
+  {
+   "shot": "fest",
+   "t0": 42.316,
+   "t1": 46.142,
+   "text": "Beim Stadtfest standen alle Riesen ganz vorne. Ich hab gar nichts gesehen."
+  },
+  {
+   "shot": "frage",
+   "t0": 46.282,
+   "t1": 48.399,
+   "text": "Dann hat Oma mich gefragt: Kevin, bin ich noch hübsch?"
+  },
+  {
+   "shot": "antwort",
+   "t0": 48.539,
+   "t1": 52.478,
+   "text": "Und ich hab gesagt: Oma, du bist die schönste Oma der Welt."
+  },
+  {
+   "shot": "lacht",
+   "t0": 52.551,
+   "t1": 54.837,
+   "text": "Meine erste Lüge. Aber Oma hat gelacht."
+  },
+  {
+   "shot": "stolz",
+   "t0": 55.059,
+   "t1": 56.406,
+   "text": "Jetzt bin ich nicht mehr der Kleinste."
+  },
+  {
+   "shot": "ende",
+   "t0": 56.601,
+   "t1": 58.663,
+   "text": "Und das hier ist übrigens mein bestes Video."
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.111
+  },
+  {
+   "text": "dieser",
+   "start": 0.167,
+   "end": 0.446
+  },
+  {
+   "text": "Stadt",
+   "start": 0.502,
+   "end": 0.78
+  },
+  {
+   "text": "wächst",
+   "start": 0.826,
+   "end": 1.022
+  },
+  {
+   "text": "jeder,",
+   "start": 1.096,
+   "end": 1.346
+  },
+  {
+   "text": "der",
+   "start": 1.366,
+   "end": 1.486
+  },
+  {
+   "text": "lügt.",
+   "start": 1.533,
+   "end": 1.969
+  },
+  {
+   "text": "Einen",
+   "start": 2.275,
+   "end": 2.601
+  },
+  {
+   "text": "Meter",
+   "start": 2.647,
+   "end": 2.889
+  },
+  {
+   "text": "pro",
+   "start": 2.935,
+   "end": 3.084
+  },
+  {
+   "text": "Lüge.",
+   "start": 3.149,
+   "end": 3.622
+  },
+  {
+   "text": "Siehst",
+   "start": 3.975,
+   "end": 4.235
+  },
+  {
+   "text": "du",
+   "start": 4.254,
+   "end": 4.328
+  },
+  {
+   "text": "den",
+   "start": 4.374,
+   "end": 4.477
+  },
+  {
+   "text": "Typen?",
+   "start": 4.523,
+   "end": 4.942
+  },
+  {
+   "text": "Er",
+   "start": 5.081,
+   "end": 5.164
+  },
+  {
+   "text": "hat",
+   "start": 5.202,
+   "end": 5.294
+  },
+  {
+   "text": "nur",
+   "start": 5.35,
+   "end": 5.452
+  },
+  {
+   "text": "gesagt:",
+   "start": 5.489,
+   "end": 6.121
+  },
+  {
+   "text": "Ich",
+   "start": 6.381,
+   "end": 6.558
+  },
+  {
+   "text": "hab",
+   "start": 6.613,
+   "end": 6.762
+  },
+  {
+   "text": "nicht",
+   "start": 6.818,
+   "end": 6.966
+  },
+  {
+   "text": "gefurzt.",
+   "start": 7.003,
+   "end": 7.774
+  },
+  {
+   "text": "Der",
+   "start": 8.034,
+   "end": 8.146
+  },
+  {
+   "text": "Bäcker",
+   "start": 8.192,
+   "end": 8.387
+  },
+  {
+   "text": "sagt",
+   "start": 8.424,
+   "end": 8.647
+  },
+  {
+   "text": "jeden",
+   "start": 8.712,
+   "end": 8.907
+  },
+  {
+   "text": "Morgen:",
+   "start": 8.954,
+   "end": 9.316
+  },
+  {
+   "text": "Alles",
+   "start": 9.455,
+   "end": 9.697
+  },
+  {
+   "text": "frisch",
+   "start": 9.752,
+   "end": 9.947
+  },
+  {
+   "text": "von",
+   "start": 9.985,
+   "end": 10.114
+  },
+  {
+   "text": "heute.",
+   "start": 10.161,
+   "end": 10.7
+  },
+  {
+   "text": "Oma",
+   "start": 10.922,
+   "end": 11.192
+  },
+  {
+   "text": "sagt",
+   "start": 11.238,
+   "end": 11.452
+  },
+  {
+   "text": "seit",
+   "start": 11.48,
+   "end": 11.638
+  },
+  {
+   "text": "dreißig",
+   "start": 11.657,
+   "end": 12.074
+  },
+  {
+   "text": "Jahren,",
+   "start": 12.111,
+   "end": 12.53
+  },
+  {
+   "text": "sie",
+   "start": 12.558,
+   "end": 12.687
+  },
+  {
+   "text": "ist",
+   "start": 12.734,
+   "end": 12.892
+  },
+  {
+   "text": "neununddreißig.",
+   "start": 13.013,
+   "end": 13.914
+  },
+  {
+   "text": "Und",
+   "start": 14.053,
+   "end": 14.174
+  },
+  {
+   "text": "der",
+   "start": 14.202,
+   "end": 14.266
+  },
+  {
+   "text": "Bürgermeister?",
+   "start": 14.313,
+   "end": 15.038
+  },
+  {
+   "text": "Der",
+   "start": 15.14,
+   "end": 15.316
+  },
+  {
+   "text": "hat",
+   "start": 15.354,
+   "end": 15.446
+  },
+  {
+   "text": "Wahlkampf",
+   "start": 15.483,
+   "end": 15.892
+  },
+  {
+   "text": "gemacht.",
+   "start": 15.938,
+   "end": 16.412
+  },
+  {
+   "text": "Papa",
+   "start": 16.551,
+   "end": 16.784
+  },
+  {
+   "text": "sagt",
+   "start": 16.83,
+   "end": 17.025
+  },
+  {
+   "text": "jeden",
+   "start": 17.081,
+   "end": 17.238
+  },
+  {
+   "text": "Abend:",
+   "start": 17.313,
+   "end": 17.703
+  },
+  {
+   "text": "Ich",
+   "start": 17.842,
+   "end": 17.945
+  },
+  {
+   "text": "bin",
+   "start": 17.973,
+   "end": 18.066
+  },
+  {
+   "text": "in",
+   "start": 18.112,
+   "end": 18.158
+  },
+  {
+   "text": "fünf",
+   "start": 18.195,
+   "end": 18.354
+  },
+  {
+   "text": "Minuten",
+   "start": 18.4,
+   "end": 18.706
+  },
+  {
+   "text": "fertig.",
+   "start": 18.753,
+   "end": 19.291
+  },
+  {
+   "text": "Meine",
+   "start": 19.486,
+   "end": 19.654
+  },
+  {
+   "text": "Schwester",
+   "start": 19.682,
+   "end": 19.978
+  },
+  {
+   "text": "sagt:",
+   "start": 20.006,
+   "end": 20.211
+  },
+  {
+   "text": "Ich",
+   "start": 20.258,
+   "end": 20.387
+  },
+  {
+   "text": "hab",
+   "start": 20.434,
+   "end": 20.526
+  },
+  {
+   "text": "dein",
+   "start": 20.582,
+   "end": 20.713
+  },
+  {
+   "text": "Handy",
+   "start": 20.768,
+   "end": 20.973
+  },
+  {
+   "text": "nicht.",
+   "start": 21.01,
+   "end": 21.288
+  },
+  {
+   "text": "Und",
+   "start": 21.409,
+   "end": 21.53
+  },
+  {
+   "text": "der",
+   "start": 21.567,
+   "end": 21.642
+  },
+  {
+   "text": "Lehrer:",
+   "start": 21.688,
+   "end": 22.236
+  },
+  {
+   "text": "Das",
+   "start": 22.458,
+   "end": 22.607
+  },
+  {
+   "text": "kommt",
+   "start": 22.654,
+   "end": 22.839
+  },
+  {
+   "text": "nicht",
+   "start": 22.877,
+   "end": 23.025
+  },
+  {
+   "text": "im",
+   "start": 23.062,
+   "end": 23.109
+  },
+  {
+   "text": "Test",
+   "start": 23.165,
+   "end": 23.369
+  },
+  {
+   "text": "dran.",
+   "start": 23.387,
+   "end": 23.713
+  },
+  {
+   "text": "Ich",
+   "start": 23.834,
+   "end": 23.954
+  },
+  {
+   "text": "bin",
+   "start": 23.991,
+   "end": 24.093
+  },
+  {
+   "text": "Kevin.",
+   "start": 24.139,
+   "end": 24.548
+  },
+  {
+   "text": "Und",
+   "start": 24.669,
+   "end": 24.79
+  },
+  {
+   "text": "ich",
+   "start": 24.854,
+   "end": 24.985
+  },
+  {
+   "text": "bin",
+   "start": 25.04,
+   "end": 25.152
+  },
+  {
+   "text": "der",
+   "start": 25.189,
+   "end": 25.273
+  },
+  {
+   "text": "Kleinste",
+   "start": 25.328,
+   "end": 25.765
+  },
+  {
+   "text": "in",
+   "start": 25.793,
+   "end": 25.839
+  },
+  {
+   "text": "der",
+   "start": 25.876,
+   "end": 25.942
+  },
+  {
+   "text": "ganzen",
+   "start": 25.978,
+   "end": 26.23
+  },
+  {
+   "text": "Stadt.",
+   "start": 26.266,
+   "end": 26.657
+  },
+  {
+   "text": "Weil",
+   "start": 27.01,
+   "end": 27.158
+  },
+  {
+   "text": "ich",
+   "start": 27.195,
+   "end": 27.251
+  },
+  {
+   "text": "noch",
+   "start": 27.288,
+   "end": 27.399
+  },
+  {
+   "text": "nie",
+   "start": 27.455,
+   "end": 27.576
+  },
+  {
+   "text": "gelogen",
+   "start": 27.622,
+   "end": 28.013
+  },
+  {
+   "text": "hab.",
+   "start": 28.059,
+   "end": 28.338
+  },
+  {
+   "text": "Kein",
+   "start": 28.561,
+   "end": 28.783
+  },
+  {
+   "text": "einziges",
+   "start": 28.876,
+   "end": 29.285
+  },
+  {
+   "text": "Mal.",
+   "start": 29.359,
+   "end": 29.758
+  },
+  {
+   "text": "Wer",
+   "start": 29.982,
+   "end": 30.111
+  },
+  {
+   "text": "wissen",
+   "start": 30.149,
+   "end": 30.353
+  },
+  {
+   "text": "will,",
+   "start": 30.399,
+   "end": 30.548
+  },
+  {
+   "text": "ob",
+   "start": 30.566,
+   "end": 30.65
+  },
+  {
+   "text": "ich",
+   "start": 30.678,
+   "end": 30.734
+  },
+  {
+   "text": "jemals",
+   "start": 30.771,
+   "end": 31.087
+  },
+  {
+   "text": "lüge:",
+   "start": 31.152,
+   "end": 31.486
+  },
+  {
+   "text": "Folgt",
+   "start": 31.533,
+   "end": 31.811
+  },
+  {
+   "text": "mir.",
+   "start": 31.876,
+   "end": 32.21
+  },
+  {
+   "text": "Also",
+   "start": 32.564,
+   "end": 32.814
+  },
+  {
+   "text": "hab",
+   "start": 32.851,
+   "end": 32.945
+  },
+  {
+   "text": "ich",
+   "start": 32.982,
+   "end": 33.037
+  },
+  {
+   "text": "trainiert.",
+   "start": 33.074,
+   "end": 33.65
+  },
+  {
+   "text": "Huss,",
+   "start": 33.79,
+   "end": 34.022
+  },
+  {
+   "text": "huss,",
+   "start": 34.04,
+   "end": 34.235
+  },
+  {
+   "text": "huss.",
+   "start": 34.254,
+   "end": 34.616
+  },
+  {
+   "text": "Lügen",
+   "start": 34.755,
+   "end": 35.015
+  },
+  {
+   "text": "üben.",
+   "start": 35.09,
+   "end": 35.461
+  },
+  {
+   "text": "Huss,",
+   "start": 35.517,
+   "end": 35.749
+  },
+  {
+   "text": "huss,",
+   "start": 35.777,
+   "end": 35.962
+  },
+  {
+   "text": "huss.",
+   "start": 35.982,
+   "end": 36.297
+  },
+  {
+   "text": "Pokerface.",
+   "start": 36.436,
+   "end": 37.142
+  },
+  {
+   "text": "Huss,",
+   "start": 37.207,
+   "end": 37.439
+  },
+  {
+   "text": "huss,",
+   "start": 37.467,
+   "end": 37.672
+  },
+  {
+   "text": "huss.",
+   "start": 37.69,
+   "end": 38.034
+  },
+  {
+   "text": "Finger",
+   "start": 38.294,
+   "end": 38.526
+  },
+  {
+   "text": "kreuzen",
+   "start": 38.582,
+   "end": 38.926
+  },
+  {
+   "text": "hinterm",
+   "start": 38.962,
+   "end": 39.176
+  },
+  {
+   "text": "Rücken.",
+   "start": 39.232,
+   "end": 39.594
+  },
+  {
+   "text": "Nichts.",
+   "start": 39.901,
+   "end": 40.412
+  },
+  {
+   "text": "Ich",
+   "start": 40.765,
+   "end": 40.876
+  },
+  {
+   "text": "bin",
+   "start": 40.913,
+   "end": 40.997
+  },
+  {
+   "text": "einfach",
+   "start": 41.034,
+   "end": 41.247
+  },
+  {
+   "text": "zu",
+   "start": 41.275,
+   "end": 41.35
+  },
+  {
+   "text": "ehrlich.",
+   "start": 41.406,
+   "end": 41.833
+  },
+  {
+   "text": "Beim",
+   "start": 42.316,
+   "end": 42.483
+  },
+  {
+   "text": "Stadtfest",
+   "start": 42.538,
+   "end": 43.114
+  },
+  {
+   "text": "standen",
+   "start": 43.235,
+   "end": 43.588
+  },
+  {
+   "text": "alle",
+   "start": 43.662,
+   "end": 43.858
+  },
+  {
+   "text": "Riesen",
+   "start": 43.904,
+   "end": 44.164
+  },
+  {
+   "text": "ganz",
+   "start": 44.21,
+   "end": 44.415
+  },
+  {
+   "text": "vorne.",
+   "start": 44.452,
+   "end": 44.842
+  },
+  {
+   "text": "Ich",
+   "start": 45.01,
+   "end": 45.13
+  },
+  {
+   "text": "hab",
+   "start": 45.158,
+   "end": 45.223
+  },
+  {
+   "text": "gar",
+   "start": 45.27,
+   "end": 45.362
+  },
+  {
+   "text": "nichts",
+   "start": 45.39,
+   "end": 45.566
+  },
+  {
+   "text": "gesehen.",
+   "start": 45.594,
+   "end": 46.142
+  },
+  {
+   "text": "Dann",
+   "start": 46.282,
+   "end": 46.412
+  },
+  {
+   "text": "hat",
+   "start": 46.449,
+   "end": 46.533
+  },
+  {
+   "text": "Oma",
+   "start": 46.579,
+   "end": 46.709
+  },
+  {
+   "text": "mich",
+   "start": 46.746,
+   "end": 46.849
+  },
+  {
+   "text": "gefragt:",
+   "start": 46.876,
+   "end": 47.322
+  },
+  {
+   "text": "Kevin,",
+   "start": 47.341,
+   "end": 47.61
+  },
+  {
+   "text": "bin",
+   "start": 47.638,
+   "end": 47.74
+  },
+  {
+   "text": "ich",
+   "start": 47.778,
+   "end": 47.842
+  },
+  {
+   "text": "noch",
+   "start": 47.879,
+   "end": 48.01
+  },
+  {
+   "text": "hübsch?",
+   "start": 48.028,
+   "end": 48.399
+  },
+  {
+   "text": "Und",
+   "start": 48.539,
+   "end": 48.641
+  },
+  {
+   "text": "ich",
+   "start": 48.669,
+   "end": 48.734
+  },
+  {
+   "text": "hab",
+   "start": 48.753,
+   "end": 48.836
+  },
+  {
+   "text": "gesagt:",
+   "start": 48.882,
+   "end": 49.394
+  },
+  {
+   "text": "Oma,",
+   "start": 49.514,
+   "end": 50.22
+  },
+  {
+   "text": "du",
+   "start": 50.415,
+   "end": 50.517
+  },
+  {
+   "text": "bist",
+   "start": 50.564,
+   "end": 50.712
+  },
+  {
+   "text": "die",
+   "start": 50.73,
+   "end": 50.824
+  },
+  {
+   "text": "schönste",
+   "start": 50.88,
+   "end": 51.39
+  },
+  {
+   "text": "Oma",
+   "start": 51.511,
+   "end": 51.836
+  },
+  {
+   "text": "der",
+   "start": 51.883,
+   "end": 51.994
+  },
+  {
+   "text": "Welt.",
+   "start": 52.05,
+   "end": 52.478
+  },
+  {
+   "text": "Meine",
+   "start": 52.551,
+   "end": 52.738
+  },
+  {
+   "text": "erste",
+   "start": 52.774,
+   "end": 52.979
+  },
+  {
+   "text": "Lüge.",
+   "start": 53.016,
+   "end": 53.378
+  },
+  {
+   "text": "Aber",
+   "start": 53.787,
+   "end": 53.963
+  },
+  {
+   "text": "Oma",
+   "start": 54.01,
+   "end": 54.168
+  },
+  {
+   "text": "hat",
+   "start": 54.195,
+   "end": 54.279
+  },
+  {
+   "text": "gelacht.",
+   "start": 54.316,
+   "end": 54.837
+  },
+  {
+   "text": "Jetzt",
+   "start": 55.059,
+   "end": 55.245
+  },
+  {
+   "text": "bin",
+   "start": 55.264,
+   "end": 55.357
+  },
+  {
+   "text": "ich",
+   "start": 55.384,
+   "end": 55.44
+  },
+  {
+   "text": "nicht",
+   "start": 55.478,
+   "end": 55.589
+  },
+  {
+   "text": "mehr",
+   "start": 55.607,
+   "end": 55.7
+  },
+  {
+   "text": "der",
+   "start": 55.738,
+   "end": 55.812
+  },
+  {
+   "text": "Kleinste.",
+   "start": 55.849,
+   "end": 56.406
+  },
+  {
+   "text": "Und",
+   "start": 56.601,
+   "end": 56.722
+  },
+  {
+   "text": "das",
+   "start": 56.741,
+   "end": 56.842
+  },
+  {
+   "text": "hier",
+   "start": 56.88,
+   "end": 57.001
+  },
+  {
+   "text": "ist",
+   "start": 57.019,
+   "end": 57.102
+  },
+  {
+   "text": "übrigens",
+   "start": 57.149,
+   "end": 57.465
+  },
+  {
+   "text": "mein",
+   "start": 57.511,
+   "end": 57.622
+  },
+  {
+   "text": "bestes",
+   "start": 57.67,
+   "end": 57.938
+  },
+  {
+   "text": "Video.",
+   "start": 57.985,
+   "end": 58.663
+  }
+ ]
+}
