@@ -35,8 +35,8 @@ export const FT: V3 = [59.5, 0, 11.4];                   // fire truck
 export const PC: V3 = [40.5, 0, 11.1];                   // police car
 export const MAY: V3 = [54.4, 0, 6.8];                   // the mayor with the money
 export const KEV: V3 = [52.5, 0, 6.6], OMA: V3 = [51.2, 0, 6.3];
-export const FOUNT: V3 = [47.5, 0, 13.4];
-export const KB: V3 = [49.6, 0, 11.0], DL: V3 = [52.4, 0, 11.0];   // the return: Kevin with the egg, the dino landed in front of him
+export const FOUNT: V3 = [47.5, 0, 12.0];
+export const KB: V3 = [50.3, 0, 10.6], DL: V3 = [53.1, 0, 10.6];   // the return: Kevin with the egg, the dino landed in front of him
 export const CROWD: [Who, V3, number][] = [['nina', [50.6, 0, 7.4], 0.3], ['leo', [53.2, 0, 7.6], -0.2], ['kid', [57.6, 0, 7.5], -0.5], ['maya', [48.8, 0, 6.8], 0.6], ['sam', [61.2, 0, 7.2], -0.8]];
 /** dino in the nest (perched) */
 const PERCH: V3 = [TOP[0], TOP[1] + 0.1, TOP[2] + 0.55];

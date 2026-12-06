@@ -15,7 +15,7 @@ const nest = (h = 2.2) => bx([TOP[0], TOP[1] + 1.6, TOP[2]], [h, 1.8, h]);
 /** chase the flight: a key every 1.1 s, the camera dollies behind/beside the dino */
 /** the flight: the camera hangs in the middle of the loop and PANS after the dino (pan = keep the position, re-aim every 0.4 s) */
 const chase: ReturnType<typeof K>[] = []; for (let t = FL0 + 0.35; t < R.sieht - 0.1; t += 0.4) { const f = flight(t + 0.2);
-  chase.push(K(t, [bx([f.p[0], f.p[1] - 1.2, f.p[2]], [3.0, 2.5, 3.0])], 'MS', -36, 8, 50, chase.length ? {pan: true, move: 'pan', lead: 0, dur: 0.4, ease: 'lin'} : {})); }
+  chase.push(K(t, [bx([f.p[0], f.p[1] - 0.4, f.p[2]], [3.0, 3.2, 3.0])], 'MS', -36, 8, 50, chase.length ? {pan: true, move: 'pan', lead: 0, dur: 0.4, ease: 'lin'} : {})); }
 export const TAKES: Take[] = [
   {name: 'hook', why: 'HOOK: a pterodactyl dives onto the street and snatches the mayor\'s car - people scream', keys: [
     K(0, [bx([CAR0[0] - 2, 5.5, CAR0[2]], [5, 5.5, 3])], 'MS', -22, -4, 62), K(0.95, [bx([CAR0[0] + 2, 9, CAR0[2] - 3], [5, 9, 4])], 'MS', -15, -8, 62, {move: 'dolly', lead: 0, dur: 1.3})]},
