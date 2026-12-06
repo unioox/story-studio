@@ -32,8 +32,14 @@ export const TAKES: Take[] = [
     K(0, [bx([c0[0] + 2.5, 0.9, c0[2]], [2.4, 0.9, 1.2])], 'MS', 55, 12, 52),
     K(0.03, [bx([c1[0], 0.9, c1[2]], [2.4, 0.9, 1.2])], 'MS', 20, 10, 52, {move: 'dolly', lead: 0, dur: 1.3, ease: 'out'}),
     K(1.42, [bx([SIG[0], fl(SIG) + 1.5, 7.75], [0.8, 1.5, 0.8])], 'MS', -100, 5, 48, {push: 1.06})]},
-  {name: 'edit0', why: 'SIGMA EDIT (phonk): 320 deg slow-mo orbit (glasses sparkle) -> face close-up, smirk, teeth sparkle', keys: [
-    ORBIT(R.edit0, head(SIG), -33, 200, -8), K(snapBeat(R.edit0 + 1.25), [who(SIG)], 'MS', -50, -18, 50, {push: 1.06}), K(R.edit0 + 2.0, [face(SIG)], 'MS', -73, -4, 40, {push: 1.12})]},
+  {name: 'edit0', why: 'SIGMA EDIT (phonk): 320 deg slow-mo orbit (glasses sparkle) -> face close-up, smirk, teeth sparkle', keys: [   // v4 (user: "der Aura-Edit kann laenger sein", Vorbild: viele schnelle Schnitte) - 6 s, 7 cuts
+    ORBIT(R.edit0, head(SIG), -33, 90, -8),
+    K(R.edit0 + 0.9, [face(SIG)], 'MS', -73, -4, 40, {push: 1.12, roll: -6}),
+    K(R.edit0 + 1.75, [who(SIG)], 'MS', -45, -17, 56, {push: 1.08, roll: 8}),
+    K(R.edit0 + 2.6, [face(SIG, 1.62)], 'MS', 10, -3, 40, {push: 1.1}),
+    K(R.edit0 + 3.45, [bx([SIG[0], 1.6, 8.4], [2.6, 1.7, 1.4])], 'MS', -95, -7, 58, {push: 1.05, arc: 25}),
+    K(R.edit0 + 4.3, [face(SIG)], 'MS', -73, 0, 38, {push: 1.15}),
+    K(R.edit0 + 5.15, [head(SIG)], 'MS', -40, -20, 52, {push: 1.08, roll: -5})]},
   {name: 'eis', why: 'his popsicle falls off - he keeps licking the stick', keys: [K(R.eis, [who(G)], 'MS', 25, 4, 46, {push: 1.06, arc: -10})]},
   {name: 'plus500', why: '+500', keys: [K(R.plus500, [bx([G[0] + 0.55, fl(G) + 1.5, G[2]], [1.3, 1.5, 0.5])], 'MS', 5, 2, 46, {push: 1.05})]},
   {name: 'edit1', why: 'AURA EDIT 1', keys: EDITK(R.edit1, R.baecker, G, 11)},
@@ -52,7 +58,9 @@ export const TAKES: Take[] = [
     K(w(70) - 0.15, [bx([BATH[0] + 0.3, -50 + 2.0, -1.8], [0.8, 0.85, 1.0])], 'MS', -30, 2, 46, {push: 1.02})]},
   {name: 'post', why: 'postman throws a parcel over his shoulder through the window', keys: [K(R.post, [bx([24.1, 1.8, 4.6], [1.1, 1.9, 2.2])], 'MS', 15, 10, 50, {push: 1.04})]},
   {name: 'hund', why: "the mayor's pitbull has more aura than Kevin", keys: [K(R.hund, [grp(MAYOR, DOG)], 'MS', -22, 5, 48, {push: 1.05})]},
-  {name: 'kevin', why: 'Kevin: minus 3000', keys: [K(R.kevin, [bx([KEV[0] - 0.05, fl(KEV) + 1.5, KEV[2]], [1.0, 1.5, 0.5])], 'MS', 30, 3, 46, {push: 1.05})]},
+  {name: 'kevin', why: 'Kevin walks (minus 3000) - the camera pans along with him', keys: [
+    K(R.kevin, [bx([KEV[0] - 0.9, fl(KEV) + 1.5, KEV[2] - 0.6], [1.3, 1.5, 0.8])], 'MS', 35, 3, 48),
+    K(R.kevin + 0.05, [bx([KEV[0] + 1.0, fl(KEV) + 1.5, KEV[2] + 0.5], [1.3, 1.5, 0.8])], 'MS', 30, 3, 48, {move: 'pan', lead: 0, dur: 2.8, ease: 'lin'})]},
   {name: 'stolper', why: 'trips over his shoelace - falls flat - everybody laughs', keys: [
     K(R.stolper, [who([x0 + 0.6, 0, 6.4])], 'MS', 20, 5, 50), K(R.stolper + 0.05, [bx([TRIP_X + 1.0, 1.25, 6.4], [1.4, 1.3, 0.6])], 'MS', 18, 8, 50, {move: 'dolly', lead: 0, dur: tt - R.stolper + 0.6})]},
   {name: 'folgt', why: 'folgt mir', keys: [K(R.folgt, [who(KEV)], 'MS', -8, 2, 46, {push: 1.06})]},
@@ -61,12 +69,14 @@ export const TAKES: Take[] = [
   {name: 'wettbewerb', why: 'the aura contest: stage, mayor, AURA banner fully in frame', keys: [K(R.wettbewerb, [bx([10.8, 2.75, 13.4], [2.6, 2.75, 1.6])], 'MS', 172, 8, 58, {push: 1.03, arc: 4})]},
   {name: 'edit4', why: 'AURA EDIT 4: the mayor 99,999', keys: EDITK(R.edit4, R.ballon, [11, 0.5, 12.5], 197, 1.95)},
   {name: 'ballon', why: 'a little girl lets go of her balloon - it flies up to the lamp', keys: [K(R.ballon, [bx([19.1, 2.7, 9.0], [0.9, 2.75, 0.8])], 'MS', 30, 2, 50, {push: 1.03})]},
-  {name: 'weg', why: 'everybody looks away - too cool to help', keys: [K(R.weg, [bx([10.6, 1.9, 11.3], [3.0, 1.9, 2.2])], 'MS', 200, 10, 56, {arc: -8})]},
+  {name: 'weg', why: 'everybody TURNS AWAY one after the other - too cool to help (user: at 1:14 nothing happened)', keys: [
+    K(R.weg, [bx([10.6, 1.9, 10.2], [2.7, 1.9, 1.1])], 'MS', 162, 28, 60, {arc: -12, push: 1.04}),
+    K(R.weg + 1.25, [bx([9.4, 1.7, 9.6], [0.9, 1.7, 0.6])], 'MS', 170, 3, 46, {push: 1.06})]},
   {name: 'renn', why: 'Kevin runs and climbs the lamp grip by grip', keys: [
-    K(R.renn, [who([9.6, 0, 10.4])], 'MS', 40, 5, 50), K(R.renn + 0.05, [who([LAMP[0] - 0.4, 0, LAMP[2] + 0.3])], 'MS', 50, 5, 50, {move: 'dolly', lead: 0, dur: 1.1}),
+    K(R.renn, [who([7.2, 0, 9.0])], 'MS', 200, 5, 50), K(R.renn + 0.05, [who([LAMP[0] - 0.4, 0, LAMP[2] + 0.3])], 'MS', 120, 5, 50, {move: 'dolly', lead: 0, dur: 1.1}),
     K(w(183), [bx([LAMP[0] - 0.2, 2.85, LAMP[2] + 0.2], [0.95, 2.9, 0.6])], 'MS', 55, 2, 50, {push: 1.03})]},
   {name: 'brunnen', why: 'he falls into the fountain', keys: [K(R.brunnen, [bx([18.0, 2.0, 10.6], [1.8, 2.1, 1.8])], 'MS', 40, 8, 52)]},
-  {name: 'gibt', why: 'he gives her the balloon, she laughs', keys: [K(R.gibt, [grp(KEND, GEND)], 'MS', 180, 4, 48, {push: 1.05})]},
+  {name: 'gibt', why: 'he gives her the balloon, she laughs', keys: [K(R.gibt, [grp(KEND, GEND)], 'MS', 180, 13, 48, {push: 1.05})]},
   {name: 'unendlich', why: 'his aura: infinite', keys: [K(R.unendlich, [who(KEND)], 'MS', 190, -2, 46, {push: 1.06})]},
   {name: 'edit5', why: 'AURA EDIT 5 (big, phonk): Kevin infinite -> face close-up + sparkle', keys: [ORBIT(R.edit5, head(KEND), 200, 200, -12), K(snapBeat(R.edit5 + 1.25), [who(KEND)], 'MS', 185, -18, 50, {push: 1.06}), K(R.edit5 + 2.0, [face(KEND)], 'MS', 160, -4, 40, {push: 1.12})]},
   {name: 'seitdem', why: 'since then everybody helps everybody', keys: [K(R.seitdem, [bx([2.6, 2.6, 10.4], [2.2, 2.65, 1.6])], 'MS', 12, 6, 54, {arc: 6})]},

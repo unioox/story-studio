@@ -16,7 +16,7 @@ import {MOUTH} from './mouth';
 import {SHOT_REAL as R, WORDS} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {AuraTag, Popsicle, IceBlob, Rollator, Chalkboard, Room, Bulb, Sunglasses, Toothbrush, Sink, Parcel, PaintWall, Fountain, Balloon, Bus, Banner,
-  SportsCar, Puff, Skid, Sparkle, Pitbull, Cobweb, Pigeon, Desk, SigmaJaw, PostCap, PostBag, WallBoard} from './props';
+  SportsCar, Puff, Skid, Sparkle, Pitbull, Cobweb, Pigeon, Desk, SigmaJaw, PostBag, WallBoard, Poster, WallClock, BookShelf, Window3, Toilet, Bathtub, TowelRail, WashMachine, Boxes, Pipes, OldBike, OldSofa, Shelf, Plant2, Rathaus, Plaza} from './props';
 kkStreetPreload(); kkPreload('furniture', ['shelf_B_large_decorated', 'cabinet_medium_decorated', 'lamp_standing']); kkPreload('restaurant', ['crate_buns']);
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'aura/voice.mp3', bed: null};
 export const useSetData = () => useMats();
@@ -67,6 +67,8 @@ export const omaAt = (t: number): {p: V3; ry: number; k: number} => { const k = 
 /** Kevin trips here (time) */
 export const tripT = () => w(114) + 0.15;
 const STREET = ['hook', 'edit0', 'eis', 'plus500', 'edit1', 'baecker', 'oma', 'edit2', 'post', 'hund', 'kevin', 'stolper', 'folgt', 'training', 'wand', 'wettbewerb', 'edit4', 'ballon', 'weg', 'renn', 'brunnen', 'gibt', 'unendlich', 'edit5', 'seitdem', 'oma2', 'bm2', 'nies'];
+/** v4: these shots play on the town-hall PLAZA (road + far side, x 2.5 .. 23.5) */
+export const PLZ = ['wettbewerb', 'edit4', 'ballon', 'weg', 'renn', 'brunnen', 'gibt', 'unendlich', 'edit5'];
 const FAIR = ['wettbewerb', 'edit4', 'ballon', 'weg', 'renn', 'brunnen', 'gibt', 'unendlich', 'edit5', 'seitdem', 'oma2'];
 
 export const SetBefore: React.FC<P> = ({f}) => {
@@ -83,11 +85,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
   if (n === 'hook' || n === 'edit0') {
     const c = n === 'hook' ? carAt(T) : carAt(9), door = sm((t - 1.15) / 0.35);
     X.push(<SportsCar key="car" p={c.p} ry={c.ry} door={door} roll={c.dist / 0.36} />);
+    X.push(<RCar key="gapA" p={[CARP[0] - 5.3, 0, CARP[2]]} ry={0} col="#3fae6a" />, <RCar key="gapB" p={[CARP[0] + 5.2, 0, CARP[2]]} ry={0} col="#f2b632" />);
     const rear = (tt: number): V3[] => { const q = carAt(tt); return [-0.95, 0.95].map((z) => fwd(q.p, q.ry, [-1.4, 0, z])); };
     const sk: V3[][] = [[], []]; const tEnd = n === 'hook' ? Math.min(T, 1.3) : 1.3;
     for (let tt = 0.05; tt <= tEnd + 1e-6; tt += 0.05) { const r = rear(tt); sk[0].push(r[0]); sk[1].push(r[1]); }
     X.push(<Skid key="sk0" pts={sk[0]} />, <Skid key="sk1" pts={sk[1]} />);
-    for (let k = 0; k < 18; k++) { const t0 = 0.02 + k * 0.075, r = rear(t0)[k % 2]; X.push(<Puff key={'pf' + k} p={r} t={n === 'hook' ? T : 1.7} t0={t0} life={1.6} s={1.3} />); }
+    if (n === 'hook') for (let k = 0; k < 18; k++) { const t0 = 0.02 + k * 0.075, r = rear(t0)[k % 2]; X.push(<Puff key={'pf' + k} p={r} t={n === 'hook' ? T : 1.7} t0={t0} life={1.6} s={1.3} />); }
     // the sigma guy: steps out (1.45 .. 2.25), then stands. Edit: adjusts the glasses, smirk, teeth sparkle
     const out = cl((t - 1.45) / 0.8), sp = L3([CARP[0] - 0.05, 0, 8.75], SIG, sm(out));
     if (t > 1.42) {
@@ -95,9 +98,10 @@ export const SetBefore: React.FC<P> = ({f}) => {
       const sc = add({who: 'dad', p: sp, ry: Math.PI + (2 * Math.PI - 1.27 - Math.PI) * sm(out), expr: 'sigma', walk: out < 1 ? sm(out) * 1.7 / 0.5 : 0, stepLen: 0.5, nod: -0.06, look: ed ? 0 : 0.15,
         hands: fix ? {r: {at: [-0.13, 1.83, 0.26]}, k: sm((T - R.edit0 - 0.1) / 0.3) * (1 - sm((T - R.edit0 - 1.3) / 0.3))} : {l: {at: [0.3, 0.95, 0.05]}, r: {at: [-0.3, 0.95, 0.05]}, k: 0.35}});
       shades('sgS', sc); { const [fp, k] = face(sc); X.push(<SigmaJaw key="jawS" p={fp} ry={sc.ry} s={k} />); }
-      if (ed) { const [fp, k] = face(sc), sp1 = cl(1 - Math.abs(T - R.edit0 - 0.2) / 0.18), sp2 = cl(1 - Math.abs(T - R.edit0 - 2.45) / 0.25);
+      if (ed) { const [fp, k] = face(sc), sp1 = cl(1 - Math.abs(T - R.edit0 - 0.2) / 0.18), sp2 = cl(1 - Math.abs(T - R.edit0 - 4.75) / 0.25);
         X.push(<Sparkle key="spG" p={[fp[0] + 0.12 * k, fp[1] + 0.03, fp[2] + 0.03]} s={0.5 * sp1} />, <Sparkle key="spT" p={[fp[0] - Math.cos(sc.ry) * 0.09 * k + Math.sin(sc.ry) * 0.05, fp[1] - 0.07 * k, fp[2] + Math.sin(sc.ry) * 0.09 * k + Math.cos(sc.ry) * 0.05]} s={0.22 * sp2} />); }
-      if (!(ed && T > R.edit0 + 2.0)) tag('sig', sp, '50.000', n === 'hook' ? 1.7 : -1, ed);
+      { const cnt = ed ? Math.min(50000, Math.round(42000 + 8000 * sm((T - R.edit0) / 5.1))) : 42000, txt = cnt.toLocaleString('de-DE');
+        if (!(ed && ((T > R.edit0 + 0.9 && T < R.edit0 + 1.75) || (T > R.edit0 + 2.6 && T < R.edit0 + 3.45) || (T > R.edit0 + 4.3 && T < R.edit0 + 5.15)))) tag('sig', sp, ed ? txt : '42.000', n === 'hook' ? 1.7 : -1, ed); }
     }
     // people with scores doing different things (background of the hook)
     const jx = -12 + 4.2 * T;
@@ -151,7 +155,17 @@ export const SetBefore: React.FC<P> = ({f}) => {
     X.push(<Room key="class" p={CLASS} w={10} d={9} h={3.6} wall="#efe4c4" floor="#b98a5a" open={[1, 3]} />);
     X.push(<pointLight key="cl1" position={[CLASS[0] - 1.5, CLASS[1] + 3.2, CLASS[2]]} intensity={16} distance={12} decay={1.2} color="#fff4e0" />, <pointLight key="cl2" position={[CLASS[0] + 1.5, CLASS[1] + 3.2, CLASS[2] - 2.5]} intensity={14} distance={12} decay={1.2} color="#fff4e0" />);
     X.push(<WallBoard key="board" p={[CLASS[0] - 0.6, CLASS[1] + 1.75, CLASS[2] - 4.43]} />);
-    for (const x of [-4.95]) X.push(<mesh key={'win' + x} position={[CLASS[0] + x, CLASS[1] + 2.0, CLASS[2] - 0.5]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[2.4, 1.3]} /><meshStandardMaterial color="#bfe4ff" emissive="#bfe4ff" emissiveIntensity={0.6} /></mesh>);
+    // v4 (user: Plakate, Fenster mit Details, Wand hinter den Kindern): window with frame/sill/curtains, posters, clock, bookshelf;
+    // the back wall (+z, behind the kids) is ONE-SIDED (faces into the room) so the camera behind it still sees through it
+    const C = (x: number, y: number, z: number): V3 => [CLASS[0] + x, CLASS[1] + y, CLASS[2] + z];
+    X.push(<Window3 key="win" p={C(-4.88, 1.95, -0.5)} ry={Math.PI / 2} w={2.4} h={1.3} />,
+      <Poster key="pmap" p={C(-4.89, 2.0, -3.1)} ry={Math.PI / 2} kind="map" w={1.1} h={0.8} />, <Poster key="ppl" p={C(-4.89, 2.35, 2.6)} ry={Math.PI / 2} kind="planets" w={1.0} h={0.7} />,
+      <BookShelf key="bsh" p={C(-4.7, 0, 3.4)} ry={Math.PI / 2} w={1.6} />, <WallClock key="clk" p={C(3.4, 2.85, -4.42)} />, <Poster key="prl" p={C(3.4, 1.7, -4.43)} kind="rules" w={1.1} h={0.8} />,
+      <mesh key="backwall" position={C(0, 1.8, 4.45)} rotation={[0, Math.PI, 0]}><planeGeometry args={[10, 3.6]} /><meshStandardMaterial color="#e8dcbc" roughness={0.9} /></mesh>,
+      <mesh key="backskirt" position={C(0, 0.1, 4.44)} rotation={[0, Math.PI, 0]}><planeGeometry args={[10, 0.2]} /><meshStandardMaterial color="#8a6a48" /></mesh>,
+      <Poster key="pabc" p={C(-2.6, 2.1, 4.43)} ry={Math.PI} kind="abc" w={1.4} h={0.95} />, <Poster key="pmath" p={C(0.2, 2.1, 4.43)} ry={Math.PI} kind="math" w={1.1} h={0.8} />,
+      ...[0, 1, 2, 3].map((i) => <mesh key={'draw' + i} position={C(2.2 + (i % 2) * 0.75, 1.75 + Math.floor(i / 2) * 0.6, 4.43)} rotation={[0, Math.PI, (i - 1.5) * 0.06]}><planeGeometry args={[0.6, 0.45]} /><meshStandardMaterial color={['#ffe08a', '#bfe4ff', '#ffc0d8', '#c8f0b0'][i]} /></mesh>),
+      <mesh key="coatrail" position={C(-2.6, 1.35, 4.42)} rotation={[0, Math.PI, 0]}><planeGeometry args={[2.0, 0.08]} /><meshStandardMaterial color="#8a6a48" /></mesh>);
     add({who: 'icecream', p: TEACH, ry: 0, expr: t > w(52) - 0.1 ? 'grin' : 'neutral', talk: t < w(52) - 0.1 ? talk(T) : 0, hands: t < w(52) - 0.1 ? {r: {at: [-0.45, 1.5, 0.15]}, k: 1, kr: 1, kl: 0} : undefined}, 0);
     const kids: [RobloxP['who'], number, number][] = [['leo', -1.8, -0.8], ['nina', 0, -0.8], ['kid', 1.8, -0.8], ['maya', -1.8, 1.2], ['sam', 0, 1.2], ['kevin', 1.8, 1.2]];
     kids.forEach(([who, dx, dz], i) => { const p: V3 = [CLASS[0] + dx, CLASS[1], CLASS[2] + dz], shh = sitHeight(who) - 0.04;
@@ -164,6 +178,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const dp: V3 = [BASE[0], BASE[1], BASE[2] - 0.6];
     X.push(<Room key="cellar" p={BASE} w={7} d={6} h={3.0} wall="#6a6a72" floor="#4a4a52" open={[1]} />, <Bulb key="bulb" p={[BASE[0], BASE[1] + 2.5, BASE[2] - 0.2]} i={9} />);
     X.push(<KK key="sh1" pack="furniture" name="shelf_B_large_decorated" p={[BASE[0] - 2.4, BASE[1], BASE[2] - 2.6]} />, <KK key="sh2" pack="furniture" name="cabinet_medium_decorated" p={[BASE[0] + 2.2, BASE[1], BASE[2] - 2.5]} />);
+    // v4 (user: "im Keller kann mehr sein, alte Moebel"): old sofa, boxes, washing machine, old bike, pipes, rolled carpet
+    const Bp = (x: number, y: number, z: number): V3 => [BASE[0] + x, BASE[1] + y, BASE[2] + z];
+    X.push(<OldSofa key="sofa" p={Bp(-2.6, 0, 0.2)} ry={Math.PI / 2} />, <Boxes key="boxes" p={Bp(0.9, 0, -2.4)} />, <WashMachine key="wm" p={Bp(3.05, 0, -0.6)} ry={-Math.PI / 2} />,
+      <OldBike key="bike" p={Bp(3.0, 0, 1.2)} ry={Math.PI / 2 + 0.1} />, <Pipes key="pipes" p={Bp(0, 2.65, -2.8)} len={6.8} />,
+      <mesh key="rug" position={Bp(-1.0, 0.03, 0.8)} scale={[1.6, 0.02, 1.0]}><cylinderGeometry args={[1, 1, 1, 24]} /><meshStandardMaterial color="#8a3a2a" roughness={1} /></mesh>,
+      <mesh key="rolled" position={Bp(-1.4, 0.15, -2.6)} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.15, 0.15, 1.6, 12]} /><meshStandardMaterial color="#6a5a8a" roughness={1} /></mesh>);
     const dc = add({who: 'sam', p: dp, ry: 0, expr: n === 'edit3' ? 'sigma' : 'neutral', hands: {l: {at: [-0.14, 0.95, 0.26]}, r: {at: [0.14, 0.98, 0.27]}, k: 1}, nod: -0.08}, 0); shades('sgd', dc);
     tag('d', dp, '+1.000', w(66), n === 'edit3');
   }
@@ -174,6 +194,10 @@ export const SetBefore: React.FC<P> = ({f}) => {
     // back wall with the mirror hole (x B0 +- 0.35, y 1.11 .. 1.99)
     const wl = (k: string, x0: number, x1: number, y0: number, y1: number) => X.push(<mesh key={k} position={[(x0 + x1) / 2, Y + (y0 + y1) / 2, MIRZ - 0.05]} receiveShadow><boxGeometry args={[x1 - x0, y1 - y0, 0.1]} /><meshStandardMaterial color="#dfe9ef" roughness={0.5} /></mesh>);
     wl('w0a', B0 - 2.5, B0 - 0.35, 0, H); wl('w0b', B0 + 0.35, B0 + 2.5, 0, H); wl('w0c', B0 - 0.35, B0 + 0.35, 0, 1.11); wl('w0d', B0 - 0.35, B0 + 0.35, 1.99, H);
+    // v4 (user: "im Bad auch mehr Details"): bathtub with foam + duck + shower curtain, toilet, towels, bottle shelf, plant, bath mat
+    X.push(<Bathtub key="tub" p={[B0 + 2.0, Y, -0.55]} ry={-Math.PI / 2} />, <Toilet key="wc" p={[B0 - 1.7, Y, MIRZ + 0.35]} />, <TowelRail key="towel" p={[B0 - 2.42, Y + 1.35, 0.2]} ry={Math.PI / 2} />,
+      <Shelf key="shelf" p={[B0 + 0.85, Y + 1.25, MIRZ + 0.12]} />, <Plant2 key="plant" p={[B0 - 2.1, Y, 1.4]} />,
+      <mesh key="mat" position={[SISTER[0], Y + 0.015, SISTER[2] + 0.1]}><boxGeometry args={[0.9, 0.02, 0.6]} /><meshStandardMaterial color="#7ec8f0" roughness={1} /></mesh>);
     X.push(<Room key="twinroom" p={[B0, Y, MIRZ - 1.2]} w={3} d={2.3} h={H} wall="#f2f4f6" floor="#9fc8e6" tiles open={[1]} />);
     X.push(<pointLight key="bl1" position={[B0, Y + 2.8, 0.4]} intensity={16} distance={10} decay={1.3} color="#fff6e8" />, <pointLight key="bl2" position={[B0, Y + 2.6, MIRZ - 1.3]} intensity={6} distance={4} decay={1.3} color="#fff6e8" />);
     const nodK = Math.max(0, Math.sin((t - w(70)) * 7)) * (t > w(70) && t < w(75) + 0.6 ? 1 : 0), brush = t < w(70) ? 0.02 * Math.sin(t * 20) : 0;
@@ -186,17 +210,19 @@ export const SetBefore: React.FC<P> = ({f}) => {
   // ================================================================ postman throws a parcel over his shoulder through the open window
   if (n === 'post') {
     const t0 = w(80) + 0.2, ry = 0;
-    const pc = add({who: 'sam', p: POST, ry, expr: 'grin', look: 0.2, hands: t < t0 + 0.2 ? {r: {at: L3([-0.2, 1.0, 0.35], [-0.15, 1.8, -0.1], sm((t - t0 + 0.4) / 0.4))}, k: 1} : undefined});
+    const pc = add({who: 'postman', p: POST, ry, expr: 'grin', look: 0.2, hands: t < t0 + 0.2 ? {r: {at: L3([-0.2, 1.0, 0.35], [-0.15, 1.8, -0.1], sm((t - t0 + 0.4) / 0.4))}, k: 1} : undefined});
     const q = fly(t, t0, hand({...pc, hands: {r: {at: [-0.15, 1.8, -0.1]}, k: 1}}), WIN, 1.6, 0.9);
     if (!q) { const h2 = hand(pc); X.push(<Parcel key="pc0" p={[h2[0], h2[1] + 0.05, h2[2]]} />); } else if (t < t0 + 0.92) X.push(<Parcel key="pc" p={q} r={[t * 4, t * 2, 0]} />);
-    { const hd = robloxPoint(pc, 'head'), ch = robloxPoint(pc, 'chest'); X.push(<PostCap key="pcap" p={[hd[0], hd[1] + 0.2, hd[2]]} ry={pc.ry} />, <PostBag key="pbag" p={[ch[0] + 0.32, ch[1] - 0.45, ch[2] + 0.05]} ry={pc.ry} />); }
+    { const hd = robloxPoint(pc, 'head'), ch = robloxPoint(pc, 'chest'); void hd; X.push(<PostBag key="pbag" p={[ch[0] + 0.32, ch[1] - 0.45, ch[2] + 0.05]} ry={pc.ry} />); }
     tag('p', POST, '+2.000', w(90));
   }
   // ================================================================ even the mayor's dog (a pitbull) has more aura than me / Kevin / the trip
   if (n === 'hund') { add({who: 'mayor', p: MAYOR, ry: -0.25, expr: 'grin', hands: {l: {at: [0.25, 0.95, 0.3]}, k: 1, kl: 1, kr: 0}}); X.push(<Pitbull key="dog" p={[DOG[0], gy(DOG[0], DOG[2]), DOG[2]]} ry={0.15} t={t} s={1.45} />);
     tag('dog', [DOG[0], 0, DOG[2]], '+5.000', -1, false, -0.55); tag('may', MAYOR, '99.999'); }
-  if (n === 'kevin') { const d = 0.55 * Math.min(1.2, Math.max(0, t - R.kevin));
-    const kp: V3 = [KEV[0] - 0.7 + d, 0, KEV[2]]; add({who: 'kevin', p: kp, ry: Math.PI / 2 - 0.9, walk: d / 0.5, stepLen: 0.5, expr: 'smile', talk: talk(T)}); tag('kev', kp, '-3.000', w(107)); }
+  if (n === 'kevin') {   // v4 (user: "die Geh-Animation besser"): a real walk the whole shot, steady 1.05 m/s, feet locked to the stride, slight bounce + arm swing
+    const dir = Math.PI / 2 - 0.55, d = 1.05 * Math.max(0, t - R.kevin), x0: V3 = [KEV[0] - Math.sin(dir) * 1.5, 0, KEV[2] - Math.cos(dir) * 1.5];
+    const kp: V3 = [x0[0] + Math.sin(dir) * d, 0, x0[2] + Math.cos(dir) * d];
+    add({who: 'kevin', p: kp, ry: dir, walk: d / 0.55, stepLen: 0.55, stride: 1, expr: 'smile', talk: talk(T), look: -0.35, nod: 0.03 * Math.abs(Math.sin(d / 0.55 * Math.PI))}); tag('kev', kp, '-3.000', w(107)); }
   if (n === 'stolper') {   // tripping over his own shoelace in front of the school - real fall (no more walking once he is down)
     const tt = tripT(), v = 1.25, x0 = TRIP_X - v * (tt - R.stolper), xw = x0 + v * (Math.min(t, tt) - R.stolper), k = sm((t - tt) / 0.75), slide = 0.35 * sm((t - tt) / 0.9);
     const x = xw + slide, fl = gy(x, 6.4), lie = k * (Math.PI / 2 - 0.08);
@@ -226,7 +252,8 @@ export const SetBefore: React.FC<P> = ({f}) => {
     tag('mayor', [STAGE[0], 0.5, STAGE[2]], '99.999', n === 'wettbewerb' ? w(163) : -1, n === 'edit4');
     const away = ['weg', 'renn'].includes(n);
     ([['leo', [8.0, 0, 10.0], 0.5], ['nina', [9.4, 0, 9.6], 0.2], ['sam', [13.4, 0, 9.8], -0.5], ['icecream', [7.2, 0, 11.6], 1.1], ['mrsgreen', [12.2, 0, 10.2], -0.3], ['dad', [10.6, 0, 9.4], 0.05]] as [RobloxP['who'], V3, number][]).forEach(([who, p, ry], i) =>
-      add({who, p, ry, expr: n === 'gibt' || n === 'unendlich' || n === 'edit5' ? 'wow' : away ? 'neutral' : 'smile', look: away ? (i % 2 ? 1.3 : -1.3) : 0}));
+      add({who, p, ry: ry + (away ? (i % 2 ? 1 : -1) * 2.4 * sm((T - R.weg - 0.15 - i * 0.12) / 0.45) : 0), expr: n === 'gibt' || n === 'unendlich' || n === 'edit5' ? 'wow' : away ? 'sigma' : 'smile',
+        look: away ? (i % 2 ? 0.5 : -0.5) * sm((T - R.weg - i * 0.12) / 0.3) : 0, nod: away ? -0.12 * sm((T - R.weg - 0.4 - i * 0.12) / 0.3) : 0}));
     // the girl + her balloon
     const relT = w(172) - 0.1, rise = Math.max(0, t - relT), grab = w(187);
     const after = ['gibt', 'unendlich', 'edit5'].includes(n), have = t > grab && !after;
@@ -236,11 +263,11 @@ export const SetBefore: React.FC<P> = ({f}) => {
     if (after) X.push(<Balloon key="bal3" p={[gh[0], gh[1] + 1.36, gh[2]]} t={T} />);
     // Kevin: run - up the lamp grip by grip - grab - fall into the fountain - give it back
     if (['renn', 'brunnen', 'gibt', 'unendlich', 'edit5'].includes(n)) {
-      let kp: V3 = [9, 0, 10], ry = 0.8, pose: Partial<RobloxP> = {}, floor = 0, kbal = false;
+      let kp: V3 = [7.2, 0, 9.0], ry = 0.8, pose: Partial<RobloxP> = {}, floor = 0, kbal = false;
       const tr = R.renn, run = cl((t - tr) / 1.1), climb = cl((t - w(183) - 0.05) / 1.35), fall = cl((t - w(188)) / 0.55);
       const pole: [number, number] = [LAMP[0], LAMP[2]], off: [number, number] = [-0.22, 0.18];   // Kevin's centre relative to the pole
       if (n === 'renn') {
-        if (climb <= 0) { kp = L3([9, 0, 10.6], [pole[0] + off[0], 0, pole[1] + off[1]], sm(run)); ry = 1.75; pose = {walk: run * 9, stepLen: 1.0, run: 1, expr: 'angry'}; floor = gy(kp[0], kp[2]); }
+        if (climb <= 0) { kp = L3([7.2, 0, 9.0], [pole[0] + off[0], 0, pole[1] + off[1]], sm(run)); ry = 1.65; pose = {walk: run * 9, stepLen: 1.0, run: 1, expr: 'angry'}; floor = gy(kp[0], kp[2]); }
         else { const N = 4, u = climb * N, i = Math.min(N - 1, Math.floor(u)), fr = u - i, pull = sm(fr / 0.75), y = 0.12 + 0.75 * (i + pull);
           kp = [pole[0] + off[0], y, pole[1] + off[1]]; ry = Math.atan2(-off[0], -off[1]); floor = 0;
           // one hand grips (fixed on the pole) while the body pulls up, the other reaches to the next grip - they swap every pull
@@ -294,8 +321,10 @@ export const SetBefore: React.FC<P> = ({f}) => {
     tag('kevN', KEV, T > w(233) ? '-∞' : '∞', T > w(233) ? w(233) : -1, true); tag('sigN', SNEEZE, '50.000'); }
 
   return (<>
-    {street && <><Suburb night={false} /><SkyDome /><Woods /><Hills /><Clouds /><StreetDetails clear={[[-16, 27]]} />
-      {!['hook', 'edit0'].includes(n) && <RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />}{carParked && <SportsCar p={CARP} ry={0} />}
+    {street && <>{PLZ.includes(n) ? <><Suburb night={false} skip={[13, 14]} clear={[2.5, 23.5]} /><Rathaus x={11} z={21.2} t={T} />
+      <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 13.2, 16.2], [20.6, 23.2, 11.8, 16.2]]} benches={[[5.2, 11.6, Math.PI / 2], [21.8, 10.4, -Math.PI / 2], [4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]}
+        lamps={[[3.4, 10.0], [23.0, 10.2], [6.2, 16.1], [15.4, 16.1]]} trees={[[4.8, 14.7]]} /></> : <Suburb night={false} />}<SkyDome /><Woods /><Hills /><Clouds /><StreetDetails clear={[[-16, 27]]} />
+      {!['hook', 'edit0', 'oma', 'edit2'].includes(n) && <RCar p={[-14.5, 0, 9.45]} ry={Math.PI} col="#2f6fc0" />}{carParked && <><SportsCar p={CARP} ry={0} /><RCar p={[CARP[0] - 5.3, 0, CARP[2]]} ry={0} col="#3fae6a" /><RCar p={[CARP[0] + 5.2, 0, CARP[2]]} ry={0} col="#f2b632" /></>}
       {!FAIR.includes(n) && !['hook', 'edit0', 'post'].includes(n) && <><RCar p={[-40 + 9 * (T % 9), 0, 11.1]} ry={0} col="#f2b632" /><RCar p={[30 - 8 * (T % 8), 0, 13.6]} ry={Math.PI} col="#3fae6a" /></>}</>}
     {ppl.map((c, i) => <Roblox key={'p' + i + c.who} c={c} />)}
     {X}
