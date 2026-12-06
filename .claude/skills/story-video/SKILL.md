@@ -26,7 +26,7 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 ## ★ SO WIRD JETZT GEBAUT (seit Dez 2026) – Kit + PC-Render
 - Szenen-Programm = „animated-shorts-kit“ (Remotion + three.js) in `/home/user/ask-kit/code` (lokales git). Fremder Code: NIE ins öffentliche Repo, nur als `kit.zip` (Ordner `kit/`, ohne node_modules) per Datei an den Nutzer → Ordner NEU im Studio.
 - Ein Video = `src/videos/NN_name/` (timeline.ts, takes.ts, set.tsx, look.ts, solids.ts, stage.ts, mouth.ts, props.tsx …) + Stimme `public/<dir>/voice.mp3`. Vorlage: `06_schlafen`, `07_essen`.
-- Studio-Ordner im Repo `vX/`: `story/` (Kopie von src/videos/NN), `voice.mp3`, `remotion.json` {video, voice, fps}, `jobs.txt` = `KIT <Bilder> 0` (Bilder = ceil(VOICE_END*30)), `video.json`, `timing.json`, `vorschau.jpg`. Ohne jobs.txt ist das Video im Studio unsichtbar.
+- Studio-Ordner im Repo `System/vX/` (seit 2026-12-06 liegt ALLES ausser `Story Studio.bat` + README im Ordner `System/`; auf dem PC bleiben oben nur Story Studio.bat, FERTIG, System): `story/` (Kopie von src/videos/NN), `voice.mp3`, `remotion.json` {video, voice, fps}, `jobs.txt` = `KIT <Bilder> 0` (Bilder = ceil(VOICE_END*30)), `video.json`, `timing.json`, `vorschau.jpg`. Ohne jobs.txt ist das Video im Studio unsichtbar.
 - **Gerendert wird auf dem PC des Nutzers** (ca. 5 Min für 35 s, ~12 Min für 90 s). Hier in der Cloud nur wenige Test-Standbilder (2–3 Min pro Bild!): `VIDEO=.. CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node src/engine/tools/stills_local.mjs $PWD src/index.ts Video <out> <frames>`.
 - Ablauf: Story → Stimme → Szenen → Gates (`npx tsx … src/engine/check/gates.ts`) → 1 Testbild pro Szene ansehen → ins Studio pushen → Nutzer rendert und schickt das Video → ich prüfe Bilder per ffmpeg und korrigiere.
 - Kit liegt im PRIVATEN Repo `unioox/story-kit` (Klon /home/user/story-kit). Nach jeder Engine-Änderung: `bash /home/user/ask-kit/tools/push_kit.sh "Text"` → das Studio holt es bei „Neue Videos holen“ selbst (Schlüssel einmalig im Studio, Datei kit_schluessel.txt nur auf dem PC). Keine kit.zip mehr nötig. Story-Änderungen weiter über vX/story im öffentlichen Repo.
@@ -167,7 +167,7 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 
 ## Ablauf & Technik
 - Repo `unioox/story-studio` (ÖFFENTLICH: keine privaten Daten, keine Keys, kein Chatverlauf).
-- Neues Video = Ordner `vX/` (script.json, video.json, voice.mp3, timing.json, jobs.txt, shots.json, ftl.json `{}`, vorschau.jpg) + Szenen in stories.py, Texturen per gen_tex_X.py.
+- Neues Video = Ordner `System/vX/` (script.json, video.json, voice.mp3, timing.json, jobs.txt, shots.json, ftl.json `{}`, vorschau.jpg) + Szenen in stories.py, Texturen per gen_tex_X.py.
 - Standbilder lokal: `KEVIN=a MOOD=sunny SHOT=.. SAMPLES=16 PCT=40 blender -b -P stories.py`. Einstellungs-Test: `CAMV=n NFR=1 ... -P anim.py`.
 - Nach Änderungen: commit + push → Story Studio auf dem PC holt es automatisch (nur wenn es nicht rendert; neue Studio-Version erst nach Neustart).
 - Rendern macht der Nutzer im Story Studio (⚡ Eevee empfohlen). Studio baut MP4 selbst und speichert in Google Drive (`G:\Mój dysk\Studio Tik`).
