@@ -176,3 +176,9 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 ## Posten
 - Nutzer postet selbst (Handy, Frankfurter Proxy). Beste Zeit 17:30–19:00. KI-Kennzeichnung an.
 - Musik: Videos OHNE eigene Musik rendern. Nutzer legt in TikTok „Numbers – TEMPOREX“ drüber (Originalton 100 %, Musik 20–30 %). Geschützte Songs nie selbst einbauen.
+
+## Flat-Look + Kamera-Stil (2026-12-06, vom Nutzer gewünscht, nach seinen Vorbild-Videos)
+- Look: in `look.ts` der Story `export const CUBE = true` (eckige Köpfe, kräftige Körper) + TOD `'rbxflat'` (scharf, keine Unschärfe, knallige Farben) + `<Suburb flat />` (einfarbige Flächen, blauer Himmel).
+- Kamera: Bausteine in `engine/camera/flatcam.ts` (WALKTALK, FRONT, PUNCH, FROG, AERIAL, WIDE, OTS, cutTimes). Regel: alle ~1,5 s ein Schnitt, Laufen-und-Reden als Standard, frontal + mittig, Ruck-Zoom auf Schlüsselwörter.
+- Bewegung: Figuren nie steif (Engine-Idle), Hintergrund belebt (Fußgänger, Autos), WUMMS (Hüpfer + Kamera-Kick) auf Schlüsselwörter (Beispiel: src/videos/99_flat POPS).
+- Aura (vO) ist schon hochgeladen -> nicht mehr umbauen. Neue Videos direkt so bauen.
