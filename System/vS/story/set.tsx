@@ -15,6 +15,7 @@ import {MOUTH} from './mouth';
 import {SHOT_REAL as R, WORDS} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {CityLife, reactors} from '../../engine/kits/suburb/life';
+import {DZ, fz, townFloor} from '../../engine/kits/suburb/layout';
 import {Pop, Dizzy, Hearts, headTop} from '../../engine/fx/fx';
 import {Puff, Sparkle, Banner, Rathaus, Plaza, Chalkboard, Fountain, Rollator, Bakery, Bubble, Megaphone, Glass, Bottle, Onion, DoughBowl, Bar, Lectern, Satellite, Space, NightSky, Fireworks} from './props';
 
@@ -28,7 +29,9 @@ const sm = (x: number) => { x = cl(x); return x * x * (3 - 2 * x); };
 const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const talk = (t: number) => (MOUTH[Math.round(t * 30)] ?? 0) * (0.75 + 0.25 * Math.sin(t * 31));
 const hsh = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-export const gy = (x: number, z: number) => { if (z <= 4.27 || z >= 20.73) return 0.08; if ((z > 4.27 && z < 8.23) || (z > 16.77 && z < 20.73)) return 0.12; return 0; };
+export const gy = (x: number, z: number) => { void x; return townFloor(z); };   // WIDE town aware
+/** the plaza scenes are built in the old plaza coordinates and moved back DZ as a whole (WIDE town: the plaza got 7 m deeper in front) */
+export const PZ = DZ;
 export const w = (i: number) => WORDS[i][1];
 
 /** THE HICKS SYSTEM: position after the hiccups ts. 1 = 1 m hop and back, 2 = up onto `roof`, 3+ = gone into the sky */
@@ -45,8 +48,8 @@ const AIR = (a: number): Partial<RobloxP> => a > 0 ? {arms: {flex: 2.7, abd: 0.5
 
 // ---------------------------------------------------------------- places + beats
 export const NB: V3 = [2.0, 0, 6.2];
-export const FLY: V3 = [9.0, 0, 18.8];                                  // hook: on the very first "Hicks." this man rockets out of the street (seen from the aerial)                                    // hook neighbour (sam)
-export const RG: V3[] = [[-3.2, 0, 6.0], [-1.0, 0, 6.0], [1.2, 0, 6.0]];  // the rule trio (leo / nina / dad) in front of house -0N
+export const FLY: V3 = [9.0, 0, fz(18.8)];                                  // hook: on the very first "Hicks." this man rockets out of the street (seen from the aerial)                                    // hook neighbour (sam)
+export const RG: V3[] = [[-2.3, 0, 9.4], [-1.0, 0, 9.4], [0.3, 0, 9.4]];  // the rule trio (leo / nina / dad) in front of house -0N
 export const ROOF0: V3 = [-0.6, 7.9, -4.8];                              // a roof ridge of house -0N (the "aufs Dach" landing)
 export const LECT: V3 = [11, 0, 16.6], MAYOR: V3 = [11, 0, 17.2], RROOF: V3 = [11, 9.52, 22.0];   // plaza lectern / mayor / town-hall roof edge
 export const SHOP: V3 = [12.6, 0, 3.6], BAKER: V3 = [12.2, 0, 4.9];
@@ -71,26 +74,27 @@ export const SetBefore: React.FC<P> = ({f, cam}) => {
   const T = f / 30, t = T, n = shotAt(f).name;
   const ppl: PP[] = [], X: React.ReactNode[] = [];
   const add = (c: PP, floor?: number): PP => { const o = {blink: true, t, ...c, p: [c.p[0], c.p[1] + (floor ?? gy(c.p[0], c.p[2])), c.p[2]] as V3}; ppl.push(o); return o; };
-  const bub = (k: string, p: V3, t0: number, text = 'HICKS!', s = 1, col?: string) => X.push(<Bubble key={k} p={p} text={text} t={t} t0={t0} s={s} col={col} />);
+  const bub = (k: string, p: V3, t0: number, text = '!', s = 1, col?: string) => X.push(<Bubble key={k} p={p} text={text} t={t} t0={t0} s={s} col={col} />);
   const hb = (k: string, ts: number[], p: V3, h = 2.2) => ts.forEach((x, i) => bub(k + i, [p[0] + 0.5, p[1] + h, p[2]], x));
   const dust = (k: string, p: V3, t0: number, s = 1) => { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; X.push(<Puff key={k + i} p={[p[0] + Math.cos(a) * 0.6 * s, p[1] + 0.12, p[2] + Math.sin(a) * 0.6 * s]} t={t} t0={t0} life={0.7} s={0.45 * s} col="#ffffff" />); } };
-  const walkers = (zs = [18.6, 19.2]) => ([['nina', 0, 1.0, -14], ['mom', 1, -0.9, 8], ['leo', 0, 1.1, -30], ['kid', 1, -1.0, 20], ['dad', 0, 0.9, -40]] as [Who, number, number, number][])
+  const walkers = (zs = [fz(18.6), fz(19.2)]) => ([['nina', 0, 1.0, -14], ['mom', 1, -0.9, 8], ['leo', 0, 1.1, -30], ['kid', 1, -1.0, 20], ['dad', 0, 0.9, -40]] as [Who, number, number, number][])
     .forEach(([who, li, v, x0], i) => { const z = zs[li % zs.length], x = -50 + ((((x0 + v * T) + 50) % 100) + 100) % 100;
       add({who, p: [x, 0, z], ry: v > 0 ? Math.PI / 2 : -Math.PI / 2, walk: Math.abs(v) * T / 0.5 + i, stepLen: 0.5, stride: 1, expr: 'smile'}); });
   /** background life: neighbours who hiccup-hop now and then (with bubbles) */
-  const hoppers = (spots: V3[]) => spots.forEach((s, i) => { const per = 2.4 + i * 0.7, ph = (T + i * 0.9) % per, ts = ph < 0.6 ? [T - ph] : [], q = hic(T, ts, s);
-    add({who: (['kid', 'maya', 'sam', 'mom', 'leo'] as Who[])[i % 5], p: q.p, ry: Math.PI / 2 * (i % 2 ? 1 : -1) * 0.4 + 0.2, expr: q.air ? 'wow' : 'smile', ...AIR(q.air * 0.6)} as PP); if (ts.length) bub('hp' + i, [s[0] + 0.5, s[1] + 2.4, s[2]], ts[0], 'HICKS!', 0.8); });
-  const cars = () => X.push(<RCar key="c1" p={[-60 + 9 * (T % 14), 0, 11.1]} ry={0} col="#f2b632" />, <RCar key="c2" p={[60 - 8 * (T % 15), 0, 13.6]} ry={Math.PI} col="#3fae6a" />);
+  const hoppers = (spots0: V3[]) => spots0.map((s): V3 => [s[0], s[1], fz(s[2])]).forEach((s, i) => { const per = 2.4 + i * 0.7, ph = (T + i * 0.9) % per, ts = ph < 0.6 ? [T - ph] : [], q = hic(T, ts, s);
+    add({who: (['kid', 'maya', 'sam', 'mom', 'leo'] as Who[])[i % 5], p: q.p, ry: Math.PI / 2 * (i % 2 ? 1 : -1) * 0.4 + 0.2, expr: q.air ? 'wow' : 'smile', ...AIR(q.air * 0.6)} as PP); if (ts.length) bub('hp' + i, [s[0] + 0.5, s[1] + 2.4, s[2]], ts[0], '!', 0.8); });
+  const cars = () => undefined;   // 2026-12-07: CityLife drives the traffic (it keeps the corridor in front of the low camera free)
+  const cars0 = () => X.push(<RCar key="c1" p={[-60 + 9 * (T % 14), 0, 11.1]} ry={0} col="#f2b632" />, <RCar key="c2" p={[60 - 8 * (T % 15), 0, 13.6]} ry={Math.PI} col="#3fae6a" />);
   const night = NIGHT.includes(n);
 
   // ===================================================== HOOK: "Hicks." at 0.0 s - the neighbour hops 1 m with his Sekt glass
   if (n === 'hook') {
-    const q = hic(t, [T_NB], NB); add({who: 'sam', p: q.p, ry: 0, expr: q.air ? 'scared' : 'grin', hands: {r: {at: [-0.15, 1.15, 0.4]}, k: 1, kr: 1, kl: 0}, talk: 0}, gy(NB[0], NB[2]) + q.p[1]);
-    X.push(<Glass key="g" p={[NB[0] - 0.25, gy(NB[0], NB[2]) + q.p[1] + 1.12, NB[2] + 0.42]} s={1.3} fill={0.6} />); hb('hb', [T_NB], q.p.map((v, i) => i === 1 ? v + gy(NB[0], NB[2]) : v) as V3);
+    const q = hic(t, [T_NB], NB); add({who: 'sam', p: q.p, ry: -Math.PI / 2, expr: q.air ? 'scared' : 'grin', hands: {r: {at: [-0.15, 1.15, 0.4]}, k: 1, kr: 1, kl: 0}, talk: 0}, gy(NB[0], NB[2]) + q.p[1]);
+    X.push(<Glass key="g" p={[NB[0] - 0.42, gy(NB[0], NB[2]) + q.p[1] + 1.12, NB[2] - 0.15]} s={1.3} fill={0.6} />); hb('hb', [T_NB], q.p.map((v, i) => i === 1 ? v + gy(NB[0], NB[2]) : v) as V3);
     if (t > T_NB + 0.5) dust('d', NB, T_NB + 0.5);
-    add({who: 'kid', p: [3.6, 0, 6.9], ry: -0.6, expr: 'laugh', hands: {r: {at: [-0.2, 1.4, 0.55]}, k: 1, kr: 1, kl: 0}});
-    add({who: 'mom', p: [0.4, 0, 6.8], ry: 0.5, expr: 'wow', look: 0.3});
-    const fq = hic(t, T_FLY, FLY); add({who: 'dad', p: fq.p, ry: -0.4, expr: 'scared', ...AIR(1)} as PP, gy(FLY[0], FLY[2]) + fq.p[1]); bub('fly', [FLY[0] + 0.6, 2.6, FLY[2]], T_FLY[0], 'HICKS!', 1.6);
+    add({who: 'kid', p: [4.6, 0, 5.3], ry: -1.4, expr: 'laugh', hands: {r: {at: [-0.2, 1.4, 0.55]}, k: 1, kr: 1, kl: 0}});
+    add({who: 'mom', p: [4.4, 0, 7.2], ry: -1.8, expr: 'wow', look: 0.3});
+    const fq = hic(t, T_FLY, FLY); add({who: 'dad', p: fq.p, ry: -0.4, expr: 'scared', ...AIR(1)} as PP, gy(FLY[0], FLY[2]) + fq.p[1]); bub('fly', [FLY[0] + 0.6, 2.6, FLY[2]], T_FLY[0], '!', 1.6);
     for (let i = 0; i < 7; i++) { const x = -6 + i * 4.5 + Math.sin(t * 0.4 + i), y = 3.5 + (i * 2.3) % 5 + 0.4 * Math.sin(t + i) + t * 0.6, z = 8.5 + (i % 3) * 3.5;   // people who hiccuped earlier float over the street
       add({who: (['maya', 'leo', 'nina', 'sam', 'mom', 'kid', 'ollie'] as Who[])[i], p: [x, y, z], ry: i * 0.9 + t * 0.3, expr: i % 2 ? 'scared' : 'laugh', ...AIR(1), lean: 0.3 * Math.sin(t + i)} as PP, 0); }
     hoppers([[-4.0, 0, 18.8], [7.5, 0, 4.9], [-9, 0, 5.0], [15, 0, 19.0]]);
@@ -264,13 +268,14 @@ export const SetBefore: React.FC<P> = ({f, cam}) => {
   }
   // ===================================================== the end: Kevin floats next to Oma in space - nobody dares to scare him
   if (n === 'ende' || (n === 'schluck' && t > T_K[3] - 0.05)) {
-    const a = (t - T_K[3]) * 0.12, c: V3 = [SPACE[0] + Math.cos(a) * 6, SPACE[1], SPACE[2] + Math.sin(a) * 6];
+    const a = (Math.min(t, R.ende + 0.3) - T_K[3]) * 0.12,   // he stops drifting once 'ende' starts (the close-up keeps him)
+      c: V3 = [SPACE[0] + Math.cos(a) * 6, SPACE[1], SPACE[2] + Math.sin(a) * 6];
     X.push(<Space key="space2" c={SPACE} />, <Satellite key="sat2" p={[SPACE[0] + 8, SPACE[1] + 5, SPACE[2] - 4]} t={t} />);
     const rise = n === 'schluck' ? cl((t - T_K[3]) / 0.8) : 1;
     add({who: 'kevin', p: [c[0], c[1] - 6 * (1 - rise), c[2]], ry: 1.05 + 0.15 * Math.sin(t), expr: n === 'ende' ? 'grin' : 'scared', talk: n === 'ende' ? talk(T) : 0, arms: {flex: 0.6, abd: 1.3, elbow: 0.5, k: 1}} as PP, 0);
     add({who: 'mrsgreen', p: [c[0] + Math.cos(a + 1.3) * 2.2, c[1] + 0.8, c[2] + Math.sin(a + 1.3) * 2.2], ry: a + Math.PI - 0.5, expr: 'laugh', wave: 1, waveT: t * 1.5, sit: 0.6, sitFix: true} as PP, 0);
     X.push(<Rollator key="rol3" p={[c[0] + Math.cos(a + 1.45) * 2.6, c[1] + 0.9, c[2] + Math.sin(a + 1.45) * 2.6]} ry={a} />);
-    if (n === 'schluck') bub('k4', [c[0] + 0.4, c[1] + 2.0, c[2]], T_K[3], 'HICKS!', 1.2);
+    if (n === 'schluck') bub('k4', [c[0] + 0.4, c[1] + 2.0, c[2]], T_K[3], '!', 1.2);
   }
   // fireworks over the plaza at night
   const fw = night && n !== 'schluck' ? <Fireworks t={T} list={Array.from({length: 18}, (_, i) => [2 + hsh(i) * 18, 22 + hsh(i + 1) * 12, 26 + hsh(i + 2) * 14, R.silvester + i * 1.4 + hsh(i + 4), ['#ff3b6b', '#ffd21f', '#3bd0ff', '#7bff5a', '#c05aff'][i % 5]] as [number, number, number, number, string])} /> : null;
@@ -278,7 +283,7 @@ export const SetBefore: React.FC<P> = ({f, cam}) => {
   // ---- ENGINE LIFE (2026-12-07): town life, reacting extras, comic FX on every beat
   const pop = (k: string, kind: Parameters<typeof Pop>[0]['kind'], p: V3, t0: number, dur = 1.4, side = 0.4) => X.push(<Pop key={k} kind={kind} p={headTop([p[0], gy(p[0], p[2]), p[2]])} t={t} t0={t0} dur={dur} side={side} />);
   const rx = (sub: V3, mood: 'funny' | 'shock' | 'happy' | 'calm', nn = 3, seed = 0) => reactors(sub, cam, t, mood, nn, 3.4, seed).forEach((c) => ppl.push(c as PP));
-  const CLR: Record<string, [number, number, number][]> = {hook: [[NB[0], NB[2], 3], [FLY[0], FLY[2], 2]], regel: [[-1, 6, 5], [-1, 12, 6]], baecker: [[12, 5.5, 5], [12, 11.5, 7], [12, 17, 5]], oma: [[-24.5, 5, 4], [-24, 11, 6]], kevin: [[12, 6.2, 9]],
+  const CLR: Record<string, [number, number, number][]> = {hook: [[NB[0], NB[2], 3], [FLY[0], FLY[2], 2]], regel: [[-1, 9.4, 5], [-1, 15, 6]], baecker: [[12, 5.5, 5], [12, 11.5, 7], [12, 17, 5]], oma: [[-24.5, 5, 4], [-24, 11, 6]], kevin: [[12, 6.2, 9]],
     lachen: [[0, 5, 5]], huss1: [[-14, 6.2, 4]], huss2: [[-14, 6.2, 4]], huss3: [[-14, 6.2, 4]], folgt: [[-14.5, 6.2, 3]], bm: [[11, 15, 9]], silvester: [[11, 14, 9]]};
   const lifeOn = CLR[n] && !(n === 'oma' && t > w(62) - 0.12);
   if (n === 'regel') { rx(RG[1], 'funny', 3, 1); pop('r1', '!', [3.0, 0, 7.4], T_RG[0] + 0.1); pop('r2', '!?', [-5.2, 0, 7.3], T_RG[3] + 0.1, 1.8); }
@@ -290,19 +295,23 @@ export const SetBefore: React.FC<P> = ({f, cam}) => {
   if (n === 'mitternacht') pop('mq', '?', KN0, w(135), 2.2);
   if (n === 'landen' && t > T_LAND[0]) X.push(<Dizzy key="dz" p={[FOUNT[0], 2.6, FOUNT[2]]} t={t} t0={T_LAND[0] + 0.1} dur={5} />);
   if (n === 'danke') X.push(<Hearts key="hh" p={[KP[0] + 1.5, 2.4, KP[2] + 1]} t={t} />);
-  if (lifeOn) X.push(<CityLife key="life" t={t} cam={cam} clear={CLR[n]} density={n === 'hook' ? 2.2 : 1.5} night={night} cars={!PLZ.includes(n)} yards={!night} birds={!night} />);
+  const LIFE: React.ReactNode[] = [];
+  if (lifeOn) LIFE.push(<CityLife key="life" t={t} cam={cam} clear={PLZ.includes(n) ? CLR[n].map(([x, z, r]) => [x, z + PZ, r] as [number, number, number]) : CLR[n]} aim={[CLR[n][0][0], 1, CLR[n][0][1] + (PLZ.includes(n) ? PZ : 0)]} camR={4.5} density={n === 'hook' ? 2.2 : 1.5} night={night} cars={!PLZ.includes(n)} yards={!night} birds={!night} />);
 
   const space = (n === 'oma' && t > w(62) - 0.12) || n === 'ende';
   const plz = PLZ.includes(n);
   return (<>
-    {!space && (plz ? <><Suburb night={night} skip={[13, 14]} clear={[2.5, 23.5]} flat /><Rathaus x={11} z={21.2} t={T} />
-      <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 15.0, 16.2], [20.6, 23.2, 13.6, 16.2]]} benches={[[4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]} lamps={[[3.4, 10.0], [23.2, 16.0], [6.2, 16.1], [16.0, 16.1]]} trees={[[21.8, 15.0]]} /></>
-      : <Suburb night={false} skip={n === 'baecker' ? [5] : []} flat />)}
+    {!space && (plz ? <Suburb night={night} skip={[13, 14]} clear={[2.5, 23.5]} flat /> : <Suburb night={false} skip={n === 'baecker' ? [5] : []} flat />)}
     {!space && <><Woods /><Hills />{night ? <NightSky /> : <Clouds />}</>}
     {n === 'baecker' && <Bakery p={SHOP} t={t} boom={-1} />}
-    {fw}
-    {ppl.map((c, i) => { const s = c.sc ?? 1; return s !== 1 ? <group key={'p' + i + c.who} position={c.p} scale={s}><Roblox c={{...c, p: [0, 0, 0]}} /></group> : <Roblox key={'p' + i + c.who} c={c} />; })}
-    {X}
+    {LIFE}
+    <group position={[0, 0, plz ? PZ : 0]}>
+      {!space && plz && <><Rathaus x={11} z={21.2} t={T} />
+        <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 15.0, 16.2], [20.6, 23.2, 13.6, 16.2]]} benches={[[4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]} lamps={[[3.4, 10.0], [23.2, 16.0], [6.2, 16.1], [16.0, 16.1]]} trees={[[21.8, 15.0]]} /></>}
+      {fw}
+      {ppl.map((c, i) => { const s = c.sc ?? 1; return s !== 1 ? <group key={'p' + i + c.who} position={c.p} scale={s}><Roblox c={{...c, p: [0, 0, 0]}} /></group> : <Roblox key={'p' + i + c.who} c={c} />; })}
+      {X}
+    </group>
   </>);
 };
 export const SetAfter: React.FC<P> = () => null;
@@ -313,7 +322,7 @@ export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f
   const st = (top: number, size: number, col = '#ffd21f'): React.CSSProperties => ({position: 'absolute', top: height * top, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: size * k, color: col, WebkitTextStroke: `${13 * k}px #000`, paintOrder: 'stroke fill', lineHeight: 1.1});
   const rules: [number, string][] = [[T_RG[0], '1× = 1 METER'], [T_RG[1], '2× = AUFS DACH'], [T_RG[3], '3× = TSCHÜSS 👋']];
   return (<>
-    {t < 2.8 && <div style={{...st(0.1, 100), transform: `scale(${0.85 + 0.15 * cl(t / 0.15)})`, opacity: 1 - cl((t - 2.5) / 0.3)}}>HICKS = ABHEBEN 🚀</div>}
+    {t < 2.8 && <div style={{...st(0.1, 100), transform: `scale(${0.85 + 0.15 * cl(t / 0.15)})`, opacity: 1 - cl((t - 2.5) / 0.3)}}>SCHLUCKAUF = ABHEBEN 🚀</div>}
     {t > T_RG[0] - 0.05 && t < R.bm && <div style={st(0.1, 78)}>{rules.filter(([a]) => t >= a - 0.05).map(([, s]) => <div key={s}>{s}</div>)}</div>}
     {t > w(129) && t < T_MN[0] + 0.6 && <div style={{...st(0.12, 130, '#ffffff'), transform: `scale(${1 + 0.1 * Math.sin(t * 20)})`}}>🎆 00:00 🎆</div>}
   </>);
