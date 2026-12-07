@@ -1,0 +1,1181 @@
+{
+ "scenes": [
+  {
+   "shot": "hook",
+   "t0": 0.0,
+   "t1": 0.495,
+   "text": "In meiner Stadt hebt man bei jedem Schluckauf ab. Hicks."
+  },
+  {
+   "shot": "regel",
+   "t0": 3.037,
+   "t1": 7.607,
+   "text": "Einmal Hicks: ein Meter. Zweimal: aufs Dach. Dreimal: Tschüss."
+  },
+  {
+   "shot": "bm",
+   "t0": 7.914,
+   "t1": 13.83,
+   "text": "Der Bürgermeister hat beim Neujahrsempfang Sekt getrunken. Hicks. Hicks. Er regiert jetzt vom Rathausdach."
+  },
+  {
+   "shot": "baecker",
+   "t0": 14.053,
+   "t1": 19.662,
+   "text": "Der Bäcker hat sein eigenes Brot zu schnell gegessen. Hicks, hicks, hicks. Seine Brötchen kommen jetzt als Sternschnuppen."
+  },
+  {
+   "shot": "oma",
+   "t0": 19.858,
+   "t1": 25.142,
+   "text": "Oma kriegt Schluckauf, wenn sie lacht. Opa hat einen Witz erzählt. Oma ist jetzt ein Satellit."
+  },
+  {
+   "shot": "kevin",
+   "t0": 25.31,
+   "t1": 27.919,
+   "text": "Ich bin Kevin. Und ich hatte noch nie Schluckauf. Nie."
+  },
+  {
+   "shot": "lachen",
+   "t0": 28.012,
+   "t1": 30.678,
+   "text": "Alle lachen mich aus. Digga, klebst du am Boden fest?"
+  },
+  {
+   "shot": "huss1",
+   "t0": 30.845,
+   "t1": 33.687,
+   "text": "Also hab ich trainiert. Huss, huss, huss. Cola auf ex."
+  },
+  {
+   "shot": "huss2",
+   "t0": 33.743,
+   "t1": 35.424,
+   "text": "Huss, huss, huss. Kopfüber trinken."
+  },
+  {
+   "shot": "huss3",
+   "t0": 35.47,
+   "t1": 38.006,
+   "text": "Huss, huss, huss. Zwiebel essen. Nur Tränen."
+  },
+  {
+   "shot": "folgt",
+   "t0": 38.312,
+   "t1": 41.266,
+   "text": "Wer wissen will, ob ich jemals abhebe: Folgt mir."
+  },
+  {
+   "shot": "silvester",
+   "t0": 41.618,
+   "t1": 45.426,
+   "text": "Dann wurde es schlimmer. Silvester. Die ganze Stadt hat Sekt getrunken."
+  },
+  {
+   "shot": "mitternacht",
+   "t0": 45.52,
+   "t1": 49.69,
+   "text": "Um Mitternacht: Hicks. Hicks. Hicks. Alle weg. Nur ich stand noch auf der Straße."
+  },
+  {
+   "shot": "idee",
+   "t0": 49.83,
+   "t1": 52.29,
+   "text": "Gegen Schluckauf hilft nur eins: Erschrecken."
+  },
+  {
+   "shot": "buh",
+   "t0": 52.514,
+   "t1": 56.154,
+   "text": "Ich hab mir das Megafon vom Bürgermeister geschnappt. Und ganz laut: BUH!"
+  },
+  {
+   "shot": "landen",
+   "t0": 56.563,
+   "t1": 62.86,
+   "text": "Der Bürgermeister fiel in seinen Brunnen. Der Bäcker in seinen Teig. Und Oma? Genau in ihren Rollator."
+  },
+  {
+   "shot": "danke",
+   "t0": 63.269,
+   "t1": 65.098,
+   "text": "Alle haben gerufen: Danke, Kevin!"
+  },
+  {
+   "shot": "sekt",
+   "t0": 65.358,
+   "t1": 68.275,
+   "text": "Oma hat mir zur Feier ein Glas gegeben. Kindersekt."
+  },
+  {
+   "shot": "schluck",
+   "t0": 68.368,
+   "t1": 71.972,
+   "text": "Mein erster Schluck. Hicks. Hicks. Hicks. Hicks."
+  },
+  {
+   "shot": "ende",
+   "t0": 72.529,
+   "t1": 75.454,
+   "text": "Jetzt bin ich da oben. Und keiner traut sich, mich zu erschrecken."
+  }
+ ],
+ "words": [
+  {
+   "text": "Hicks.",
+   "start": 0.04,
+   "end": 0.495
+  },
+  {
+   "text": "In",
+   "start": 0.725,
+   "end": 0.855
+  },
+  {
+   "text": "meiner",
+   "start": 0.892,
+   "end": 1.106
+  },
+  {
+   "text": "Stadt",
+   "start": 1.143,
+   "end": 1.329
+  },
+  {
+   "text": "hebt",
+   "start": 1.366,
+   "end": 1.515
+  },
+  {
+   "text": "man",
+   "start": 1.551,
+   "end": 1.663
+  },
+  {
+   "text": "bei",
+   "start": 1.719,
+   "end": 1.811
+  },
+  {
+   "text": "jedem",
+   "start": 1.849,
+   "end": 2.099
+  },
+  {
+   "text": "Schluckauf",
+   "start": 2.137,
+   "end": 2.555
+  },
+  {
+   "text": "ab.",
+   "start": 2.647,
+   "end": 2.907
+  },
+  {
+   "text": "Einmal",
+   "start": 3.037,
+   "end": 3.511
+  },
+  {
+   "text": "Hicks:",
+   "start": 3.678,
+   "end": 4.096
+  },
+  {
+   "text": "ein",
+   "start": 4.17,
+   "end": 4.402
+  },
+  {
+   "text": "Meter.",
+   "start": 4.467,
+   "end": 4.922
+  },
+  {
+   "text": "Zweimal:",
+   "start": 5.062,
+   "end": 5.703
+  },
+  {
+   "text": "aufs",
+   "start": 5.722,
+   "end": 5.982
+  },
+  {
+   "text": "Dach.",
+   "start": 6.046,
+   "end": 6.362
+  },
+  {
+   "text": "Dreimal:",
+   "start": 6.455,
+   "end": 7.096
+  },
+  {
+   "text": "Tschüss.",
+   "start": 7.133,
+   "end": 7.607
+  },
+  {
+   "text": "Der",
+   "start": 7.914,
+   "end": 8.034
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 8.062,
+   "end": 8.563
+  },
+  {
+   "text": "hat",
+   "start": 8.591,
+   "end": 8.684
+  },
+  {
+   "text": "beim",
+   "start": 8.73,
+   "end": 8.889
+  },
+  {
+   "text": "Neujahrsempfang",
+   "start": 8.944,
+   "end": 9.818
+  },
+  {
+   "text": "Sekt",
+   "start": 9.873,
+   "end": 10.078
+  },
+  {
+   "text": "getrunken.",
+   "start": 10.114,
+   "end": 10.672
+  },
+  {
+   "text": "Hicks.",
+   "start": 10.839,
+   "end": 11.313
+  },
+  {
+   "text": "Hicks.",
+   "start": 11.536,
+   "end": 11.972
+  },
+  {
+   "text": "Er",
+   "start": 12.278,
+   "end": 12.399
+  },
+  {
+   "text": "regiert",
+   "start": 12.427,
+   "end": 12.687
+  },
+  {
+   "text": "jetzt",
+   "start": 12.743,
+   "end": 12.91
+  },
+  {
+   "text": "vom",
+   "start": 12.938,
+   "end": 13.022
+  },
+  {
+   "text": "Rathausdach.",
+   "start": 13.078,
+   "end": 13.83
+  },
+  {
+   "text": "Der",
+   "start": 14.053,
+   "end": 14.164
+  },
+  {
+   "text": "Bäcker",
+   "start": 14.21,
+   "end": 14.424
+  },
+  {
+   "text": "hat",
+   "start": 14.461,
+   "end": 14.573
+  },
+  {
+   "text": "sein",
+   "start": 14.601,
+   "end": 14.749
+  },
+  {
+   "text": "eigenes",
+   "start": 14.814,
+   "end": 15.13
+  },
+  {
+   "text": "Brot",
+   "start": 15.186,
+   "end": 15.436
+  },
+  {
+   "text": "zu",
+   "start": 15.464,
+   "end": 15.566
+  },
+  {
+   "text": "schnell",
+   "start": 15.613,
+   "end": 15.836
+  },
+  {
+   "text": "gegessen.",
+   "start": 15.882,
+   "end": 16.365
+  },
+  {
+   "text": "Hicks,",
+   "start": 16.505,
+   "end": 16.793
+  },
+  {
+   "text": "hicks,",
+   "start": 16.811,
+   "end": 17.034
+  },
+  {
+   "text": "hicks.",
+   "start": 17.062,
+   "end": 17.526
+  },
+  {
+   "text": "Seine",
+   "start": 17.666,
+   "end": 17.861
+  },
+  {
+   "text": "Brötchen",
+   "start": 17.888,
+   "end": 18.195
+  },
+  {
+   "text": "kommen",
+   "start": 18.242,
+   "end": 18.436
+  },
+  {
+   "text": "jetzt",
+   "start": 18.492,
+   "end": 18.678
+  },
+  {
+   "text": "als",
+   "start": 18.734,
+   "end": 18.882
+  },
+  {
+   "text": "Sternschnuppen.",
+   "start": 18.91,
+   "end": 19.662
+  },
+  {
+   "text": "Oma",
+   "start": 19.858,
+   "end": 20.099
+  },
+  {
+   "text": "kriegt",
+   "start": 20.154,
+   "end": 20.368
+  },
+  {
+   "text": "Schluckauf,",
+   "start": 20.396,
+   "end": 21.028
+  },
+  {
+   "text": "wenn",
+   "start": 21.055,
+   "end": 21.214
+  },
+  {
+   "text": "sie",
+   "start": 21.25,
+   "end": 21.325
+  },
+  {
+   "text": "lacht.",
+   "start": 21.371,
+   "end": 21.78
+  },
+  {
+   "text": "Opa",
+   "start": 21.901,
+   "end": 22.133
+  },
+  {
+   "text": "hat",
+   "start": 22.161,
+   "end": 22.254
+  },
+  {
+   "text": "einen",
+   "start": 22.3,
+   "end": 22.449
+  },
+  {
+   "text": "Witz",
+   "start": 22.514,
+   "end": 22.69
+  },
+  {
+   "text": "erzählt.",
+   "start": 22.746,
+   "end": 23.378
+  },
+  {
+   "text": "Oma",
+   "start": 23.638,
+   "end": 23.916
+  },
+  {
+   "text": "ist",
+   "start": 23.962,
+   "end": 24.093
+  },
+  {
+   "text": "jetzt",
+   "start": 24.149,
+   "end": 24.343
+  },
+  {
+   "text": "ein",
+   "start": 24.399,
+   "end": 24.483
+  },
+  {
+   "text": "Satellit.",
+   "start": 24.52,
+   "end": 25.142
+  },
+  {
+   "text": "Ich",
+   "start": 25.31,
+   "end": 25.449
+  },
+  {
+   "text": "bin",
+   "start": 25.495,
+   "end": 25.606
+  },
+  {
+   "text": "Kevin.",
+   "start": 25.662,
+   "end": 26.09
+  },
+  {
+   "text": "Und",
+   "start": 26.21,
+   "end": 26.34
+  },
+  {
+   "text": "ich",
+   "start": 26.378,
+   "end": 26.452
+  },
+  {
+   "text": "hatte",
+   "start": 26.489,
+   "end": 26.638
+  },
+  {
+   "text": "noch",
+   "start": 26.674,
+   "end": 26.795
+  },
+  {
+   "text": "nie",
+   "start": 26.842,
+   "end": 26.954
+  },
+  {
+   "text": "Schluckauf.",
+   "start": 27.0,
+   "end": 27.529
+  },
+  {
+   "text": "Nie.",
+   "start": 27.594,
+   "end": 27.919
+  },
+  {
+   "text": "Alle",
+   "start": 28.012,
+   "end": 28.226
+  },
+  {
+   "text": "lachen",
+   "start": 28.282,
+   "end": 28.505
+  },
+  {
+   "text": "mich",
+   "start": 28.542,
+   "end": 28.672
+  },
+  {
+   "text": "aus.",
+   "start": 28.737,
+   "end": 29.015
+  },
+  {
+   "text": "Digga,",
+   "start": 29.071,
+   "end": 29.34
+  },
+  {
+   "text": "klebst",
+   "start": 29.368,
+   "end": 29.619
+  },
+  {
+   "text": "du",
+   "start": 29.638,
+   "end": 29.767
+  },
+  {
+   "text": "am",
+   "start": 29.861,
+   "end": 29.916
+  },
+  {
+   "text": "Boden",
+   "start": 29.972,
+   "end": 30.242
+  },
+  {
+   "text": "fest?",
+   "start": 30.288,
+   "end": 30.678
+  },
+  {
+   "text": "Also",
+   "start": 30.845,
+   "end": 31.068
+  },
+  {
+   "text": "hab",
+   "start": 31.105,
+   "end": 31.189
+  },
+  {
+   "text": "ich",
+   "start": 31.244,
+   "end": 31.3
+  },
+  {
+   "text": "trainiert.",
+   "start": 31.346,
+   "end": 31.839
+  },
+  {
+   "text": "Huss,",
+   "start": 31.858,
+   "end": 32.09
+  },
+  {
+   "text": "huss,",
+   "start": 32.108,
+   "end": 32.313
+  },
+  {
+   "text": "huss.",
+   "start": 32.34,
+   "end": 32.674
+  },
+  {
+   "text": "Cola",
+   "start": 32.768,
+   "end": 33.139
+  },
+  {
+   "text": "auf",
+   "start": 33.186,
+   "end": 33.306
+  },
+  {
+   "text": "ex.",
+   "start": 33.371,
+   "end": 33.687
+  },
+  {
+   "text": "Huss,",
+   "start": 33.743,
+   "end": 33.957
+  },
+  {
+   "text": "huss,",
+   "start": 33.975,
+   "end": 34.179
+  },
+  {
+   "text": "huss.",
+   "start": 34.207,
+   "end": 34.486
+  },
+  {
+   "text": "Kopfüber",
+   "start": 34.588,
+   "end": 35.006
+  },
+  {
+   "text": "trinken.",
+   "start": 35.034,
+   "end": 35.424
+  },
+  {
+   "text": "Huss,",
+   "start": 35.47,
+   "end": 35.684
+  },
+  {
+   "text": "huss,",
+   "start": 35.702,
+   "end": 35.898
+  },
+  {
+   "text": "huss.",
+   "start": 35.935,
+   "end": 36.25
+  },
+  {
+   "text": "Zwiebel",
+   "start": 36.371,
+   "end": 36.659
+  },
+  {
+   "text": "essen.",
+   "start": 36.715,
+   "end": 37.058
+  },
+  {
+   "text": "Nur",
+   "start": 37.198,
+   "end": 37.393
+  },
+  {
+   "text": "Tränen.",
+   "start": 37.439,
+   "end": 38.006
+  },
+  {
+   "text": "Wer",
+   "start": 38.312,
+   "end": 38.433
+  },
+  {
+   "text": "wissen",
+   "start": 38.479,
+   "end": 38.674
+  },
+  {
+   "text": "will,",
+   "start": 38.711,
+   "end": 38.898
+  },
+  {
+   "text": "ob",
+   "start": 38.916,
+   "end": 39.027
+  },
+  {
+   "text": "ich",
+   "start": 39.074,
+   "end": 39.13
+  },
+  {
+   "text": "jemals",
+   "start": 39.186,
+   "end": 39.64
+  },
+  {
+   "text": "abhebe:",
+   "start": 39.706,
+   "end": 40.337
+  },
+  {
+   "text": "Folgt",
+   "start": 40.504,
+   "end": 40.81
+  },
+  {
+   "text": "mir.",
+   "start": 40.866,
+   "end": 41.266
+  },
+  {
+   "text": "Dann",
+   "start": 41.618,
+   "end": 41.786
+  },
+  {
+   "text": "wurde",
+   "start": 41.823,
+   "end": 42.055
+  },
+  {
+   "text": "es",
+   "start": 42.083,
+   "end": 42.139
+  },
+  {
+   "text": "schlimmer.",
+   "start": 42.186,
+   "end": 42.687
+  },
+  {
+   "text": "Silvester.",
+   "start": 42.947,
+   "end": 43.69
+  },
+  {
+   "text": "Die",
+   "start": 43.95,
+   "end": 44.062
+  },
+  {
+   "text": "ganze",
+   "start": 44.108,
+   "end": 44.34
+  },
+  {
+   "text": "Stadt",
+   "start": 44.378,
+   "end": 44.554
+  },
+  {
+   "text": "hat",
+   "start": 44.591,
+   "end": 44.693
+  },
+  {
+   "text": "Sekt",
+   "start": 44.721,
+   "end": 44.878
+  },
+  {
+   "text": "getrunken.",
+   "start": 44.916,
+   "end": 45.426
+  },
+  {
+   "text": "Um",
+   "start": 45.52,
+   "end": 45.659
+  },
+  {
+   "text": "Mitternacht:",
+   "start": 45.687,
+   "end": 46.282
+  },
+  {
+   "text": "Hicks.",
+   "start": 46.309,
+   "end": 46.718
+  },
+  {
+   "text": "Hicks.",
+   "start": 46.764,
+   "end": 47.052
+  },
+  {
+   "text": "Hicks.",
+   "start": 47.07,
+   "end": 47.368
+  },
+  {
+   "text": "Alle",
+   "start": 47.424,
+   "end": 47.582
+  },
+  {
+   "text": "weg.",
+   "start": 47.61,
+   "end": 47.898
+  },
+  {
+   "text": "Nur",
+   "start": 48.093,
+   "end": 48.259
+  },
+  {
+   "text": "ich",
+   "start": 48.306,
+   "end": 48.408
+  },
+  {
+   "text": "stand",
+   "start": 48.426,
+   "end": 48.622
+  },
+  {
+   "text": "noch",
+   "start": 48.678,
+   "end": 48.789
+  },
+  {
+   "text": "auf",
+   "start": 48.817,
+   "end": 48.938
+  },
+  {
+   "text": "der",
+   "start": 48.984,
+   "end": 49.068
+  },
+  {
+   "text": "Straße.",
+   "start": 49.105,
+   "end": 49.69
+  },
+  {
+   "text": "Gegen",
+   "start": 49.83,
+   "end": 50.043
+  },
+  {
+   "text": "Schluckauf",
+   "start": 50.07,
+   "end": 50.535
+  },
+  {
+   "text": "hilft",
+   "start": 50.591,
+   "end": 50.814
+  },
+  {
+   "text": "nur",
+   "start": 50.87,
+   "end": 51.018
+  },
+  {
+   "text": "eins:",
+   "start": 51.074,
+   "end": 51.492
+  },
+  {
+   "text": "Erschrecken.",
+   "start": 51.631,
+   "end": 52.29
+  },
+  {
+   "text": "Ich",
+   "start": 52.514,
+   "end": 52.644
+  },
+  {
+   "text": "hab",
+   "start": 52.671,
+   "end": 52.737
+  },
+  {
+   "text": "mir",
+   "start": 52.774,
+   "end": 52.848
+  },
+  {
+   "text": "das",
+   "start": 52.866,
+   "end": 52.969
+  },
+  {
+   "text": "Megafon",
+   "start": 53.015,
+   "end": 53.406
+  },
+  {
+   "text": "vom",
+   "start": 53.442,
+   "end": 53.545
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 53.591,
+   "end": 54.148
+  },
+  {
+   "text": "geschnappt.",
+   "start": 54.186,
+   "end": 54.594
+  },
+  {
+   "text": "Und",
+   "start": 54.622,
+   "end": 54.715
+  },
+  {
+   "text": "ganz",
+   "start": 54.762,
+   "end": 54.938
+  },
+  {
+   "text": "laut:",
+   "start": 55.002,
+   "end": 55.365
+  },
+  {
+   "text": "BUH!",
+   "start": 55.532,
+   "end": 56.154
+  },
+  {
+   "text": "Der",
+   "start": 56.563,
+   "end": 56.674
+  },
+  {
+   "text": "Bürgermeister",
+   "start": 56.712,
+   "end": 57.232
+  },
+  {
+   "text": "fiel",
+   "start": 57.26,
+   "end": 57.418
+  },
+  {
+   "text": "in",
+   "start": 57.464,
+   "end": 57.502
+  },
+  {
+   "text": "seinen",
+   "start": 57.557,
+   "end": 57.78
+  },
+  {
+   "text": "Brunnen.",
+   "start": 57.835,
+   "end": 58.282
+  },
+  {
+   "text": "Der",
+   "start": 58.634,
+   "end": 58.755
+  },
+  {
+   "text": "Bäcker",
+   "start": 58.802,
+   "end": 59.043
+  },
+  {
+   "text": "in",
+   "start": 59.164,
+   "end": 59.285
+  },
+  {
+   "text": "seinen",
+   "start": 59.331,
+   "end": 59.6
+  },
+  {
+   "text": "Teig.",
+   "start": 59.693,
+   "end": 60.148
+  },
+  {
+   "text": "Und",
+   "start": 60.408,
+   "end": 60.548
+  },
+  {
+   "text": "Oma?",
+   "start": 60.622,
+   "end": 61.142
+  },
+  {
+   "text": "Genau",
+   "start": 61.365,
+   "end": 61.746
+  },
+  {
+   "text": "in",
+   "start": 61.811,
+   "end": 61.894
+  },
+  {
+   "text": "ihren",
+   "start": 61.959,
+   "end": 62.182
+  },
+  {
+   "text": "Rollator.",
+   "start": 62.229,
+   "end": 62.86
+  },
+  {
+   "text": "Alle",
+   "start": 63.269,
+   "end": 63.455
+  },
+  {
+   "text": "haben",
+   "start": 63.492,
+   "end": 63.724
+  },
+  {
+   "text": "gerufen:",
+   "start": 63.752,
+   "end": 64.198
+  },
+  {
+   "text": "Danke,",
+   "start": 64.318,
+   "end": 64.653
+  },
+  {
+   "text": "Kevin!",
+   "start": 64.681,
+   "end": 65.098
+  },
+  {
+   "text": "Oma",
+   "start": 65.358,
+   "end": 65.638
+  },
+  {
+   "text": "hat",
+   "start": 65.674,
+   "end": 65.777
+  },
+  {
+   "text": "mir",
+   "start": 65.823,
+   "end": 65.916
+  },
+  {
+   "text": "zur",
+   "start": 65.953,
+   "end": 66.055
+  },
+  {
+   "text": "Feier",
+   "start": 66.111,
+   "end": 66.325
+  },
+  {
+   "text": "ein",
+   "start": 66.371,
+   "end": 66.454
+  },
+  {
+   "text": "Glas",
+   "start": 66.501,
+   "end": 66.714
+  },
+  {
+   "text": "gegeben.",
+   "start": 66.761,
+   "end": 67.254
+  },
+  {
+   "text": "Kindersekt.",
+   "start": 67.476,
+   "end": 68.275
+  },
+  {
+   "text": "Mein",
+   "start": 68.368,
+   "end": 68.535
+  },
+  {
+   "text": "erster",
+   "start": 68.6,
+   "end": 68.823
+  },
+  {
+   "text": "Schluck.",
+   "start": 68.851,
+   "end": 69.186
+  },
+  {
+   "text": "Hicks.",
+   "start": 69.408,
+   "end": 69.947
+  },
+  {
+   "text": "Hicks.",
+   "start": 70.17,
+   "end": 70.625
+  },
+  {
+   "text": "Hicks.",
+   "start": 70.764,
+   "end": 71.266
+  },
+  {
+   "text": "Hicks.",
+   "start": 71.461,
+   "end": 71.972
+  },
+  {
+   "text": "Jetzt",
+   "start": 72.529,
+   "end": 72.714
+  },
+  {
+   "text": "bin",
+   "start": 72.734,
+   "end": 72.817
+  },
+  {
+   "text": "ich",
+   "start": 72.845,
+   "end": 72.901
+  },
+  {
+   "text": "da",
+   "start": 72.938,
+   "end": 72.994
+  },
+  {
+   "text": "oben.",
+   "start": 73.086,
+   "end": 73.458
+  },
+  {
+   "text": "Und",
+   "start": 73.718,
+   "end": 73.838
+  },
+  {
+   "text": "keiner",
+   "start": 73.885,
+   "end": 74.154
+  },
+  {
+   "text": "traut",
+   "start": 74.191,
+   "end": 74.405
+  },
+  {
+   "text": "sich,",
+   "start": 74.433,
+   "end": 74.563
+  },
+  {
+   "text": "mich",
+   "start": 74.582,
+   "end": 74.684
+  },
+  {
+   "text": "zu",
+   "start": 74.721,
+   "end": 74.786
+  },
+  {
+   "text": "erschrecken.",
+   "start": 74.832,
+   "end": 75.454
+  }
+ ]
+}
