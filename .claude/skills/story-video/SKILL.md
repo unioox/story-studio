@@ -182,3 +182,5 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Kamera: Bausteine in `engine/camera/flatcam.ts` (WALKTALK, FRONT, PUNCH, FROG, AERIAL, WIDE, OTS, cutTimes). Regel: alle ~1,5 s ein Schnitt, Laufen-und-Reden als Standard, frontal + mittig, Ruck-Zoom auf Schlüsselwörter.
 - Bewegung: Figuren nie steif (Engine-Idle), Hintergrund belebt (Fußgänger, Autos), WUMMS (Hüpfer + Kamera-Kick) auf Schlüsselwörter (Beispiel: src/videos/99_flat POPS).
 - Aura (vO) ist schon hochgeladen -> nicht mehr umbauen. Neue Videos direkt so bauen.
+
+- Aura-Statistik (7.12.): 198 Aufrufe, Ø 22 s von 1:40, 7,9 % ganz, Absprung meist bei 0:01 (erstes Bild: dunkle Straße + Autos, kein Gesicht). Regel: Bild 1 = Gesicht nah + hell, die Action passiert vor Sekunde 1, großer Titel oben in den ersten 2,5 s. Länge lieber ~65 s als 100 s.
