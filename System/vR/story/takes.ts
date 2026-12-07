@@ -18,7 +18,7 @@ export const TAKES: Take[] = [
   {name: 'hook', why: 'the rule in 1 s: a guy lies -> WUMMS, one metre taller (frontal -> frog view -> wide)', keys: [
     FRONT(0, upper(HOOK), 0, -3, 44, 1.06), FROG(T_HOOK + 0.03, who(HOOK, 1.55), 0, -16, 58), WIDE(w(7) - 0.1, bx([HOOK[0] + 0.6, 1.5, 6.6], [2.6, 1.6, 1.6]), 22, 6, 50)]},
   {name: 'typ', why: 'walk-and-talk: Kevin towards the camera, the tall guy behind him says "nicht gefurzt" -> grows again', keys: [
-    ...WALKTALK(R.typ, w(19) - 0.1, bx([kx(R.typ) - 1.0, 1.4, 6.8], [1.8, 1.5, 1.2]), bx([kx(w(19)) - 1.0, 1.4, 6.8], [1.8, 1.5, 1.2]), 90, -5, 52),
+    ...WALKTALK(R.typ, w(19) - 0.1, bx([kx(R.typ) - 1.0, 1.4, 6.8], [1.8, 1.5, 1.2]), bx([kx(w(19)) - 1.0, 1.4, 6.8], [1.8, 1.5, 1.2]), 90, 3, 52),
     FRONT(w(19) - 0.1, upper([sx(w(19)), 0, 7.4], 1.55), 40, -4, 46, 1.05), FROG(T_FART + 0.03, who([sx(R.baecker), 0, 7.4], 2.1), 40, -18, 60)]},
   {name: 'baecker', why: 'frog view past the customer up to the 8 m baker, then his face', keys: [
     FROG(R.baecker, bx([BAKER[0], 2.4 * S_BAKER / 2, BAKER[2]], [1.8, 2.3 * S_BAKER / 2, 1.4]), 0, -10, 60), FRONT(w(28) - 0.12, face(BAKER, S_BAKER, 1.62), 0, 2, 46, 1.06)]},
@@ -33,7 +33,7 @@ export const TAKES: Take[] = [
   {name: 'lehrer', why: 'teacher + giant TEST board, then his face', keys: [
     WIDE(R.lehrer, bx([TEACH[0] + 0.8, 3.4, TEACH[2] - 1.4], [2.8, 3.5, 2.4]), 180, 8, 60), FRONT(w(68) - 0.12, face(TEACH, S_TEACH, 1.58), 171, 0, 46, 1.06)]},
   {name: 'kevin', why: 'walk-and-talk: Kevin the smallest between the walking giants', keys: [
-    ...WALKTALK(R.kevin, R.ehrlich, bx([kwx(R.kevin), 1.2, 6.4], [0.9, 1.25, 0.9]), bx([kwx(R.ehrlich), 1.2, 6.4], [0.9, 1.25, 0.9]), 90, -8, 56)]},
+    ...WALKTALK(R.kevin, R.ehrlich, bx([kwx(R.kevin), 1.2, 6.4], [0.9, 1.25, 0.9]), bx([kwx(R.ehrlich), 1.2, 6.4], [0.9, 1.25, 0.9]), 90, 2, 56)]},
   {name: 'ehrlich', why: 'frontal, then punch-in on "kein einziges Mal"', keys: [FRONT(R.ehrlich, upper(KST), 0, -3, 46, 1.06), ...PUNCH(w(92), upper(KST), face(KST), 0)]},
   {name: 'folgt', why: 'folgt mir: frontal push, then close on "folgt mir"', keys: [FRONT(R.folgt, who(KST), 15, -3, 46, 1.08), FRONT(w(102) - 0.08, upper(KST), 0, -2, 44, 1.08)]},
   {name: 'huss1', why: 'huss training at the mirror: over the shoulder -> his mirror face -> side wide (penguin)', keys: [
@@ -52,7 +52,7 @@ export const TAKES: Take[] = [
     FRONT(R.antwort, upper(KOMA), 60, -2, 46, 1.05), ...PUNCH(w(160) - 0.05, upper(KOMA), face(KOMA), 60), FROG(w(163) + 0.45, who(KOMA, 1.8), 40, -10, 56)]},
   {name: 'lacht', why: 'both laugh (wide side by side), then Oma laughing', keys: [WIDE(R.lacht, bx([14.4, 4.4, 10.3], [3.4, 4.4, 2.0]), -125, 8, 64), FRONT(w(167) - 0.1, bx([16.9, 9.4, OMA_F[2]], [1.6, 1.6, 1.6]), -90, 2, 46, 1.05)]},
   {name: 'stolz', why: 'walk-and-talk: Kevin (bigger now) proud towards the camera', keys: [
-    ...WALKTALK(R.stolz, R.ende, bx([KOMA[0] - 0.0, 1.5, KOMA[2]], [0.9, 1.55, 0.8]), bx([KOMA[0] - 1.5, 1.5, KOMA[2]], [0.9, 1.55, 0.8]), -90, -6, 52)]},
+    ...WALKTALK(R.stolz, R.ende, bx([KOMA[0] - 0.0, 1.5, KOMA[2]], [0.9, 1.55, 0.8]), bx([KOMA[0] - 1.5, 1.5, KOMA[2]], [0.9, 1.55, 0.8]), -90, 2, 52)]},
   {name: 'ende', why: '"mein bestes Video" -> WUMMS, he shoots up 5 m, the camera cranes up with him', keys: [
     FRONT(R.ende, upper([KOMA[0] - 1.5, 0, KOMA[2]], 1.55), -90, -3, 46, 1.05),
     K(T_KBIG + 0.05, bx([KOMA[0] - 1.5, 5.8, KOMA[2]], [3.2, 5.9, 2.8]), 'MS', -115, 12, 58, {move: 'dolly', lead: 0, dur: 1.6, ease: 'out'})]},

@@ -15,6 +15,7 @@ import {MOUTH} from './mouth';
 import {SHOT_REAL as R, WORDS} from './timeline';
 import {Hills, Woods, Clouds} from './town';
 import {Puff, Sparkle, Banner, Rathaus, Plaza, Chalkboard} from './props';
+import {CityLife, reactors} from '../../engine/kits/suburb/life';
 
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'luege/voice.mp3', bed: null};
 export const useSetData = () => useMats();
@@ -52,7 +53,7 @@ export const S_OMA = 6.5, S_MAYOR = 20, S_BAKER = 4.2, S_PAPA = 3.4, S_SIS = 2.8
 const PLZ = ['fest', 'frage', 'antwort', 'lacht', 'stolz', 'ende'];
 
 type PP = RobloxP & {sc?: number};
-export const SetBefore: React.FC<P> = ({f}) => {
+export const SetBefore: React.FC<P> = ({f, cam}) => {
   const T = f / 30, t = T, n = shotAt(f).name;
   const ppl: PP[] = [], X: React.ReactNode[] = [];
   const add = (c: PP, floor?: number): PP => { const o = {blink: true, t, ...c, p: [c.p[0], c.p[1] + (floor ?? gy(c.p[0], c.p[2])), c.p[2]] as V3}; ppl.push(o); return o; };
@@ -65,20 +66,20 @@ export const SetBefore: React.FC<P> = ({f}) => {
   // ===================================================== HOOK: the rule - a guy lies and shoots up one metre (WUMMS)
   if (n === 'hook' || n === 'typ') {
     const s = n === 'hook' ? grow(t, T_HOOK, 1, 1.55) : grow(t, T_FART, 1.55, 2.1);
-    if (n === 'hook') { add({who: 'sam', p: HOOK, ry: 0, sc: s, expr: t > T_HOOK ? 'scared' : 'grin', talk: t < T_HOOK ? talk(T) * 0.6 : 0}); if (t > T_HOOK) puffs('hp', HOOK, T_HOOK); walkers(); cars(); }
+    if (n === 'hook') { add({who: 'sam', p: HOOK, ry: 0, sc: s, expr: t > T_HOOK ? 'scared' : 'grin', talk: t < T_HOOK ? talk(T) * 0.6 : 0}); if (t > T_HOOK) puffs('hp', HOOK, T_HOOK); }
     else {   // walk-and-talk: Kevin walks towards the camera, the (already 1.55 m taller) guy behind him says it -> grows again
       const d = 1.05 * Math.max(0, t - R.typ), kp: V3 = [-7 + Math.min(d, 4.2), 0, 6.2];
       add({who: 'kevin', p: kp, ry: Math.PI / 2, walk: Math.min(d, 4.2) / 0.55, stepLen: 0.55, stride: d < 4.2 ? 1 : 0, expr: 'smile', talk: t < w(19) ? talk(T) : 0});
       const sp: V3 = [-9.6 + Math.min(d, 3.0), 0, 7.4];
       add({who: 'sam', p: sp, ry: Math.PI / 2 - (t > w(19) - 0.3 ? 0.9 : 0), sc: s, walk: Math.min(d, 3.0) / 0.5, stepLen: 0.5, stride: d < 3.0 ? 1 : 0, expr: t > T_FART ? 'scared' : 'grin', talk: t > w(19) - 0.1 && t < T_FART ? talk(T) : 0});
       if (t > T_FART) { puffs('fp', sp, T_FART); const hd = [sp[0], 0.12 + 1.9 * s, sp[2]]; X.push(<Sparkle key="bonk" p={[hd[0] + 0.3, hd[1] + 0.2, hd[2]]} s={0.6 * cl(1 - (t - T_FART - 0.3) / 0.6)} />); }
-      walkers([18.6, 19.2]); cars(); }
+      }
   }
   // ===================================================== the baker: "Alles frisch von heute" - 8 m tall, hands the roll down
   if (n === 'baecker') {
     add({who: 'icecream', p: BAKER, ry: 0, sc: S_BAKER, expr: 'grin', talk: t > w(28) - 0.1 ? talk(T) : 0, hands: {r: {at: [-0.25, 1.0, 0.45]}, k: 1, kr: 1, kl: 0}});
     add({who: 'nina', p: CUST, ry: Math.PI, expr: 'wow', hands: {l: {at: [0.15, 1.55, 0.25]}, r: {at: [-0.15, 1.55, 0.25]}, k: 1}, look: 0, nod: -0.5});
-    walkers([18.6, 19.2]); cars();
+    
   }
   // ===================================================== Oma knits with two street lamps (11 m tall, on the road)
   if (n === 'oma') {
@@ -90,20 +91,20 @@ export const SetBefore: React.FC<P> = ({f}) => {
       {[h, hr].map((q, i) => <mesh key={'lt' + i} position={[q[0] + (i ? -0.18 : 0.18), q[1] + 0.36, q[2] + 0.2]}><sphereGeometry args={[0.03, 8, 6]} /><meshStandardMaterial color="#fff4c8" emissive="#ffd880" emissiveIntensity={1} /></mesh>)}
       <mesh position={[(h[0] + hr[0]) / 2, h[1] - 0.2, h[2] + 0.05]}><boxGeometry args={[0.3, 0.3, 0.04]} /><meshStandardMaterial color="#e8507a" /></mesh>
       <mesh position={[0.5, 0.18, 0.6]}><sphereGeometry args={[0.18, 14, 10]} /><meshStandardMaterial color="#e8507a" roughness={1} /></mesh></group>);
-    add({who: 'leo', p: [-17.5, 0, 6.4], ry: -Math.PI / 2 - 0.4, expr: 'wow', nod: -0.4}); walkers([19.0]);
+    add({who: 'leo', p: [-17.5, 0, 6.4], ry: -Math.PI / 2 - 0.4, expr: 'wow', nod: -0.4}); 
   }
   // ===================================================== the mayor: Wahlkampf -> 40 m, his head in the clouds
   if (n === 'bm') {
     add({who: 'mayor', p: MAYOR, ry: Math.PI / 2, sc: S_MAYOR, expr: 'grin', talk: t > w(43) ? talk(T) : 0, hands: {r: {at: [-0.35, 1.7, 0.4]}, k: 1, kr: 1, kl: 0}});
     for (let i = 0; i < 9; i++) X.push(<mesh key={'cl' + i} position={[MAYOR[0] + (hsh(i) - 0.5) * 34, 22 + hsh(i + 2) * 5, MAYOR[2] + (hsh(i + 5) - 0.5) * 34]} scale={[6 + hsh(i) * 5, 2.5, 5 + hsh(i + 1) * 4]}>
       <sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.4} transparent opacity={0.92} /></mesh>);
-    add({who: 'kid', p: [-50, 0, 6.2], ry: -Math.PI / 2, expr: 'wow', nod: -0.6}); walkers([19.2]);
+    add({who: 'kid', p: [-50, 0, 6.2], ry: -Math.PI / 2, expr: 'wow', nod: -0.6}); 
   }
   // ===================================================== Papa: "in fünf Minuten fertig" - as tall as the house, on the phone
   if (n === 'papa') {
     const pc = add({who: 'dad', p: PAPA, ry: 0, sc: S_PAPA, expr: 'smile', talk: t > w(51) - 0.1 ? talk(T) : 0, hands: {r: {at: [-0.1, 1.35, 0.42]}, k: 1, kr: 1, kl: 0}, nod: 0.25});
     const hp = robloxPoint({...pc, p: [0, 0, 0]}, 'handR'); X.push(<group key="ph" position={[PAPA[0], gy(PAPA[0], PAPA[2]), PAPA[2]]} scale={S_PAPA}><mesh position={[hp[0], hp[1] + 0.06, hp[2] + 0.02]} rotation={[-0.6, 0, 0]}><boxGeometry args={[0.08, 0.15, 0.012]} /><meshStandardMaterial color="#14161c" emissive="#3a6aff" emissiveIntensity={0.3} /></mesh></group>);
-    add({who: 'mom', p: [1.6, 0, 6.0], ry: Math.PI - 0.3, expr: 'angry', hands: {l: {at: [0.3, 1.0, 0.0]}, r: {at: [-0.3, 1.0, 0.0]}, k: 1}}); walkers([18.6]); cars();
+    add({who: 'mom', p: [1.6, 0, 6.0], ry: Math.PI - 0.3, expr: 'angry', hands: {l: {at: [0.3, 1.0, 0.0]}, r: {at: [-0.3, 1.0, 0.0]}, k: 1}}); 
   }
   // ===================================================== sister holds Kevin's phone up high, Kevin jumps for it
   if (n === 'schwester') {
@@ -111,14 +112,14 @@ export const SetBefore: React.FC<P> = ({f}) => {
     const hp = robloxPoint({...sc, p: [0, 0, 0]}, 'handR'); X.push(<group key="ph" position={[SIS[0], gy(SIS[0], SIS[2]), SIS[2]]} scale={S_SIS}><mesh position={[hp[0], hp[1] + 0.08, hp[2]]}><boxGeometry args={[0.07, 0.14, 0.012]} /><meshStandardMaterial color="#1f3a8a" /></mesh></group>);
     const jump = Math.max(0, Math.sin((t - R.schwester) * 7)) * 0.45;
     add({who: 'kevin', p: [KSIS[0], jump, KSIS[2]], ry: -Math.PI / 2 + 0.2, expr: 'angry', hands: {l: {at: [0.15, 2.0, 0.25]}, r: {at: [-0.15, 2.05, 0.25]}, k: 1}}, gy(KSIS[0], KSIS[2]) + jump);
-    walkers([18.6, 19.2]);
+    
   }
   // ===================================================== the teacher next to a giant board: "Das kommt nicht im Test dran"
   if (n === 'lehrer') {
     add({who: 'ollie', p: TEACH, ry: Math.PI - 0.15, sc: S_TEACH, expr: 'grin', talk: t > w(68) - 0.1 ? talk(T) : 0, hands: {r: {at: [-0.5, 1.3, 0.2]}, k: 1, kr: 1, kl: 0}});
     X.push(<group key="board" position={[TEACH[0] + 3.4, 0, TEACH[2] - 0.2]} scale={3.2}><Chalkboard p={[0, 0, 0]} ry={Math.PI + 0.2} text="TEST" /></group>);
     add({who: 'kid', p: [TEACH[0] - 2.4, 0, TEACH[2] - 3.4], ry: 0.4, expr: 'worried', nod: -0.5}); add({who: 'leo', p: [TEACH[0] + 0.6, 0, TEACH[2] - 3.9], ry: 0, expr: 'worried', nod: -0.5});
-    walkers([18.6]);
+    
   }
   // ===================================================== Kevin: the smallest (walk-and-talk between giant legs), honest, folgt mir
   if (n === 'kevin') {
@@ -126,12 +127,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
     add({who: 'kevin', p: kp, ry: Math.PI / 2, walk: d / 0.55, stepLen: 0.55, stride: 1, expr: t > w(77) ? 'sad' : 'smile', talk: talk(T), look: -0.1});
     add({who: 'icecream', p: [8 + 0.8 * (t - R.kevin), 0, 11.0], ry: Math.PI / 2, sc: S_BAKER, walk: 0.8 * (t - R.kevin) / (0.5 * S_BAKER), stepLen: 0.5 * S_BAKER, stride: 1, expr: 'smile'});
     add({who: 'dad', p: [24 - 0.9 * (t - R.kevin), 0, 13.8], ry: -Math.PI / 2, sc: S_PAPA, walk: 0.9 * (t - R.kevin) / (0.5 * S_PAPA), stepLen: 0.5 * S_PAPA, stride: 1, expr: 'smile'});
-    walkers([18.6, 19.2]);
+    
   }
   if (n === 'ehrlich' || n === 'folgt') {
     add({who: 'kevin', p: KST, ry: 0, expr: n === 'folgt' ? 'grin' : t > w(92) ? 'angry' : 'smile', talk: talk(T), nod: n === 'ehrlich' && t > w(92) ? 0.08 : 0,
       hands: n === 'folgt' && t > w(102) - 0.2 ? {r: {at: [-0.12, 1.32, 0.62]}, k: 1, kr: 1, kl: 0} : undefined});
-    walkers([18.6, 19.2]); cars();
+    
   }
   // ===================================================== huss training at the mirror (front yard): penguin / poker face / crossed fingers
   if (n === 'huss1' || n === 'huss2' || n === 'huss3') {
@@ -180,12 +181,18 @@ export const SetBefore: React.FC<P> = ({f}) => {
     ([['nina', [7.6, 0, 13.5], 0.6], ['leo', [8.6, 0, 6.0], 1.2], ['kid', [14.0, 0, 6.2], -0.6]] as [Who, V3, number][]).forEach(([who, p, ry]) => add({who, p, ry, expr: n === 'antwort' && t > T_KGROW ? 'wow' : 'smile'}));
   }
 
+  // v2 (user: "bei den Top-Kanaelen ist jedes Bild voll"): reacting extras around the main action + automatic town life
+  const RX: Record<string, [V3, 'funny' | 'shock' | 'happy' | 'calm', number, number]> = {hook: [HOOK, 'funny', 3, 3.0], typ: [[-6.6, 0, 7.4], 'funny', 3, 4.0], baecker: [CUST, 'shock', 3, 3.0],
+    oma: [OMA_K, 'shock', 4, 9], papa: [PAPA, 'funny', 3, 5.5], schwester: [SIS, 'funny', 2, 3.5], lehrer: [TEACH, 'shock', 3, 6], ehrlich: [KST, 'calm', 2, 3.4], folgt: [KST, 'happy', 2, 3.4], nichts: [BENCH, 'funny', 2, 4.5]};
+  if (RX[n]) { const [c, m, k, r] = RX[n]; reactors(c, cam, t, m, k, r, n.length).forEach((x) => ppl.push(x as PP)); }
   const plz = PLZ.includes(n);
+  const clearC: [number, number, number][] = ppl.map((c) => [c.p[0], c.p[2], 1.4 * Math.max(1, (c.sc ?? 1) * 0.7)]);
   return (<>
     {plz ? <><Suburb night={false} skip={[13, 14]} clear={[2.5, 23.5]} flat /><Rathaus x={11} z={21.2} t={T} />
       <Plaza x0={2.5} x1={23.5} beds={[[3.2, 6.4, 13.2, 16.2], [20.6, 23.2, 13.6, 16.2]]} benches={[[4.6, 19.7, Math.PI], [19.4, 19.7, Math.PI]]} lamps={[[3.4, 10.0], [23.2, 16.0], [6.2, 16.1], [16.0, 16.1]]} trees={[[4.8, 14.7]]} /></>
       : <Suburb night={false} flat />}
     <Woods /><Hills /><Clouds />
+    {!['huss1', 'huss2', 'huss3'].includes(n) && <CityLife t={T} cam={cam} clear={clearC} density={2.0} cars={!['schwester', 'lehrer'].includes(n)} x0={-70} x1={50} />}
     {ppl.map((c, i) => { const s = c.sc ?? 1; return s !== 1 ? <group key={'p' + i + c.who} position={c.p} scale={s}><Roblox c={{...c, p: [0, 0, 0]}} /></group> : <Roblox key={'p' + i + c.who} c={c} />; })}
     {X}
   </>);
