@@ -194,3 +194,10 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - `engine/acting/act.ts` (Schauspiel): `act([[t,'happy'],[t2,'startle'],[t3,'scared']], t)` + `place(base, pose)`. Gefühle (Körpersprache + Gesicht): happy excited sad cry angry evil scared shock proud cool smug shy nervous confused sus bored tired love disgust. Reaktionen (getimt): startle jumpBack doubleTake faint stomp facepalm spit shrink yes no headShake laughFloor slump celebrate gasp shiver lookAround point clap bow wave. `speak(words,a,b,t,{mouth,feeling})` = Lippen + Beat-Gesten auf betonten Wörtern + Nicken; `listen(t, me, speakerPos, {feeling, words})` = Kopf zum Sprecher, Nicken, Mini-Reaktion auf ! / ?.
 - Neue Gesichter (RExpr): smug shock love cry shy sus disgust evil starry dead crazy.
 - Regel: Niemand steht starr. Sprecher -> speak(), alle anderen im Bild -> listen() oder ein Gefühl, jede Pointe -> eine Reaktion bei mindestens einer Nebenfigur.
+
+## Kamera-Analyse aller 19 Referenzvideos (2026-12-07, 1181 Einstellungen)
+- Einstellung median 1,6 s (10 % unter 0,7 s, 10 % über 3,3 s). 42 % langsamer Push-in (~7 %/s), 31 % ruhig stehend, 10 % Crash-Zoom (~x1,2 in 0,27 s), 6 % Zurückfahren, Schwenks/Neigen < 5 %.
+- HOOK: 18 von 19 starten gleich: "In dieser Stadt ..." über einer HOHEN LUFTAUFNAHME genau die Hauptstraße entlang (symmetrisch, Fluchtpunkt Mitte, Stadt voller Leben), ~2 s Vorwärtsflug, das Absurde oft schon mittig sichtbar (Riesenhase, Monster), Schnitt auf die Figur bei 2,0-2,4 s. Keins startet mit einem stehenden Bild. -> flatcam OPENER.
+- Neuer Ort = 1-2 s Außenaufnahme des Gebäudes (ESTABLISH), dann innen. Innen: hohe Ecke 25-35° runter (CORNER).
+- Nahaufnahmen oft mit Gegenstand unten im Vordergrund (FGCU). Inserts von Dingen (Uhr "05:00") als eigene Einstellung (INSERT).
+- Würfe / Flüge: Kamera fliegt mit dem Objekt mit.
