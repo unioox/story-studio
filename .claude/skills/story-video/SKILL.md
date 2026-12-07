@@ -201,3 +201,12 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Neuer Ort = 1-2 s Außenaufnahme des Gebäudes (ESTABLISH), dann innen. Innen: hohe Ecke 25-35° runter (CORNER).
 - Nahaufnahmen oft mit Gegenstand unten im Vordergrund (FGCU). Inserts von Dingen (Uhr "05:00") als eigene Einstellung (INSERT).
 - Würfe / Flüge: Kamera fliegt mit dem Objekt mit.
+
+## STIL-VORBILD (User 2026-12-07): das "Huss-Kopf"-Video (deutscher Huss-Kanal). Stadt, Kamera, Figuren-STIL, Helligkeit so nah wie möglich daran.
+Texte/Hook/Story/Witze erfinden wir selbst; seine eigenen Figuren (Schlafmütze + HUSS-Pulli + Hasen-Hausschuhe) NICHT 1:1 nachbauen (Markenzeichen -> Meldung/Sperre), nur den Stil.
+- look.ts: `CUBE = true`, `WIDE = true`, TOD 'rbxflat' (hell, Schatten weich, gemessen: Ref mean L 0.62, Schatten 0.37) / Nacht 'rbxflatnight'.
+- WIDE Stadt (engine/kits/suburb/layout.ts): Hauptstraße 4 Spuren (8.3..23.7), ferne Hälfte +7 m (fz(z)); Platz-Szenen als Ganzes um DZ nach hinten (Gruppe).
+- Kamera = flatcam HERO / PLACE / XCU / TOP / OPENER2 / WALKLOW: Figur GROSS, frontal, Kamera auf Hüfthöhe leicht nach oben, Weitwinkel 64-74°, viel Himmel. Harte Schnitte (move 'cut') ~1.3 s.
+  Jede Person an ihrem Ort frontal + symmetrisch (PLACE). Schlüsselwort = Crash-Zoom (PUNCH). Opener = tiefer Luftflug die Straße runter + Crash-in auf die Figur.
+- Vor der tiefen Kamera muss frei sein: CityLife `aim` (Korridor Kamera->Figur), keine eigenen Story-Autos, Flat-Look ohne Mülltonnen.
+- Geräusche statt Wörtern: Lautwörter (z. B. Schluckauf) nie von der TTS-Stimme sprechen lassen -> echtes SFX (ElevenLabs sound-generation, xi-api-key proxy-injected), Wort aus Untertiteln (CAPS) nehmen.
