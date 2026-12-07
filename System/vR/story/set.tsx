@@ -32,7 +32,8 @@ export const grow = (t: number, t0: number, s0: number, s1: number) => { const u
 
 // ---------------------------------------------------------------- places + growth beats
 export const HOOK: V3 = [2.0, 0, 6.2];                         // the fart guy (sam) on the sidewalk, hook
-export const T_HOOK = w(6) + 0.05, T_FART = w(22) + 0.95;     // "lügt" / after "gefurzt."
+export const T_HOOK = w(3) + 0.02;   // v2 (Aura stats: most viewers left at 0:01): the WUMMS on "waechst" at 0.85 s
+export const T_HOOK_OLD = w(6) + 0.05, T_FART = w(22) + 0.95;     // "lügt" / after "gefurzt."
 export const BAKER: V3 = [25.2, 0, 2.3], CUST: V3 = [25.0, 0, 6.0];
 export const OMA_K: V3 = [-26, 0, 12.5];                      // knitting giant Oma on the road
 export const MAYOR: V3 = [-64, 0, 12.5];
@@ -194,9 +195,13 @@ export const SetAfter: React.FC<P> = () => null;
 /** growth label "+1 METER" pops next to the subtitles on every lie */
 const GROW_AT: [number, string][] = [[T_HOOK, '+1 METER'], [T_FART, '+1 METER'], [T_KGROW, '+1 METER']];
 export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
-  const t = f / 30, k = width / 1080, g = GROW_AT.find(([a]) => t >= a && t < a + 1.3);
-  if (!g) return null;
-  const u = cl((t - g[0]) / 0.18), out = cl((t - g[0] - 1.0) / 0.3), sc = (0.4 + 0.6 * u + 0.18 * Math.sin(Math.PI * u)) * (1 - out);
-  return <div style={{position: 'absolute', top: height * 0.17, left: 0, right: 0, textAlign: 'center', fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 110 * k, color: '#ffd21f',
-    WebkitTextStroke: `${14 * k}px #000`, paintOrder: 'stroke fill', transform: `scale(${sc}) rotate(-4deg)`, opacity: 1 - out}}>{g[1]}</div>;
+  const t = f / 30, k = width / 1080, g = GROW_AT.find(([a]) => t >= a && t < a + 1.3), font = '"Archivo Black", Impact, sans-serif';
+  const tu = cl(t / 0.15), tout = cl((t - 2.6) / 0.25);
+  return (<>
+    {t < 2.85 && !g && <div style={{position: 'absolute', top: height * 0.1, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 104 * k * (0.85 + 0.15 * tu), lineHeight: 1.05, color: '#ffd21f',
+      WebkitTextStroke: `${14 * k}px #000`, paintOrder: 'stroke fill', opacity: 1 - tout}}>WER LÜGT,<br />WÄCHST 📏</div>}
+    {g && (() => { const u = cl((t - g[0]) / 0.18), out = cl((t - g[0] - 1.0) / 0.3), sc = (0.4 + 0.6 * u + 0.18 * Math.sin(Math.PI * u)) * (1 - out);
+      return <div style={{position: 'absolute', top: height * 0.17, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 110 * k, color: '#ffd21f',
+        WebkitTextStroke: `${14 * k}px #000`, paintOrder: 'stroke fill', transform: `scale(${sc}) rotate(-4deg)`, opacity: 1 - out}}>{g[1]}</div>; })()}
+  </>);
 };
