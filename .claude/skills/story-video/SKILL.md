@@ -184,3 +184,10 @@ Antworte immer kurz, einfach, auf Deutsch, ohne Fachbegriffe. Der Nutzer will si
 - Aura (vO) ist schon hochgeladen -> nicht mehr umbauen. Neue Videos direkt so bauen.
 
 - Aura-Statistik (7.12.): 198 Aufrufe, Ø 22 s von 1:40, 7,9 % ganz, Absprung meist bei 0:01 (erstes Bild: dunkle Straße + Autos, kein Gesicht). Regel: Bild 1 = Gesicht nah + hell, die Action passiert vor Sekunde 1, großer Titel oben in den ersten 2,5 s. Länge lieber ~65 s als 100 s.
+
+## Engine-Bausteine für volle Szenen (Stand 2026-12-07)
+- `engine/kits/suburb/life.tsx`: `<CityLife t cam clear density />` (Passanten, Grüppchen, Vorgarten-Kinder, Autos, Bus, Fensterwinker, Ballons/Zwerge/Katzen/Papierflieger, Vögel), `reactors()` (2-4 reagierende Leute hinter dem Subjekt), `<Crowd at from spread mood signs />` (große Menge mit Schildern), `gesture()`.
+- `engine/fx/fx.tsx`: `Pop` (? ! !? Herz Schweiß Wut Zzz Idee Note $ Totenkopf Feuer Stern Tränen) über Köpfen (`headTop(p)`), `Burst` (Comic-Stern mit Wort), `Confetti`, `Dust`, `Tears`, `Steam`, `Dizzy`, `Hearts`, `SpeedLines`. Fast jeder Satz bekommt so ein Effekt-Detail.
+- `engine/kits/props/fun.tsx`: `Sign` (Text-Gag-Schild), `Balloons`, `Gnome`, `PaperPlane`, `Leaves`, `Bus`, `IceTruck`, `MarketStall`, `Playground`.
+- `engine/kits/park/park.tsx`: `<Park t cam clear />` kompletter belebter Park (Brunnen, Teich mit Enten, Spielplatz, Eiswagen, Picknick, Jogger, Hund, Drachen).
+- Demo: `src/videos/98_demo`. Regel: jede Einstellung = Hauptaktion + reagierende Leute + Gag-Detail (Schild/Requisite/FX) + Hintergrundleben.
