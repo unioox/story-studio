@@ -1,0 +1,192 @@
+{
+ "hinweis": "Die echten Figuren baut Claude ab Donnerstag in Roblox Studio. Bis dahin zeigen die Karten nur die geplanten Farben.",
+ "figuren": [
+  {
+   "id": "kevin",
+   "name": "Kevin",
+   "rolle": "Erzähler und Held",
+   "look": "Rote Cap verkehrt herum, oranger Hoodie mit großem „K“, Jeans, weiße Sneaker.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#ff8a1f",
+    "hose": "#3b6fd4",
+    "haare": "#6b3f1f",
+    "hut": "#e5484d"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "oma",
+   "name": "Oma",
+   "rolle": "Der heimliche Star",
+   "look": "Weißer Dutt, runde Brille, lila Strickjacke, grüner Rock, roter Rollator.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#8e5bd6",
+    "hose": "#3e9b5a",
+    "haare": "#f1f1f1"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "opa",
+   "name": "Opa",
+   "rolle": "Erzählt die schlechtesten Witze",
+   "look": "Weißer Vollbart, Schiebermütze, rote Rautenweste, beige Hose.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#c23b3b",
+    "hose": "#d8c39a",
+    "haare": "#f1f1f1",
+    "hut": "#6e6252"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "papa",
+   "name": "Papa",
+   "rolle": "Tut cool, ist peinlich",
+   "look": "Sonnenbrille auf dem Kopf, Grillschürze, grünes Hemd, kleiner Bauch.",
+   "farben": {
+    "haut": "#e8b98c",
+    "shirt": "#3e9b5a",
+    "hose": "#2d3f66",
+    "haare": "#3a2a1c"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "mama",
+   "name": "Mama",
+   "rolle": "Die Einzige mit Plan",
+   "look": "Hoher roter Pferdeschwanz, rote Jacke, gelbes Shirt, Kaffeetasse.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#e5484d",
+    "hose": "#3b6fd4",
+    "haare": "#c8442a"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "nina",
+   "name": "Nina",
+   "rolle": "Kevins Schwester, filmt alles",
+   "look": "Lange schwarze Haare, lila Hoodie, Handy immer in der Hand.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#9b6bdf",
+    "hose": "#22252c",
+    "haare": "#15161a"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "rolle": "Bester Freund und „Trainer“",
+   "look": "Stirnband, Stachelhaare, gelbes Sportshirt, Klemmbrett.",
+   "farben": {
+    "haut": "#a8714a",
+    "shirt": "#ffd23d",
+    "hose": "#2d3f66",
+    "haare": "#1d1d1d"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "rolle": "Die Schlaue der Clique",
+   "look": "Große Brille, Zöpfe, Latzhose über gestreiftem Shirt.",
+   "farben": {
+    "haut": "#c98f61",
+    "shirt": "#4f8fe0",
+    "hose": "#4f8fe0",
+    "haare": "#3a2a1c"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "dachkinder",
+   "name": "Die Dach-Kinder",
+   "rolle": "Die drei Spötter („Digga…?“)",
+   "look": "Sitzen immer zu dritt oben auf Dächern und lachen Kevin aus.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#2fb59b",
+    "hose": "#444b5a",
+    "haare": "#d6a640"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "buergermeister",
+   "name": "Bürgermeister",
+   "rolle": "Chef der Stadt, Wichtigtuer",
+   "look": "Schwarzer Zylinder, Schnurrbart, goldene Amtskette, dunkler Anzug.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#1f2a44",
+    "hose": "#1f2a44",
+    "haare": "#2a2a2a",
+    "hut": "#111111"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "baecker",
+   "name": "Bäcker",
+   "rolle": "Besitzer der Bäckerei",
+   "look": "Hohe weiße Kochmütze, Mehl im Gesicht, weiße Jacke, kräftig.",
+   "farben": {
+    "haut": "#f0c090",
+    "shirt": "#f4f4f4",
+    "hose": "#8a8f99",
+    "haare": "#6b3f1f",
+    "hut": "#ffffff"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "postbote",
+   "name": "Postbote",
+   "rolle": "Kommt immer im falschen Moment",
+   "look": "Gelbe Mütze, riesige Posttasche.",
+   "farben": {
+    "haut": "#c98f61",
+    "shirt": "#2f5fb3",
+    "hose": "#2d3f66",
+    "haare": "#1d1d1d",
+    "hut": "#ffcf33"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  },
+  {
+   "id": "nachbarin",
+   "name": "Nachbarin",
+   "rolle": "Kommentiert alles über den Zaun",
+   "look": "Lockenwickler, Gießkanne, geblümter Kittel.",
+   "farben": {
+    "haut": "#f2c79a",
+    "shirt": "#e77fb0",
+    "hose": "#7a6a8a",
+    "haare": "#b07a4a"
+   },
+   "bilder": [],
+   "stand": "Plan"
+  }
+ ]
+}

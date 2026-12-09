@@ -266,6 +266,12 @@ function GH-Put($path, [byte[]]$bytes, $msg) { $u = "$GHR/contents/$path"; $cur 
   $sha = if ($cur -and $cur.sha) { ',"sha":"' + $cur.sha + '"' } else { '' }
   $json = '{"message":' + (ConvertTo-Json "$msg") + ',"branch":"feedback"' + $sha + ',"content":"' + [Convert]::ToBase64String($bytes) + '"}'
   $bf = Join-Path $env:TEMP 'gh_body.json'; [IO.File]::WriteAllText($bf, $json); $r = GH 'PUT' $u $bf; return [bool]($r -and $r.content) }
+function Send-FigFeedback($fb) {
+  if (-not (Test-Path $KITTOK)) { return 'Kein Kit-Schluessel eingetragen.' }
+  if (-not (Ensure-FeedbackBranch)) { return 'GitHub nicht erreichbar oder der Schluessel darf nicht schreiben.' }
+  $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
+  $js = ConvertTo-Json ([ordered]@{ art = 'figuren'; gesendet = (Get-Date -Format 'yyyy-MM-dd HH:mm'); wahl = @($fb.wahl); idee = "$($fb.idee)" }) -Depth 5
+  if (GH-Put "feedback/figuren/$stamp/wahl.json" ([Text.Encoding]::UTF8.GetBytes($js)) 'Figuren-Feedback') { LogIt "FIGUREN-FEEDBACK gesendet $stamp"; return 'ok' }; return 'Hochladen fehlgeschlagen.' }
 function Send-Feedback($v, $fb) {
   LogIt "FEEDBACK: sende $(@($fb.notes).Count) Notizen fuer $($v.name)"
   if (-not (Test-Path $KITTOK)) { return 'Kein Kit-Schluessel eingetragen.' }
@@ -317,6 +323,10 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/api/figuren' { $p = Join-Path $R 'figuren\figuren.json'; if (Test-Path $p) { Send $ctx ([IO.File]::ReadAllBytes($p)) } else { Send $ctx '{"figuren":[]}' } }
+      '/fbild' { $n = "$($q['n'])"; $p = $null; if ($n -match '^[A-Za-z0-9_.-]+\.(jpg|png)$') { $p = Join-Path $R "figuren\$n" }; SendFile $ctx $p }
+      '/api/figfeedback' { $body = (New-Object IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)).ReadToEnd(); $res = Send-FigFeedback ($body | ConvertFrom-Json)
+        Msg $(if ($res -eq 'ok') { 'Figuren-Feedback ist bei Claude angekommen.' } else { "Figuren-Feedback nicht gesendet: $res" }); Send $ctx (ConvertTo-Json @{ ok = ($res -eq 'ok'); msg = $res }) }
       '/api/zeitleiste' { $v = Find-Video $q['v']; $p = if ($v) { Join-Path $v.dir 'zeitleiste.json' }; if ($p -and (Test-Path $p)) { Send $ctx ([IO.File]::ReadAllBytes($p)) } else { Send $ctx '{}' } }
       '/zbild' { $v = Find-Video $q['v']; $n = 0; [void][int]::TryParse("$($q['n'])", [ref]$n); SendFile $ctx $(if ($v) { Join-Path $v.dir ('zeitleiste\{0:D2}.jpg' -f $n) }) }
       '/stimme' { $v = Find-Video $q['v']; Send-Range $ctx $(if ($v) { Join-Path $v.dir 'voice.mp3' }) 'audio/mpeg' }
