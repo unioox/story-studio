@@ -277,9 +277,9 @@ function Send-Feedback($v, $fb) {
   $kl = Join-Path $v.dir 'klein.mp4'; if ($fb.withVideo -and (Test-Path $kl)) { if (GH-Put "$base/klein.mp4" ([IO.File]::ReadAllBytes($kl)) 'Feedback-Video') { $notes.video_datei = 'klein.mp4' } }
   $js = ConvertTo-Json $notes -Depth 5; Set-Content (Join-Path $v.dir "feedback_$stamp.json") $js -Encoding UTF8
   if (GH-Put "$base/notizen.json" ([Text.Encoding]::UTF8.GetBytes($js)) "Feedback $($v.title)") { LogIt "FEEDBACK gesendet $base"; return 'ok' }; return 'Hochladen fehlgeschlagen.' }
-function Send-Range($ctx, $p) {
+function Send-Range($ctx, $p, $type = 'video/mp4') {
   if (-not ($p -and (Test-Path $p))) { Send $ctx '' 'text/plain' 404; return }
-  $fs = [IO.File]::OpenRead($p); $len = $fs.Length; $r = $ctx.Response; $r.ContentType = 'video/mp4'; $r.Headers.Add('Accept-Ranges', 'bytes'); $a = [long]0; $b = $len - 1
+  $fs = [IO.File]::OpenRead($p); $len = $fs.Length; $r = $ctx.Response; $r.ContentType = $type; $r.Headers.Add('Accept-Ranges', 'bytes'); $a = [long]0; $b = $len - 1
   $rg = $ctx.Request.Headers['Range']; if ($rg -and $rg -match 'bytes=(\d*)-(\d*)') { if ($matches[1]) { $a = [long]$matches[1] }; if ($matches[2]) { $b = [math]::Min([long]$matches[2], $len - 1) }; $r.StatusCode = 206; $r.Headers.Add('Content-Range', "bytes $a-$b/$len") }
   $n = $b - $a + 1; $r.ContentLength64 = $n; [void]$fs.Seek($a, 'Begin'); $buf = New-Object byte[] 262144; $left = $n
   try { while ($left -gt 0) { $k = $fs.Read($buf, 0, [int][math]::Min($buf.Length, $left)); if ($k -le 0) { break }; $r.OutputStream.Write($buf, 0, $k); $left -= $k } } catch {}
@@ -317,6 +317,9 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/api/zeitleiste' { $v = Find-Video $q['v']; $p = if ($v) { Join-Path $v.dir 'zeitleiste.json' }; if ($p -and (Test-Path $p)) { Send $ctx ([IO.File]::ReadAllBytes($p)) } else { Send $ctx '{}' } }
+      '/zbild' { $v = Find-Video $q['v']; $n = 0; [void][int]::TryParse("$($q['n'])", [ref]$n); SendFile $ctx $(if ($v) { Join-Path $v.dir ('zeitleiste\{0:D2}.jpg' -f $n) }) }
+      '/stimme' { $v = Find-Video $q['v']; Send-Range $ctx $(if ($v) { Join-Path $v.dir 'voice.mp3' }) 'audio/mpeg' }
       '/video' { $v = Find-Video $q['v']; $p = $null; if ($v) { $p = Join-Path $v.dir 'klein.mp4'; if (-not (Test-Path $p)) { $p = $v.mp4 } }; Send-Range $ctx $p }
       '/api/scenes' { $v = Find-Video $q['v']; $js = '{}'; if ($v) { $tl = Join-Path $v.dir 'story\timeline.ts'; if (Test-Path $tl) { $m = [regex]::Match((Get-Content $tl -Raw -Encoding UTF8), 'SHOT_REAL: Record<string, number> = (\{.*?\});'); if ($m.Success) { $js = $m.Groups[1].Value } } }; Send $ctx $js }
       '/api/feedback' { $body = (New-Object IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)).ReadToEnd(); $fb = $body | ConvertFrom-Json; $v = Find-Video $fb.v

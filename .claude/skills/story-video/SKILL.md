@@ -210,3 +210,9 @@ Texte/Hook/Story/Witze erfinden wir selbst; seine eigenen Figuren (Schlafmütze 
   Jede Person an ihrem Ort frontal + symmetrisch (PLACE). Schlüsselwort = Crash-Zoom (PUNCH). Opener = tiefer Luftflug die Straße runter + Crash-in auf die Figur.
 - Vor der tiefen Kamera muss frei sein: CityLife `aim` (Korridor Kamera->Figur), keine eigenen Story-Autos, Flat-Look ohne Mülltonnen.
 - Geräusche statt Wörtern: Lautwörter (z. B. Schluckauf) nie von der TTS-Stimme sprechen lassen -> echtes SFX (ElevenLabs sound-generation, xi-api-key proxy-injected), Wort aus Untertiteln (CAPS) nehmen.
+
+## Zeitleiste im Studio (seit 2026-12-09)
+Jedes fertige Video bekommt eine Zeitleiste (Knopf "🎞 Zeitleiste" im Studio: Szenen, Kamera mit Bildern, Untertitel, Stimme, Geräusche, Schnitte; Abspielen = Standbilder + Stimme oder das gerenderte Video).
+1. Kit: `VIDEO=NN npx tsx --tsconfig src/videos/NN/tsconfig.json src/engine/tools/zeitleiste.ts > zl.json` (stderr ignorieren)
+2. Ein Standbild pro Einstellung (Mitte zwischen den Schnitten aus zl.json `cuts`) mit stills_local.mjs rendern.
+3. `python3 System/mk_zeitleiste.py vX zl.json <stills_ordner>` → System/vX/zeitleiste.json + zeitleiste/NN.jpg, dann pushen.
