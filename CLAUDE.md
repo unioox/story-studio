@@ -1,7 +1,7 @@
 # Story Studio – Projekt-Gedächtnis (Kevin-Huss-TikTok-Storys)
 
 Der Nutzer schreibt Deutsch, kurz, oft vom Handy. Antworten: Deutsch, einfach, ohne Fachjargon. Er rendert auf seinem Windows-PC mit dem Story Studio.
-Ausführliche Video-Regeln: `.claude/skills/story-video/SKILL.md` (immer laden bei Video-Arbeit).
+Ausführliche Video-Regeln: `.claude/skills/story-video/SKILL.md` (immer laden bei Video-Arbeit). Figuren + Story-Baukasten: `FIGUREN_BIBEL.md`.
 
 ## Repos und Orte
 - **Kit (privat)**: `/home/user/ask-kit/code` (Remotion + three.js, TypeScript). Hochladen NUR mit `bash /home/user/ask-kit/tools/push_kit.sh "msg"` (Repo `unioox/story-kit`).
