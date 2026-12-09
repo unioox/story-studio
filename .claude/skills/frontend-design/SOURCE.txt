@@ -1,0 +1,1 @@
+Quelle: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design (Anthropic, Apache-2.0), unverändert übernommen am 2026-12-09.
