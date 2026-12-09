@@ -4,210 +4,249 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-/* Story Studio – Baustein-Look: Himmel wie in den Videos, Teile wie Spielzeugsteine (feste Kante unten statt weicher Schatten) */
-:root{
-  --sky:#cfe6ff;--sky2:#b7d9ff;--paper:#ffffff;--ink:#1d2433;--soft:#5b6478;--edge:#1d2433;
-  --grass:#2ea44f;--grass-d:#1d7a37;--brick:#e5484d;--brick-d:#a8262b;--sun:#ffc23d;--sun-d:#c98a00;--sea:#2f7bf6;--line:#d9e2ef;
+/* Story Studio v3 – ruhige Regie-Konsole. Markenzeichen: Bausteine nur dort, wo gehandelt wird (Hauptknoepfe, Fortschritt). */
+:root{--bg:#edf2f8;--surf:#ffffff;--surf2:#f5f8fc;--ink:#141a26;--soft:#5d677a;--mute:#8b94a6;--line:#e0e6ef;--edge:#141a26;
+  --go:#1f9d55;--go-d:#14703c;--stop:#d93a40;--stop-d:#9e2329;--sun:#f5b400;--sun-d:#b98700;--blue:#2c6be0;--chip:#eef2f8;
   --f:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif}
+html[data-theme=dark]{--bg:#0e131c;--surf:#161d2a;--surf2:#1c2433;--ink:#edf1f7;--soft:#a3adc0;--mute:#77829a;--line:#263043;--edge:#05080d;--chip:#212b3c;--blue:#6ea2ff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--f);font-variation-settings:'wdth' 100;background:var(--sky);color:var(--ink);height:100vh;overflow:hidden;font-size:15px}
-/* Huegel unten wie die Stadt im Hintergrund */
-body:before{content:"";position:fixed;left:-10%;right:-10%;bottom:-50vh;height:62vh;z-index:-1;border-radius:50% 50% 0 0;background:#9fd88f;box-shadow:30vw 6vh 0 0 #8ccd7c,-34vw 9vh 0 0 #8ccd7c}
-button,input,textarea{font-family:inherit}
-:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-.app{display:grid;grid-template-columns:290px auto 1fr;grid-template-rows:auto 1fr;gap:22px 26px;padding:18px 26px 22px;height:100vh}
-header{grid-column:1/-1;display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:27px;letter-spacing:-.4px;font-variation-settings:'wdth' 82}
-.logo .stud{width:38px;height:30px;background:var(--sun);border:2.5px solid var(--edge);border-radius:6px;position:relative;box-shadow:0 4px 0 var(--edge)}
-.logo .stud:before,.logo .stud:after{content:"";position:absolute;top:-8px;width:11px;height:6px;background:var(--sun);border:2.5px solid var(--edge);border-bottom:0;border-radius:3px 3px 0 0}
-.logo .stud:before{left:4px}.logo .stud:after{right:4px}
-.logo small{display:block;font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0;font-variation-settings:'wdth' 100}
-.steps{display:flex;gap:6px;margin-left:auto;counter-reset:st}
-.step{display:flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:999px;background:rgba(255,255,255,.55);font-size:14px;font-weight:600;color:var(--soft)}
-.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--soft);font-size:13px;border:2px solid var(--line)}
-.step.on{background:#fff;color:var(--ink)}.step.on b{background:var(--grass);border-color:var(--grass-d);color:#fff}
-/* Knoepfe = Bausteine */
-.btn{cursor:pointer;font-weight:700;font-size:14px;border-radius:12px;padding:10px 14px;color:var(--ink);background:var(--paper);border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge);display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .06s,box-shadow .06s}
-.btn:hover{background:#f3f7fd}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
-.btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:0 4px 0 var(--edge)}
-.btn.quiet{border-color:transparent;box-shadow:none;background:rgba(255,255,255,.6);font-weight:600;white-space:nowrap;padding:9px 10px;font-size:13px}
-.btn.quiet:hover{background:#fff}
-.go{font-size:24px;font-weight:800;padding:16px 30px;border-radius:16px;color:#fff;background:var(--grass);border-color:var(--grass-d);box-shadow:0 6px 0 var(--grass-d);letter-spacing:-.3px}
-.go:hover{background:#34b358}.go:active{box-shadow:0 2px 0 var(--grass-d)}.go:disabled{box-shadow:0 6px 0 var(--grass-d)}
-.stop{color:#fff;background:var(--brick);border-color:var(--brick-d);box-shadow:0 4px 0 var(--brick-d)}.stop:hover{background:#ee5a5f}.stop:active{box-shadow:0 1px 0 var(--brick-d)}.stop:disabled{box-shadow:0 4px 0 var(--brick-d)}
-.sunb{background:var(--sun);border-color:var(--sun-d);box-shadow:0 4px 0 var(--sun-d)}.sunb:hover{background:#ffcc5c}.sunb:active{box-shadow:0 1px 0 var(--sun-d)}
-.panel{background:var(--paper);border:2px solid var(--edge);border-radius:16px;box-shadow:0 5px 0 var(--edge)}
-/* Videoliste */
-.side{display:flex;flex-direction:column;gap:10px;min-height:0}
-.side h3{font-size:16px;font-weight:700}
-.lbl{font-size:14px;font-weight:700;color:var(--ink)}
-.list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:6px}
-.vid{display:flex;gap:12px;padding:8px;border-radius:11px;cursor:pointer;border:2px solid transparent}
-.vid:hover{background:#f1f6fd}
-.vid.sel{background:#fff6dc;border-color:var(--sun-d)}
-.vid img{width:48px;height:85px;object-fit:cover;border-radius:7px;background:var(--sky2);flex:none;border:2px solid var(--edge)}
-.vid b{display:block;font-size:15px;line-height:1.2;margin-bottom:5px;font-weight:700}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px}
-.b-neu{background:#dcebff;color:#1b56b8}.b-halb{background:#fff0c7;color:#8a5d00}.b-bilder{background:#ffe1e2;color:#a8262b}.b-fertig{background:#d6f5de;color:#1d7a37}
-.mini{height:6px;border-radius:3px;background:#e7edf6;margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--grass)}
-.vid small{color:var(--soft);font-size:12px;font-weight:500}
-.where{font-size:12px;color:var(--soft);word-break:break-all}
-.row2{display:flex;gap:8px}.row2 .btn{flex:1}
-/* Handy = das Herzstueck */
+body{font-family:var(--f);background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;font-size:15px;line-height:1.4}
+button,input,textarea{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:minmax(250px,300px) auto minmax(380px,1fr);grid-template-rows:auto 1fr;gap:20px 28px;padding:16px 28px 22px;height:100vh}
+/* Kopfzeile */
+header{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.3px}
+.logo .stud{width:26px;height:20px;background:var(--sun);border-radius:4px;position:relative;box-shadow:0 3px 0 var(--sun-d)}
+.logo .stud:before,.logo .stud:after{content:"";position:absolute;top:-5px;width:8px;height:5px;background:var(--sun);border-radius:2px 2px 0 0}
+.logo .stud:before{left:3px}.logo .stud:after{right:3px}
+.logo small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.steps{display:flex;gap:4px;margin-left:auto;align-items:center}
+.step{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;font-size:14px;font-weight:600;color:var(--mute)}
+.step b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid var(--line);color:var(--mute)}
+.step.on{color:var(--ink)}.step.on b{background:var(--go);border-color:var(--go);color:#fff}
+.steps i{width:18px;height:1.5px;background:var(--line)}
+/* Knoepfe */
+.btn{cursor:pointer;font-weight:650;font-size:14px;border-radius:10px;padding:9px 13px;background:var(--surf);border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--chip)}
+.btn.icon{padding:8px;width:38px;height:38px}
+.brick{border:0;color:#fff;font-weight:750;transition:transform .06s,box-shadow .06s}
+.brick:active:not(:disabled){transform:translateY(3px)}
+.go{background:var(--go);box-shadow:0 5px 0 var(--go-d);font-size:20px;padding:15px 22px;border-radius:12px;letter-spacing:-.2px}
+.go:hover{background:#22ad5e}.go:active:not(:disabled){box-shadow:0 2px 0 var(--go-d)}
+.stop{background:var(--stop);box-shadow:0 4px 0 var(--stop-d)}.stop:active:not(:disabled){box-shadow:0 1px 0 var(--stop-d)}
+.sunb{background:var(--sun);box-shadow:0 4px 0 var(--sun-d);color:#141a26}.sunb:active:not(:disabled){box-shadow:0 1px 0 var(--sun-d)}
+.sec{font-size:13px;font-weight:700;color:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* Galerie */
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.list{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;padding:2px 4px 2px 0}
+.vid{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--surf2);outline:2px solid transparent;outline-offset:2px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid:hover{outline-color:var(--line)}
+.vid.sel{outline:3px solid var(--sun);outline-offset:2px}
+.vid .vi{position:absolute;inset:auto 0 0 0;padding:28px 9px 9px;background:linear-gradient(transparent,rgba(5,8,13,.85));color:#fff}
+.vid .vi b{display:block;font-size:14px;line-height:1.15;font-weight:700}
+.vid .mini{height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:7px;overflow:hidden}.vid .mini i{display:block;height:100%;background:#4fd98a}
+.badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(5,8,13,.65);color:#fff}
+.b-fertig{background:var(--go)}.b-halb{background:var(--sun);color:#141a26}.b-bilder{background:var(--stop)}
+.where{font-size:12px;color:var(--mute);word-break:break-all}
+/* Handy = TikTok-Vorschau */
 .phonewrap{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0}
-.phone{position:relative;height:min(700px,calc(100vh - 140px));aspect-ratio:9/19.2;border-radius:40px;padding:10px;background:var(--edge);box-shadow:0 8px 0 #0d121c}
-.screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:var(--sky2)}
-.screen img{width:100%;height:100%;object-fit:cover}
-.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:var(--edge);border-radius:20px;z-index:2}
-.live{position:absolute;top:40px;left:12px;background:var(--brick);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:7px;display:none;animation:pulse 1.4s infinite}
+.phone{position:relative;height:min(720px,calc(100vh - 130px));aspect-ratio:9/19.3;border-radius:42px;padding:9px;background:#05080d;box-shadow:0 0 0 1px #2a3242,0 30px 60px -30px rgba(5,8,13,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#05080d;cursor:pointer}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:22px;background:#05080d;border-radius:20px;z-index:3}
+.tt{position:absolute;inset:0;z-index:2;color:#fff;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tt .tabs{position:absolute;top:40px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;opacity:.9}.tt .tabs b{border-bottom:2px solid #fff;padding-bottom:3px;margin-left:14px}
+.tt .rail{position:absolute;right:9px;bottom:96px;display:flex;flex-direction:column;align-items:center;gap:15px;font-size:11px;font-weight:700}
+.tt .rail div{display:flex;flex-direction:column;align-items:center;gap:2px}.tt .rail svg{width:28px;height:28px;fill:#fff;stroke:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tt .ava{width:40px;height:40px;border-radius:50%;background:var(--sun);border:2px solid #fff;display:grid;place-items:center;color:#141a26;font-weight:800;font-size:16px;text-shadow:none}
+.tt .meta{position:absolute;left:12px;right:62px;bottom:20px;font-size:13px;line-height:1.35}
+.tt .meta b{font-size:14px;display:block;margin-bottom:4px}
+.tt .meta p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tt .meta .ht{font-weight:700}
+.tt .meta .snd{margin-top:6px;font-size:12px;display:flex;gap:6px;align-items:center;opacity:.9}
+.tt .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.tt .bar i{display:block;height:100%;width:0;background:#fff}
+.live{position:absolute;top:66px;left:12px;z-index:3;background:var(--stop);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:6px;display:none;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.55}}
-.phonecap{font-size:13px;color:var(--soft);font-weight:500}
-/* rechte Seite */
-.main{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;padding:4px 8px 60px 2px}
-.title{font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-1px;font-variation-settings:'wdth' 80;max-width:18ch}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.7);font-size:14px;font-weight:600;color:var(--soft)}
-.render{display:grid;grid-template-columns:1fr auto;gap:18px;padding:18px 20px 20px}
+.phonecap{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+/* rechte Spalte */
+.main{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:0 6px 40px 2px}
+.title{font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.8px;font-variation-settings:'wdth' 85}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:3px 9px;border-radius:6px;background:var(--chip);font-size:13px;font-weight:600;color:var(--soft)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
 .rtop{display:flex;align-items:baseline;gap:12px}
-.rtop b{font-size:21px;font-weight:800;letter-spacing:-.3px}
-#pct{margin-left:auto;font-size:30px;font-weight:800;font-variation-settings:'wdth' 75;font-variant-numeric:tabular-nums}
-/* Fortschritt aus 20 Steinen */
-.ring{--p:0;height:30px;margin:10px 0 8px;border-radius:6px;background:linear-gradient(90deg,var(--grass) calc(var(--p)*1%),#e4eaf3 0);
-  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent 0 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 4px),transparent 0 5%)}
+.rtop b{font-size:17px;font-weight:750}
+#pct{margin-left:auto;font-size:26px;font-weight:800;font-variation-settings:'wdth' 75;font-variant-numeric:tabular-nums}
+.ring{--p:0;height:22px;margin:10px 0 6px;background:linear-gradient(90deg,var(--go) calc(var(--p)*1%),var(--chip) 0);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 3px),transparent 0 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 3px),transparent 0 5%);border-radius:4px}
 .ring span{display:none}
-.rinfo{min-width:0}.rinfo>div{color:var(--soft);font-size:14px;font-weight:500}
-.rbtns{display:flex;flex-direction:column;gap:9px;min-width:230px}
-.postbox{margin-top:14px;display:none;flex-direction:column;gap:9px}.postbox.on{display:flex}
-.pinfo{display:flex;gap:6px;flex-wrap:wrap}.pinfo span{background:#f1f5fb;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600;color:var(--soft)}
-.when{font-size:15px;font-weight:700;color:var(--grass-d)}
-.chk{display:flex;flex-direction:column;gap:5px}.chk label{display:flex;gap:9px;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}.chk input{width:19px;height:19px;accent-color:var(--grass)}.chk label.ok{color:var(--soft);text-decoration:line-through}
-.fast{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}.fast input{width:18px;height:18px;accent-color:var(--grass)}
-.copy{padding:14px 16px}
-.copy .row{display:flex;gap:12px;align-items:flex-start}
-.copy p{flex:1;font-size:16px;line-height:1.5;font-weight:500;white-space:pre-wrap;max-width:68ch}
-.tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}.tag{background:#e3efff;color:#1b56b8;padding:3px 10px;border-radius:7px;font-weight:600;font-size:15px}
-.cbtn{flex:none;padding:7px 13px;font-size:14px}
-.cbtn.ok{background:#d6f5de;border-color:var(--grass-d)}
-.all{padding:12px}
-.post{font-size:14px;color:var(--soft);font-weight:500}
-.toast{position:fixed;right:24px;bottom:18px;background:var(--edge);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;max-width:80vw;text-align:center;box-shadow:0 4px 0 #0d121c}
-.toast.err{background:var(--brick);box-shadow:0 4px 0 var(--brick-d)}
-/* Pruefen-Fenster */
-.modal{position:fixed;inset:0;background:rgba(29,36,51,.55);display:none;z-index:50;align-items:center;justify-content:center}
+#rsub{color:var(--soft);font-size:14px;min-height:20px}
+.ract{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-top:14px;align-items:stretch}
+.ract .go{grid-row:span 1}
+.toggle{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:550;color:var(--soft);cursor:pointer;margin-top:12px}.toggle input{width:17px;height:17px;accent-color:var(--go)}
+/* Mehr-Menue */
+.more{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:250px;display:none;box-shadow:0 18px 40px -16px rgba(5,8,13,.35)}
+.menu.on{display:block}
+.menu button,.menu label{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;border:0;background:none;font-size:14px;font-weight:550;cursor:pointer;text-align:left}
+.menu button:hover,.menu label:hover{background:var(--chip)}.menu button:disabled{opacity:.4}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.menu input{width:16px;height:16px;accent-color:var(--go)}
+/* Posten-Karte */
+.post-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.ptext{background:var(--surf2);border-radius:12px;padding:14px}
+.ptext p{font-size:16px;line-height:1.5;white-space:pre-wrap;max-width:68ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tag{color:var(--blue);font-weight:650;font-size:15px}
+.pin{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.pin span{flex:1}.pin small{color:var(--mute);font-size:12px;font-weight:600;display:block}
+.prow{display:flex;gap:8px;flex-wrap:wrap}
+.cbtn.ok{border-color:var(--go);color:var(--go)}
+.postbox{display:none;flex-direction:column;gap:10px}.postbox.on{display:flex}
+.pinfo{display:flex;gap:6px;flex-wrap:wrap}.pinfo span{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:600;color:var(--soft)}
+.when{font-size:15px;font-weight:700;color:var(--go)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.chk label{display:flex;gap:9px;align-items:center;font-weight:550;font-size:14px;cursor:pointer}.chk input{width:17px;height:17px;accent-color:var(--go)}.chk label.ok{color:var(--mute);text-decoration:line-through}
+.post{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;max-width:80vw;text-align:center;z-index:70}
+.toast.err{background:var(--stop);color:#fff}
+/* Pruefen */
+.modal{position:fixed;inset:0;background:rgba(5,8,13,.55);display:none;z-index:50;align-items:center;justify-content:center}
 .modal.on{display:flex}
-.mbox{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:20px;width:min(1180px,96vw);height:min(820px,94vh)}
-.mvid{height:100%;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;border:2px solid var(--edge)}.mvid video{width:100%;height:100%;object-fit:contain;background:#000}
+.mbox{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:20px;width:min(1180px,96vw);height:min(820px,94vh);background:var(--surf);border-radius:18px;border:1px solid var(--line)}
+.mvid{height:100%;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden}.mvid video{width:100%;height:100%;object-fit:contain;background:#000}
 .mside{display:flex;flex-direction:column;gap:11px;min-height:0}
-.mside .title{font-size:28px;max-width:none}
-.scene{font-size:15px;font-weight:700;color:var(--sea)}
+.mside .title{font-size:26px}
+.scene{font-size:14px;font-weight:700;color:var(--blue)}
 .notes{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:80px}
-.note{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;background:#f4f7fc;cursor:pointer;font-weight:500;font-size:15px}
-.note b{color:var(--brick-d);flex:none;min-width:58px;font-variant-numeric:tabular-nums}.note i{color:var(--soft);font-style:normal;font-size:13px;display:block}
-.note .x{margin-left:auto;color:var(--soft);cursor:pointer}
-.big{font-size:18px;padding:14px 18px}
-.mark{background:var(--sun);border-color:var(--sun-d);box-shadow:0 5px 0 var(--sun-d);font-size:19px}
-.drop{border:2px dashed #b9c6da;border-radius:12px;padding:12px;text-align:center;color:var(--soft);font-weight:600;font-size:14px;cursor:pointer}
-.drop.on{border-color:var(--sea);color:var(--sea);background:#eef5ff}
+.note{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;background:var(--surf2);cursor:pointer;font-size:15px}
+.note b{color:var(--stop);flex:none;min-width:58px;font-variant-numeric:tabular-nums}.note i{color:var(--mute);font-style:normal;font-size:13px;display:block}
+.note .x{margin-left:auto;color:var(--mute);cursor:pointer}
+.big{font-size:17px;padding:13px 18px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--soft);font-weight:600;font-size:14px;cursor:pointer}
+.drop.on{border-color:var(--blue);color:var(--blue)}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{height:54px;border-radius:6px}
-.empty{color:var(--soft);font-weight:500;font-size:14px}
-textarea{width:100%;min-height:58px;background:#f8fafd;border:2px solid var(--line);border-radius:10px;color:var(--ink);font:500 15px var(--f);padding:10px;resize:vertical}
-textarea:focus{border-color:var(--sea);outline:none}
-::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:#b9c6da;border-radius:8px}
-
-/* Dunkel-Modus (Knopf oben rechts) – Nachthimmel wie im Nacht-Look der Videos */
-html[data-theme=dark]{--sky:#16203a;--sky2:#22304f;--paper:#222c42;--ink:#eef2f9;--soft:#9ba7c0;--edge:#070b14;--line:#34415e;--sea:#6aa5ff}
-html[data-theme=dark] body:before{background:#1f4a35;box-shadow:30vw 6vh 0 0 #1a3f2d,-34vw 9vh 0 0 #1a3f2d}
-html[data-theme=dark] .btn:hover{background:#2b3650}
-html[data-theme=dark] .btn.quiet,html[data-theme=dark] .step,html[data-theme=dark] .chip{background:rgba(255,255,255,.07)}
-html[data-theme=dark] .btn.quiet:hover,html[data-theme=dark] .step.on{background:var(--paper)}
-html[data-theme=dark] .step b{background:var(--paper)}
-html[data-theme=dark] .sunb{color:#1d2433}
-html[data-theme=dark] .vid:hover{background:#2a3550}
-html[data-theme=dark] .vid.sel{background:#3a3420}
-html[data-theme=dark] .mini,html[data-theme=dark] .pinfo span{background:#2e3a55}
-html[data-theme=dark] .ring{background:linear-gradient(90deg,var(--grass) calc(var(--p)*1%),#34415e 0)}
-html[data-theme=dark] .tag{background:#263c63;color:#9cc2ff}
-html[data-theme=dark] .b-neu{background:#263c63;color:#9cc2ff}.b-halb{}
-html[data-theme=dark] .b-halb{background:#4a3c14;color:#ffd77a}html[data-theme=dark] .b-bilder{background:#4d2326;color:#ffa3a6}html[data-theme=dark] .b-fertig{background:#1c4429;color:#86e3a0}
-html[data-theme=dark] .when{color:#5fd383}
-html[data-theme=dark] .note{background:#2a3550}html[data-theme=dark] .note b{color:#ff8a8e}
-html[data-theme=dark] textarea{background:#1b2336}
-html[data-theme=dark] .drop.on{background:#22304f}
-html[data-theme=dark] .cbtn.ok{background:#1c4429}
-html[data-theme=dark] .modal{background:rgba(0,0,0,.6)}
-.themeb{min-width:44px;font-size:17px;padding:8px 11px}
-@media (max-width:1100px){body{overflow:auto;height:auto}.app{grid-template-columns:1fr;height:auto}.phone{height:520px}.side .list{max-height:300px}.render{grid-template-columns:1fr}.steps{display:none}.mbox{grid-template-columns:1fr;overflow:auto}.mvid{height:420px;margin:0 auto}}
+.empty{color:var(--mute);font-size:14px}
+.lbl{font-size:14px;font-weight:700}
+textarea{width:100%;min-height:58px;background:var(--surf2);border:1px solid var(--line);border-radius:10px;font:500 15px var(--f);padding:10px;resize:vertical}
+textarea:focus{border-color:var(--blue);outline:none}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+@media (max-width:1150px){body{overflow:auto;height:auto}.app{grid-template-columns:1fr;height:auto}.phone{height:560px}.list{grid-template-columns:repeat(4,1fr);max-height:none}.steps{display:none}.mbox{grid-template-columns:1fr;overflow:auto}.mvid{height:420px;margin:0 auto}.chk{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>
-function themeSet(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}document.querySelectorAll('.themei').forEach(x=>x.textContent=t==='dark'?'☀️':'🌙')}
+function themeSet(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}document.querySelectorAll('.themei').forEach(x=>x.innerHTML=t==='dark'?IC.sun:IC.moon)}
 function themeToggle(){themeSet(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+const IC={sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'};
 (()=>{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.dataset.theme=t;document.addEventListener('DOMContentLoaded',()=>themeSet(t))})();
 </script>
 </head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12l5 5L21 4"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+ <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M4 21h16"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+ <symbol id="t-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+ <symbol id="t-com" viewBox="0 0 24 24"><path d="M12 3c5 0 9 3.6 9 8s-4 8-9 8a10 10 0 0 1-3-.4L4 21l1.2-4A7.6 7.6 0 0 1 3 11c0-4.4 4-8 9-8z"/></symbol>
+ <symbol id="t-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+ <symbol id="t-share" viewBox="0 0 24 24"><path d="M14 4l8 8-8 8v-5c-6 0-9 2-12 6 1-6 4-11 12-11z"/></symbol>
+</svg>
 <div class="app">
   <header>
-    <div class="logo"><span class="stud" aria-hidden="true"></span><div>Story Studio<small>Neue Videos von Claude kommen von selbst</small></div></div>
-    <div class="steps"><div class="step on" id="s1"><b>1</b>Auswählen</div><div class="step" id="s2"><b>2</b>Rendern</div><div class="step" id="s3"><b>3</b>Text kopieren</div><div class="step" id="s4"><b>4</b>Hochladen</div></div>
-    <button class="btn themeb" onclick="themeToggle()" title="Hell / Dunkel umschalten" aria-label="Hell oder dunkel umschalten"><span class="themei">🌙</span></button>
-    <button class="btn sunb" id="upd" onclick="update()">⬆ Update holen</button>
+    <div class="logo"><span class="stud" aria-hidden="true"></span>Story Studio<small>Neue Videos von Claude kommen von selbst</small></div>
+    <div class="steps"><div class="step on" id="s1"><b>1</b>Auswählen</div><i></i><div class="step" id="s2"><b>2</b>Rendern</div><i></i><div class="step" id="s3"><b>3</b>Text kopieren</div><i></i><div class="step" id="s4"><b>4</b>Hochladen</div></div>
+    <button class="btn icon ghost" onclick="themeToggle()" title="Hell oder dunkel" aria-label="Hell oder dunkel umschalten"><span class="themei" style="display:flex"></span></button>
+    <button class="btn brick sunb" id="upd" onclick="update()"><svg class="i"><use href="#i-down"/></svg>Update holen</button>
   </header>
   <section class="side">
-    <h3>Deine Videos</h3>
-    <div class="list panel" id="list"></div>
-    <button class="btn quiet" id="archbtn" onclick="ARCH=!ARCH;loadVideos()">Archiv zeigen</button>
-    <div class="row2"><button class="btn quiet" onclick="api('folder')">📁 Fertige</button><button class="btn quiet" onclick="api('where')">⚙ Speicherort</button></div>
-    <div class="row2"><button class="btn quiet" onclick="api('claude')">💬 Claude</button><button class="btn quiet" onclick="kitKey()">🔑 Kit-Schlüssel</button></div>
+    <div class="sec">Deine Videos <button class="btn ghost" id="archbtn" style="padding:4px 8px;font-size:13px" onclick="ARCH=!ARCH;loadVideos()">Archiv</button></div>
+    <div class="list" id="list"></div>
     <div class="where" id="where"></div>
   </section>
   <section class="phonewrap">
-    <div class="phone"><div class="screen"><div class="notch"></div><div class="live" id="live">● Live</div><img id="pic" alt="Vorschau des Videos"></div></div>
+    <div class="phone"><div class="screen" id="screen" onclick="phoneSound()">
+      <img id="pic" alt="Vorschau"><video id="pvid" muted loop playsinline style="display:none"></video>
+      <div class="notch"></div><div class="live" id="live">● Live beim Rendern</div>
+      <div class="tt">
+        <div class="tabs">Folge ich<b>Für dich</b></div>
+        <div class="rail"><div class="ava">K</div><div><svg><use href="#t-heart"/></svg>0</div><div><svg><use href="#t-com"/></svg>0</div><div><svg><use href="#t-save"/></svg>0</div><div><svg><use href="#t-share"/></svg>Teilen</div></div>
+        <div class="meta"><b>@dein_kanal</b><p><span id="ttcap"></span> <span class="ht" id="tttags"></span></p><div class="snd">♫ Originalton</div></div>
+        <div class="bar"><i id="ttbar"></i></div>
+      </div>
+    </div></div>
     <div class="phonecap" id="piccap"></div>
   </section>
   <section class="main">
-    <div><div class="title" id="title">…</div><div class="chips" id="chips" style="margin-top:12px"></div></div>
-    <div class="panel render">
-      <div class="rinfo">
-        <div class="rtop"><b id="rhead">Bereit</b><span id="pct">0%</span></div>
-        <div class="ring" id="ring"><span></span></div>
-        <div id="rsub"></div>
-        <div id="postbox" class="postbox"></div>
+    <div><div class="title" id="title">…</div><div class="chips" id="chips"></div></div>
+    <div class="card">
+      <div class="rtop"><b id="rhead">Bereit</b><span id="pct">0%</span></div>
+      <div class="ring" id="ring"><span></span></div>
+      <div id="rsub"></div>
+      <div class="ract">
+        <button class="btn brick go" id="go" onclick="render()"><svg class="i" style="width:20px;height:20px"><use href="#i-play"/></svg>Rendern</button>
+        <button class="btn brick stop" id="stop" onclick="api('stop')" title="Rendern anhalten"><svg class="i"><use href="#i-stop"/></svg>Stopp</button>
+        <button class="btn" id="open" onclick="api('open',sel)" title="Fertiges Video öffnen"><svg class="i"><use href="#i-eye"/></svg>Ansehen</button>
+        <div class="more"><button class="btn icon" style="height:100%" onclick="menuT(event)" aria-label="Mehr"><svg class="i"><use href="#i-more"/></svg></button>
+          <div class="menu" id="menu">
+            <label><input type="checkbox" id="fast"> Schnell rendern (Eevee)</label>
+            <label title="Nach dem Update neue oder geänderte Videos sofort rendern"><input type="checkbox" id="auto" onchange="try{localStorage.setItem('auto',this.checked?'1':'0')}catch(e){}"> Neue Videos automatisch rendern</label>
+            <hr>
+            <button id="reset" onclick="resetV()"><svg class="i"><use href="#i-redo"/></svg>Komplett neu rendern</button>
+            <button id="hide" onclick="hideV()"><svg class="i"><use href="#i-hide"/></svg>Ausblenden</button>
+            <hr>
+            <button onclick="api('folder')"><svg class="i"><use href="#i-folder"/></svg>Ordner mit fertigen Videos</button>
+            <button onclick="api('where')"><svg class="i"><use href="#i-pin"/></svg>Speicherort ändern</button>
+            <button onclick="api('claude')"><svg class="i"><use href="#i-chat"/></svg>Claude öffnen</button>
+            <button onclick="kitKey()"><svg class="i"><use href="#i-key"/></svg>Kit-Schlüssel eingeben</button>
+          </div></div>
       </div>
-      <div class="rbtns">
-        <button class="btn go" id="go" onclick="render()">▶ Rendern</button>
-        <label class="fast"><input type="checkbox" id="fast"> Schnell rendern (Eevee)</label>
-        <div class="row2"><button class="btn stop" id="stop" onclick="api('stop')">■ Stopp</button><button class="btn" id="open" onclick="api('open',sel)">▶ Ansehen</button></div>
-        <button class="btn" onclick="openPr()">🔍 Prüfen und an Claude schicken</button>
-        <button class="btn" onclick="zlOpen(sel,(V.find(x=>x.name===sel)||{}).status==='fertig')">🎞 Zeitleiste</button>
-        <div class="row2"><button class="btn quiet" id="reset" onclick="resetV()">🔄 Neu rendern</button><button class="btn quiet" id="hide" onclick="hideV()">Ausblenden</button></div>
-        <label class="fast" title="Nach dem Update neue oder geänderte Videos sofort rendern"><input type="checkbox" id="auto" onchange="try{localStorage.setItem('auto',this.checked?'1':'0')}catch(e){}"> Neue Videos automatisch rendern</label>
+      <div class="prow" style="margin-top:10px">
+        <button class="btn" onclick="openPr()"><svg class="i"><use href="#i-flag"/></svg>Prüfen und an Claude schicken</button>
+        <button class="btn" onclick="zlOpen(sel,(V.find(x=>x.name===sel)||{}).status==='fertig')"><svg class="i"><use href="#i-film"/></svg>Zeitleiste</button>
       </div>
     </div>
-    <div class="lbl">TikTok-Text</div>
-    <div class="panel copy"><div class="row"><p id="cap"></p><button class="btn cbtn" onclick="cp('cap',this)">Kopieren</button></div></div>
-    <div class="lbl">Hashtags</div>
-    <div class="panel copy"><div class="row"><div class="tags" id="tags"></div><button class="btn cbtn" onclick="cp('tags',this)">Kopieren</button></div></div>
-    <div class="lbl">Angepinnter Kommentar</div>
-    <div class="panel copy"><div class="row"><p id="pin"></p><button class="btn cbtn" onclick="cp('pin',this)">Kopieren</button></div></div>
-    <button class="btn sunb all" onclick="cp('all',this)">Text und Hashtags zusammen kopieren</button>
-    <div class="post" id="post"></div>
+    <div class="card post-grid">
+      <div class="sec" style="font-size:15px;color:var(--ink)">Posten auf TikTok</div>
+      <div class="ptext"><p id="cap"></p><div class="tags" id="tags"></div></div>
+      <div class="prow"><button class="btn brick sunb cbtn" onclick="cp('all',this)"><svg class="i"><use href="#i-copy"/></svg>Text und Hashtags kopieren</button><button class="btn cbtn" onclick="cp('cap',this)">Nur Text</button><button class="btn cbtn" onclick="cp('tags',this)">Nur Hashtags</button></div>
+      <div class="pin"><span><small>Angepinnter Kommentar</small><span id="pin"></span></span><button class="btn cbtn" onclick="cp('pin',this)"><svg class="i"><use href="#i-copy"/></svg>Kopieren</button></div>
+      <div id="postbox" class="postbox"></div>
+      <div class="post" id="post"></div>
+    </div>
   </section>
 </div>
 <div class="toast" id="toast">Starte …</div>
-<div class="modal" id="pr"><div class="panel mbox">
+<div class="modal" id="pr"><div class="mbox">
   <div class="mvid"><video id="pv" controls playsinline></video></div>
   <div class="mside">
-    <div style="display:flex;align-items:center;gap:10px"><div class="title" id="prt">Prüfen</div><button class="btn" style="margin-left:auto" onclick="closePr()">✕ Schließen</button></div>
+    <div style="display:flex;align-items:center;gap:10px"><div class="title" id="prt">Prüfen</div><button class="btn" style="margin-left:auto" onclick="closePr()">Schließen</button></div>
     <div class="scene" id="prs">Szene: –</div>
-    <button class="btn mark big" onclick="mark()">✋ Hier stimmt was nicht</button>
-    <div class="lbl">Deine Notizen <span style="font-weight:500;color:var(--soft)">(anklicken springt hin, alles geht erst beim Senden raus)</span></div>
+    <button class="btn brick sunb big" onclick="mark()"><svg class="i"><use href="#i-flag"/></svg>Hier stimmt was nicht</button>
+    <div class="lbl">Deine Notizen <span style="font-weight:500;color:var(--mute)">(anklicken springt hin, alles geht erst beim Senden raus)</span></div>
     <div class="notes" id="nl"></div>
     <div class="lbl">Ideen und Wünsche</div>
     <textarea id="idea" oninput="saveDraft()" placeholder="z. B. Musik leiser, Kevin öfter zeigen, neue Idee für ein Video …"></textarea>
-    <div class="drop" id="drop">📊 TikTok-Statistik-Screenshots hierher ziehen oder klicken<input type="file" id="fi" accept="image/*" multiple style="display:none"><div class="thumbs" id="th"></div></div>
-    <label class="fast" style="justify-content:flex-start"><input type="checkbox" id="wv" checked> Kleine Video-Version mitschicken</label>
-    <button class="btn go big" id="sendb" onclick="sendFb()">📤 An Claude senden</button>
+    <div class="drop" id="drop">TikTok-Statistik-Screenshots hierher ziehen oder klicken<input type="file" id="fi" accept="image/*" multiple style="display:none"><div class="thumbs" id="th"></div></div>
+    <label class="toggle" style="margin:0"><input type="checkbox" id="wv" checked> Kleine Video-Version mitschicken</label>
+    <button class="btn brick go big" id="sendb" onclick="sendFb()">An Claude senden</button>
   </div></div></div>
 
 <script>
@@ -218,12 +257,12 @@ const BAD={neu:'Neu',halb:'Halb fertig',bilder:'Bilder fertig',fertig:'Fertig'};
 async function api(a,v){await fetch('/api/'+a+(v?'?v='+encodeURIComponent(v):'')).catch(()=>{});setTimeout(loadVideos,400)}
 let ARCH=false;setInterval(()=>{try{drawPost(V.find(x=>x.name===sel))}catch(e){}},30000);
 function nextPost(){const n=new Date(),t=new Date(n);t.setHours(18,0,0,0);let lbl='heute';if(n>new Date(n.getFullYear(),n.getMonth(),n.getDate(),19,0)){t.setDate(t.getDate()+1);lbl='morgen'}
-  const m=Math.round((t-n)/60000);if(m<=0)return '🟢 Jetzt ist beste Zeit zum Hochladen (17:30–19:00)!';const h=Math.floor(m/60);return `⏰ Beste Zeit: ${lbl} 18:00 – in ${h?h+' Std ':''}${m%60} Min`}
-const STEPS=[['pr','🔍 Geprüft'],['txt','📋 Text + Hashtags kopiert'],['up','📲 Auf TikTok hochgeladen'],['pin','📌 Pin-Kommentar gesetzt']];
+  const m=Math.round((t-n)/60000);if(m<=0)return 'Jetzt ist die beste Zeit zum Hochladen (17:30 bis 19:00)';const h=Math.floor(m/60);return `Beste Zeit zum Hochladen: ${lbl} 18:00, in ${h?h+' Std ':''}${m%60} Min`}
+const STEPS=[['pr','Geprüft'],['txt','Text kopiert'],['up','Auf TikTok hochgeladen'],['pin','Kommentar angepinnt']];
 function drawPost(v){const b=$('postbox');if(!v||v.status!=='fertig'||(ST.busy&&ST.video===v.name)){b.classList.remove('on');return}
   let ck={};try{ck=JSON.parse(localStorage.getItem('post_'+v.name)||'{}')}catch(e){}
-  const rs=v.ri&&v.ri.sek?` · gerendert in ${Math.floor(v.ri.sek/60)} Min ${v.ri.sek%60} s`:'';
-  b.innerHTML=`<div class="pinfo"><span>📦 ${v.mb||'?'} MB</span><span>⏱ ${v.len} s</span>${v.ri?`<span>🕐 ${v.ri.am}${rs}</span>`:''}</div><div class="when">${ck.up?'✅ Hochgeladen – Statistik morgen über „Prüfen“ an Claude schicken':nextPost()}</div>
+  
+  b.innerHTML=`<div class="when">${ck.up?'Hochgeladen. Schick Claude morgen die Statistik über „Prüfen“.':nextPost()}</div>
   <div class="chk">${STEPS.map(([k,l])=>`<label class="${ck[k]?'ok':''}"><input type="checkbox" ${ck[k]?'checked':''} onchange="setChk('${v.name}','${k}',this.checked)"> ${l}</label>`).join('')}</div>`;b.classList.add('on')}
 function setChk(n,k,on){let ck={};try{ck=JSON.parse(localStorage.getItem('post_'+n)||'{}')}catch(e){};ck[k]=on;try{localStorage.setItem('post_'+n,JSON.stringify(ck))}catch(e){};drawPost(V.find(x=>x.name===n))}
 let TOV=null;function toast(m,err){TOV={m,err,until:Date.now()+6000};const t=$('toast');t.textContent=m;t.className='toast'+(err?' err':'')}
@@ -245,31 +284,31 @@ function addImgs(files){for(const f of files){if(!f.type.startsWith('image/'))co
   $('pv').ontimeupdate=()=>{const t=$('pv').currentTime;$('prs').textContent='Szene: '+sceneAt(t)+'  ·  '+fmt(t)};
   try{$('auto').checked=localStorage.getItem('auto')==='1'}catch(e){}})();
 async function sendFb(){if(!NOTES.length&&!$('idea').value.trim()&&!IMGS.length){toast('Noch keine Notiz, Idee oder Bild.');return}
-  const b=$('sendb');b.disabled=true;b.textContent='⏳ Wird gesendet … (bis zu 1 Minute, Fenster offen lassen)';toast('⏳ Feedback wird gesendet …');
+  const b=$('sendb');b.disabled=true;b.textContent='Wird gesendet … (bis zu 1 Minute, Fenster offen lassen)';toast('Feedback wird gesendet …');
   try{const r=await (await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:sel,notes:NOTES,idea:$('idea').value,images:IMGS,withVideo:$('wv').checked})})).json();
-    if(r.ok){NOTES=[];$('idea').value='';try{localStorage.removeItem('fb_'+sel)}catch(e){};setChk(sel,'pr',true);toast('✅ Alles zusammen angekommen! Schreib Claude im Chat: „Feedback ist da“.');closePr()}else toast('❌ '+r.msg,true)}catch(e){toast('❌ Senden fehlgeschlagen',true)}
-  b.disabled=false;b.textContent='📤 An Claude senden'}
+    if(r.ok){NOTES=[];$('idea').value='';try{localStorage.removeItem('fb_'+sel)}catch(e){};setChk(sel,'pr',true);toast('Angekommen. Schreib Claude im Chat: „Feedback ist da“.');closePr()}else toast('❌ '+r.msg,true)}catch(e){toast('❌ Senden fehlgeschlagen',true)}
+  b.disabled=false;b.textContent='An Claude senden'}
 function autoRender(){try{if(!$('auto').checked||ST.busy)return}catch(e){return}
   const v=V.find(x=>!x.hidden&&(x.status==='neu'||x.status==='halb')&&!autoTried[x.name]);if(!v)return;autoTried[v.name]=1;sel=v.name;drawList();drawSel();
   fetch('/api/render?v='+encodeURIComponent(v.name)).then(()=>setTimeout(loadVideos,400))}
 
-function update(){const b=$('upd');b.textContent='⏳ Update läuft …';b.disabled=true;fetch('/api/sync').catch(()=>{}).then(()=>setTimeout(()=>location.reload(),5000))}
+function update(){const b=$('upd');b.textContent='Update läuft …';b.disabled=true;fetch('/api/sync').catch(()=>{}).then(()=>setTimeout(()=>location.reload(),5000))}
 function kitKey(){const k=prompt('Kit-Schlüssel von GitHub hier einfügen (beginnt mit github_pat_ ...):');if(k&&k.trim())fetch('/api/kitkey?k='+encodeURIComponent(k.trim())).then(()=>setTimeout(loadVideos,400))}
 function hideV(){const v=V.find(x=>x.name===sel);if(!v)return;fetch('/api/hide?v='+encodeURIComponent(sel)+'&on='+(v.hidden?'0':'1')).then(()=>{if(!v.hidden)sel=null;setTimeout(loadVideos,300)})}
 function resetV(){const v=V.find(x=>x.name===sel);if(!v||ST.busy)return;if(confirm('"'+v.title+'" komplett neu rendern? Die alten Bilder und das alte Video werden gelöscht.')){fetch('/api/reset?v='+encodeURIComponent(sel)).then(()=>setTimeout(render,500))}}
 function render(){if(!sel)return;try{localStorage.setItem('fast',$('fast').checked?'1':'0')}catch(e){};fetch('/api/render?v='+encodeURIComponent(sel)+($('fast').checked?'&fast=1':'')).then(()=>setTimeout(loadVideos,400));$('s2').classList.add('on')}
 async function loadVideos(){try{const r=await (await fetch('/api/videos')).json();V=r.videos||[];$('where').textContent='Speicherort: '+r.where;
  const vis=V.filter(v=>ARCH||!v.hidden);if(!vis.find(v=>v.name===sel))sel=vis.length?vis[0].name:null;drawList();drawSel();autoRender()}catch(e){}}
-function drawList(){const nh=V.filter(v=>v.hidden).length;$('archbtn').textContent=ARCH?'Archiv verstecken':'Archiv zeigen ('+nh+')';$('archbtn').style.display=nh?'':'none';
- $('list').innerHTML=V.filter(v=>ARCH||!v.hidden).map(v=>`<div class="vid ${v.name===sel?'sel':''}" onclick="pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}"><div style="min-width:0;flex:1"><b>${v.title}${v.hidden?' <small>(Archiv)</small>':''}</b><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div><small>${v.have} / ${v.total} Bilder</small></div></div>`).join('')||'<div class="empty" style="padding:14px">Noch keine Videos. Drück oben auf „Update holen“.</div>'}
+function drawList(){const nh=V.filter(v=>v.hidden).length;$('archbtn').textContent=ARCH?'Archiv verstecken':'Archiv ('+nh+')';$('archbtn').style.display=nh?'':'none';
+ $('list').innerHTML=V.filter(v=>ARCH||!v.hidden).map(v=>`<div class="vid ${v.name===sel?'sel':''}" tabindex="0" onclick="pick('${v.name}')" onkeydown="if(event.key==='Enter')pick('${v.name}')"><img src="/thumb?v=${v.name}&t=${v.have}" alt=""><span class="badge b-${v.status}">${BAD[v.status]||v.status}</span><div class="vi"><b>${v.title}${v.hidden?' (Archiv)':''}</b>${v.status==='fertig'?'':`<div class="mini"><i style="width:${v.total?Math.min(100,100*v.have/v.total):0}%"></i></div>`}</div></div>`).join('')||'<div class="empty" style="grid-column:1/-1;padding:10px 2px">Noch keine Videos. Drück oben auf „Update holen“.</div>'}
 function pick(n){sel=n;try{localStorage.setItem('sel',n)}catch(e){};drawList();drawSel()}
-function drawSel(){const v=V.find(x=>x.name===sel);if(!v)return;$('title').textContent=v.title;$('hide').textContent=v.hidden?'Wieder zeigen':'Ausblenden';
+function drawSel(){const v=V.find(x=>x.name===sel);if(!v)return;$('title').textContent=v.title;$('hide').innerHTML='<svg class="i"><use href="#i-hide"/></svg>'+(v.hidden?'Wieder zeigen':'Ausblenden');
  $('chips').innerHTML=[`ca. ${v.len} Sekunden`,`${v.scenes} Szenen`,`${v.have} von ${v.total} Bildern`].map(c=>`<span class="chip">${c}</span>`).join('');
- $('cap').textContent=v.caption;$('pin').textContent=v.pin;$('post').textContent=v.post?'🕔 '+v.post:'';
+ $('cap').textContent=v.caption;$('ttcap').textContent=v.caption||'';$('tttags').textContent=v.hashtags||'';$('pin').textContent=v.pin;$('post').textContent=v.post?'🕔 '+v.post:'';
  $('tags').innerHTML=(v.hashtags||'').split(/\s+/).filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
  $('open').disabled=v.status!=='fertig';if(v.status==='fertig'){$('s3').classList.add('on')}
- if(!(ST.busy&&ST.video===sel)){$('pic').src='/thumb?v='+v.name+'&t='+v.have;$('live').style.display='none';$('piccap').textContent=v.have?'zuletzt gerendertes Bild':'Testbild von Claude'}
- const p=v.total?Math.round(100*v.have/v.total):0;if(!(ST.busy&&ST.video===sel)){setRing(v.status==='fertig'?100:p);$('rhead').textContent=v.status==='fertig'?'Fertig gerendert':(p?'Halb fertig, Rendern macht hier weiter':'Bereit zum Rendern');$('rsub').textContent=v.status==='fertig'?'Das Video liegt im Ordner „Fertige Videos“.':''}drawPost(v)}
+ if(!(ST.busy&&ST.video===sel))phoneShow(v)
+ const p=v.total?Math.round(100*v.have/v.total):0;if(!(ST.busy&&ST.video===sel)){setRing(v.status==='fertig'?100:p);$('rhead').textContent=v.status==='fertig'?'Fertig gerendert':(p?'Halb fertig, Rendern macht hier weiter':'Bereit zum Rendern');$('rsub').textContent=v.status==='fertig'?`${v.mb||'?'} MB${v.ri?', gerendert am '+v.ri.am+(v.ri.sek?' in '+Math.floor(v.ri.sek/60)+' Min':''):''}. Es liegt im Ordner mit den fertigen Videos.`:''}drawPost(v)}
 function setRing(p){$('ring').style.setProperty('--p',p);$('pct').textContent=Math.round(p)+'%'}
 let liveN=0;
 async function poll(){try{ST=await (await fetch('/api/state')).json()}catch(e){ST={}}
@@ -277,11 +316,22 @@ async function poll(){try{ST=await (await fetch('/api/state')).json()}catch(e){S
  $('go').disabled=!!ST.busy;$('stop').disabled=!ST.busy;$('reset').disabled=!!ST.busy;
  if(ST.busy&&ST.video===sel){setRing(ST.pct||0);$('rhead').textContent=(ST.phase||'Rendern')+(ST.scene?` · Szene ${ST.scene}/${ST.scenes}`:'');
   $('rsub').textContent=[ST.cur?`Bild ${ST.cur} von ${ST.curN}`:'',ST.spf?ST.spf+' s/Bild':'',ST.eta?'noch ca. '+ST.eta:''].filter(Boolean).join('  ·  ');
-  if(++liveN%3===0){$('pic').src='/thumb?v='+sel+'&live=1&t='+Date.now();$('live').style.display='block';$('piccap').textContent='Live-Vorschau beim Rendern'}}
+  if(++liveN%3===0){phoneLive()}}
  document.title=ST.busy?`Story Studio · ${Math.round(ST.pct||0)}%${ST.eta?' · noch '+ST.eta:''}`:'Story Studio';
  if(ST.done&&!T.done){T.done=1;loadVideos()} if(!ST.done)T.done=0}
 function cp(k,b){try{setChk(sel,'txt',true)}catch(e){};const v=V.find(x=>x.name===sel);if(!v)return;const txt=k==='cap'?v.caption:k==='pin'?v.pin:k==='tags'?v.hashtags:v.caption+'\n\n'+v.hashtags;
- navigator.clipboard.writeText(txt).then(()=>{const o=b.textContent;b.textContent='✓ Kopiert';b.classList.add('ok');$('s3').classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1500)})}
+ navigator.clipboard.writeText(txt).then(()=>{const o=b.innerHTML;b.textContent='Kopiert';b.classList.add('ok');$('s3').classList.add('on');setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok')},1500)})}
+
+let PV='';
+function phoneShow(v){const vid=$('pvid'),img=$('pic');$('live').style.display='none';
+ if(v.status==='fertig'){const u='/video?v='+encodeURIComponent(v.name);if(PV!==u){PV=u;vid.src=u;vid.muted=true;vid.play().catch(()=>{})}vid.style.display='';img.style.display='none';$('piccap').innerHTML='<svg class="i"><use href="#i-sound"/></svg>Antippen für Ton'}
+ else{PV='';vid.pause();vid.removeAttribute('src');vid.style.display='none';img.style.display='';img.src='/thumb?v='+v.name+'&t='+v.have;$('piccap').textContent=v.have?'Zuletzt gerendertes Bild':'Testbild von Claude'}}
+function phoneLive(){const vid=$('pvid'),img=$('pic');PV='';vid.pause();vid.style.display='none';img.style.display='';img.src='/thumb?v='+sel+'&live=1&t='+Date.now();$('live').style.display='block';$('piccap').textContent='Live-Vorschau beim Rendern'}
+function phoneSound(){const vid=$('pvid');if(vid.style.display==='none')return;vid.muted=!vid.muted;if(!vid.muted){vid.currentTime=0;vid.play().catch(()=>{})}$('piccap').innerHTML=vid.muted?'<svg class="i"><use href="#i-sound"/></svg>Antippen für Ton':'<svg class="i"><use href="#i-mute"/></svg>Antippen für stumm'}
+$('pvid').ontimeupdate=()=>{const v=$('pvid');if(v.duration)$('ttbar').style.width=(100*v.currentTime/v.duration)+'%'};
+function menuT(e){e.stopPropagation();$('menu').classList.toggle('on')}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menu').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').classList.remove('on')});
 try{$('fast').checked=localStorage.getItem('fast')==='1'}catch(e){}
 loadVideos();poll();setInterval(poll,1500);setInterval(loadVideos,8000);
 </script>
