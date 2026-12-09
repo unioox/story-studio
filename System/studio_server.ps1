@@ -323,6 +323,7 @@ while ($L.IsListening) {
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
       '/api/hide' { if ($q['v']) { Set-Hidden $q['v'] ($q['on'] -eq '1') }; Send $ctx '{"ok":true}' }
+      '/api/statistik' { $p = Join-Path $R 'statistik.json'; if (Test-Path $p) { Send $ctx ([IO.File]::ReadAllBytes($p)) } else { Send $ctx '{"videos":[]}' } }
       '/api/figuren' { $p = Join-Path $R 'figuren\figuren.json'; if (Test-Path $p) { Send $ctx ([IO.File]::ReadAllBytes($p)) } else { Send $ctx '{"figuren":[]}' } }
       '/fbild' { $n = "$($q['n'])"; $p = $null; if ($n -match '^[A-Za-z0-9_.-]+\.(jpg|png)$') { $p = Join-Path $R "figuren\$n" }; SendFile $ctx $p }
       '/api/figfeedback' { $body = (New-Object IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)).ReadToEnd(); $res = Send-FigFeedback ($body | ConvertFrom-Json)

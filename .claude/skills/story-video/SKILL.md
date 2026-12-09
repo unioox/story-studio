@@ -216,3 +216,7 @@ Jedes fertige Video bekommt eine Zeitleiste (Knopf "🎞 Zeitleiste" im Studio: 
 1. Kit: `VIDEO=NN npx tsx --tsconfig src/videos/NN/tsconfig.json src/engine/tools/zeitleiste.ts > zl.json` (stderr ignorieren)
 2. Ein Standbild pro Einstellung (Mitte zwischen den Schnitten aus zl.json `cuts`) mit stills_local.mjs rendern.
 3. `python3 System/mk_zeitleiste.py vX zl.json <stills_ordner>` → System/vX/zeitleiste.json + zeitleiste/NN.jpg, dann pushen.
+
+## Statistik-Seite im Studio (seit 2026-12-09)
+- Daten: `System/statistik.json` (videos[]: v, titel, gepostet, aufrufe, likes, kommentare, follower_neu, dauer, schnitt_sek, ganz_prozent, kurve [[sek, %],...], absprung, erstes_bild, lehre; lehren[]).
+- Quelle: TikTok-Studio-Screenshots, die der Nutzer über „Prüfen“ schickt. Zahlen ablesen und eintragen, Kurve aus dem Zuschauerbindungs-Bild grob in Punkten (alle ~5 s, dichter in den ersten 3 s). Nie Zahlen erfinden. vidIQ nicht nutzen (Nutzer hat wenig Credits; liefert ohnehin keine Kurve).
