@@ -114,13 +114,43 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:20px}
 textarea{width:100%;min-height:58px;background:#f8fafd;border:2px solid var(--line);border-radius:10px;color:var(--ink);font:500 15px var(--f);padding:10px;resize:vertical}
 textarea:focus{border-color:var(--sea);outline:none}
 ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:#b9c6da;border-radius:8px}
+
+/* Dunkel-Modus (Knopf oben rechts) – Nachthimmel wie im Nacht-Look der Videos */
+html[data-theme=dark]{--sky:#16203a;--sky2:#22304f;--paper:#222c42;--ink:#eef2f9;--soft:#9ba7c0;--edge:#070b14;--line:#34415e;--sea:#6aa5ff}
+html[data-theme=dark] body:before{background:#1f4a35;box-shadow:30vw 6vh 0 0 #1a3f2d,-34vw 9vh 0 0 #1a3f2d}
+html[data-theme=dark] .btn:hover{background:#2b3650}
+html[data-theme=dark] .btn.quiet,html[data-theme=dark] .step,html[data-theme=dark] .chip{background:rgba(255,255,255,.07)}
+html[data-theme=dark] .btn.quiet:hover,html[data-theme=dark] .step.on{background:var(--paper)}
+html[data-theme=dark] .step b{background:var(--paper)}
+html[data-theme=dark] .sunb{color:#1d2433}
+html[data-theme=dark] .vid:hover{background:#2a3550}
+html[data-theme=dark] .vid.sel{background:#3a3420}
+html[data-theme=dark] .mini,html[data-theme=dark] .pinfo span{background:#2e3a55}
+html[data-theme=dark] .ring{background:linear-gradient(90deg,var(--grass) calc(var(--p)*1%),#34415e 0)}
+html[data-theme=dark] .tag{background:#263c63;color:#9cc2ff}
+html[data-theme=dark] .b-neu{background:#263c63;color:#9cc2ff}.b-halb{}
+html[data-theme=dark] .b-halb{background:#4a3c14;color:#ffd77a}html[data-theme=dark] .b-bilder{background:#4d2326;color:#ffa3a6}html[data-theme=dark] .b-fertig{background:#1c4429;color:#86e3a0}
+html[data-theme=dark] .when{color:#5fd383}
+html[data-theme=dark] .note{background:#2a3550}html[data-theme=dark] .note b{color:#ff8a8e}
+html[data-theme=dark] textarea{background:#1b2336}
+html[data-theme=dark] .drop.on{background:#22304f}
+html[data-theme=dark] .cbtn.ok{background:#1c4429}
+html[data-theme=dark] .modal{background:rgba(0,0,0,.6)}
+.themeb{min-width:44px;font-size:17px;padding:8px 11px}
 @media (max-width:1100px){body{overflow:auto;height:auto}.app{grid-template-columns:1fr;height:auto}.phone{height:520px}.side .list{max-height:300px}.render{grid-template-columns:1fr}.steps{display:none}.mbox{grid-template-columns:1fr;overflow:auto}.mvid{height:420px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+</style>
+<script>
+function themeSet(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}document.querySelectorAll('.themei').forEach(x=>x.textContent=t==='dark'?'☀️':'🌙')}
+function themeToggle(){themeSet(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+(()=>{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.dataset.theme=t;document.addEventListener('DOMContentLoaded',()=>themeSet(t))})();
+</script>
+</head><body>
 <div class="app">
   <header>
     <div class="logo"><span class="stud" aria-hidden="true"></span><div>Story Studio<small>Neue Videos von Claude kommen von selbst</small></div></div>
     <div class="steps"><div class="step on" id="s1"><b>1</b>Auswählen</div><div class="step" id="s2"><b>2</b>Rendern</div><div class="step" id="s3"><b>3</b>Text kopieren</div><div class="step" id="s4"><b>4</b>Hochladen</div></div>
+    <button class="btn themeb" onclick="themeToggle()" title="Hell / Dunkel umschalten" aria-label="Hell oder dunkel umschalten"><span class="themei">🌙</span></button>
     <button class="btn sunb" id="upd" onclick="update()">⬆ Update holen</button>
   </header>
   <section class="side">
@@ -296,6 +326,20 @@ loadVideos();poll();setInterval(poll,1500);setInterval(loadVideos,8000);
 .zl-ph{position:absolute;top:0;bottom:0;width:2px;background:#ff3b4f;pointer-events:none;z-index:5}
 .zl-ph:before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:#ff3b4f}
 .zl-cut{position:absolute;top:26px;bottom:0;width:1px;background:rgba(255,255,255,.08);pointer-events:none}
+
+html:not([data-theme=dark]) .zl{background:#e9f2fd;color:#1d2433}
+html:not([data-theme=dark]) .zl-top,html:not([data-theme=dark]) .zl-tl{background:#fff;border-color:#d9e2ef}
+html:not([data-theme=dark]) .zl-b{background:#fff;color:#1d2433;border:2px solid #1d2433;box-shadow:0 3px 0 #1d2433}
+html:not([data-theme=dark]) .zl-b:hover{background:#f3f7fd}
+html:not([data-theme=dark]) .zl-b.on{background:#ffc23d}
+html:not([data-theme=dark]) .zl-stat,html:not([data-theme=dark]) .zl-now{background:#fff;border:2px solid #1d2433;box-shadow:0 4px 0 #1d2433}
+html:not([data-theme=dark]) .zl-stat span,html:not([data-theme=dark]) .zl-now i,html:not([data-theme=dark]) .zl-top .t small,html:not([data-theme=dark]) .zl-leg{color:#5b6478}
+html:not([data-theme=dark]) .zl-lab,html:not([data-theme=dark]) .zl-ruler,html:not([data-theme=dark]) .zl-row,html:not([data-theme=dark]) .zl-lab div{border-color:#e3e9f2}
+html:not([data-theme=dark]) .zl-lab div{color:#1d2433}html:not([data-theme=dark]) .zl-lab div b{color:#8a93a8}
+html:not([data-theme=dark]) .zl-ruler span{color:#5b6478}html:not([data-theme=dark]) .zl-ruler i{background:#b9c6da}
+html:not([data-theme=dark]) .zl-cut{background:rgba(29,36,51,.08)}
+html:not([data-theme=dark]) .zl-prev{border:2px solid #1d2433}
+html:not([data-theme=dark]) .zl-blk[title^="Schnitt"]{background:#1d2433!important}
 </style>
 <!--ZL-CSS-END-->
 <!--ZL-HTML-->
@@ -305,7 +349,7 @@ loadVideos();poll();setInterval(poll,1500);setInterval(loadVideos,8000);
     <div class="sp">
       <button class="zl-b" id="zlplay" onclick="zlPlay()">▶ Abspielen</button>
       <span style="font-size:12px;font-weight:800;color:#8d8da6">Zoom</span><input type="range" id="zlzoom" min="20" max="200" value="80" oninput="zlDraw()">
-      <button class="zl-b" onclick="zlClose()">✕ Schließen</button>
+      <button class="zl-b" onclick="themeToggle()" title="Hell / Dunkel umschalten"><span class="themei">🌙</span></button><button class="zl-b" onclick="zlClose()">✕ Schließen</button>
     </div>
   </div>
   <div class="zl-mid">
