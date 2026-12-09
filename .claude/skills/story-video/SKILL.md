@@ -220,3 +220,8 @@ Jedes fertige Video bekommt eine Zeitleiste (Knopf "🎞 Zeitleiste" im Studio: 
 ## Statistik-Seite im Studio (seit 2026-12-09)
 - Daten: `System/statistik.json` (videos[]: v, titel, gepostet, aufrufe, likes, kommentare, follower_neu, dauer, schnitt_sek, ganz_prozent, kurve [[sek, %],...], absprung, erstes_bild, lehre; lehren[]).
 - Quelle: TikTok-Studio-Screenshots, die der Nutzer über „Prüfen“ schickt. Zahlen ablesen und eintragen, Kurve aus dem Zuschauerbindungs-Bild grob in Punkten (alle ~5 s, dichter in den ersten 3 s). Nie Zahlen erfinden. vidIQ nicht nutzen (Nutzer hat wenig Credits; liefert ohnehin keine Kurve).
+
+## Studio: Nachricht, Hook-Vorschau, Titelbild (seit 2026-12-09)
+- Jedes neue oder geänderte Video bekommt `System/vX/claude.json`: `{"datum":"TT.MM.JJJJ","text":"was neu ist (einfach, kurz)","pruefen":["0:07: worauf achten", ...],"titelbild_sek":1.2}`. Neues Datum = Nachricht erscheint wieder als ungelesen.
+- Hook-Vorschau: Studio rendert nur Bild 0–119 (4 s) in sc0 und baut hook.mp4; die Bilder werden beim vollen Render weiterverwendet. Hook-Feedback kommt als Notiz mit Szene „Hook (erste 4 s)“.
+- Titelbild = gerendertes Bild bei `titelbild_sek` (Standard 1,2 s; ein Bild mit Gesicht + großem Titel wählen). Landet als „<Titel> - Titelbild.jpg“ im Fertig-Ordner.

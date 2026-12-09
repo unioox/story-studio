@@ -51,9 +51,13 @@ function Get-Videos {
     [pscustomobject]@{ name = $_.Name; dir = $d; title = $title; jobs = $jobs; total = $tot; have = $have; status = $st; mp4 = $mp4; len = $len; scenes = $jobs.Count
       mb = $(if (Test-Path $mp4) { [math]::Round((Get-Item $mp4).Length / 1MB, 1) } else { 0 }); ri = (ReadJson (Join-Path $d 'render_info.json'))
       hidden = [bool](($HL.hide -contains $_.Name) -or ($cfg.archiv -and -not ($HL.show -contains $_.Name)))
-      caption = "$($cfg.caption)"; hashtags = "$($cfg.hashtags)"; pin = "$($cfg.pin)"; post = "$($cfg.post)"; mood = $(if ($cfg.mood) { $cfg.mood } else { 'golden' }) }
+      caption = "$($cfg.caption)"; hashtags = "$($cfg.hashtags)"; pin = "$($cfg.pin)"; post = "$($cfg.post)"; mood = $(if ($cfg.mood) { $cfg.mood } else { 'golden' })
+      kit = (Test-Path (Join-Path $d 'remotion.json')); hook = $(if (Test-Path (Join-Path $d 'hook.mp4')) { (Get-Item (Join-Path $d 'hook.mp4')).LastWriteTime.ToString('dd.MM. HH:mm') } else { '' })
+      nachricht = (ReadJson (Join-Path $d 'claude.json')); cover = [bool](Cover-Path $d $tot) }
   }
 }
+function Cover-Path($d, $tot) { $c = ReadJson (Join-Path $d 'claude.json'); $sek = 1.2; if ($c -and $c.titelbild_sek) { $sek = [double]$c.titelbild_sek }
+  $pad = "$([int]$tot - 1)".Length; $f = Join-Path $d ('sc0\f_' + "$([int][math]::Round($sek * 30))".PadLeft($pad, '0') + '.jpg'); if (Test-Path $f) { return $f }; return $null }
 function Find-Video($n) { return Get-Videos | Where-Object { $_.name -eq $n } }
 function Import-Neu { $n = 0; foreach ($z in Get-ChildItem $NEU -Filter *.zip -ErrorAction SilentlyContinue) { & tar.exe -xf $z.FullName -C $R; New-Item -ItemType Directory -Force (Join-Path $NEU 'erledigt') | Out-Null; Move-Item $z.FullName (Join-Path $NEU "erledigt\$($z.Name)") -Force; $n++ }; return $n }
 function Sync-Online {
@@ -67,7 +71,7 @@ function Sync-Online {
   if ((Get-FileHash (Join-Path $R 'studio_server.ps1') -Algorithm MD5).Hash -ne $h0) { $script:RESTART = $true }
   Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue; return @((Get-Videos).name | Where-Object { $before -notcontains $_ }).Count
 }
-$S = @{ msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
+$S = @{ hookdone = ''; msg = 'Bereit.'; busy = $false; video = ''; phase = ''; scene = 0; scenes = 0; cur = 0; curN = 0; pct = 0; eta = ''; spf = ''; live = ''; done = ''; err = '' }
 function Msg($t) { $S.msg = $t }
 $LOGF = Join-Path $R 'studio_log.txt'
 function LogIt($t) { Write-Host $t; try { Add-Content -Path $LOGF -Value ("{0}  {1}" -f (Get-Date -Format 'HH:mm:ss'), $t) -Encoding UTF8 } catch {} }
@@ -102,14 +106,14 @@ function Zeit($s) { if ($s -lt 0) { return '' }; $t = [TimeSpan]::FromSeconds([m
 function Reset-Video($v) {
   Get-ChildItem $v.dir -Directory -Filter 'sc*' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
   Get-ChildItem $v.dir -Filter 'log*.txt*' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-  foreach ($f in 'clips', 'video_raw.mp4', 'subs.ass', 'assemble_log.txt') { Remove-Item (Join-Path $v.dir $f) -Recurse -Force -ErrorAction SilentlyContinue }
+  foreach ($f in 'clips', 'video_raw.mp4', 'subs.ass', 'assemble_log.txt', 'hook.mp4') { Remove-Item (Join-Path $v.dir $f) -Recurse -Force -ErrorAction SilentlyContinue }
   if (Test-Path $v.mp4) { Remove-Item $v.mp4 -Force -ErrorAction SilentlyContinue }
   LogIt "RESET $($v.name)"
 }
 function Jobs-Hash($v) { try { $fs = @(Join-Path $v.dir 'jobs.txt'); $sd = Join-Path $v.dir 'story'
     if (Test-Path $sd) { $fs += @(Get-ChildItem $sd -File | Sort-Object Name | ForEach-Object { $_.FullName }); $fs += (Join-Path $v.dir 'voice.mp3') }
     return (($fs | Where-Object { Test-Path $_ } | ForEach-Object { (Get-FileHash $_ -Algorithm MD5).Hash }) -join '') } catch { return '' } }
-function Start-Render($name, $fast) {
+function Start-Render($name, $fast, $hook = $false) {
   if ($script:J) { return }; $v = Find-Video $name; if (-not $v) { return }
   $hf = Join-Path $v.dir '.jobs_hash'; $h = Jobs-Hash $v; $old = if (Test-Path $hf) { Get-Content $hf -Raw } else { '' }
   $stale = $false
@@ -118,9 +122,10 @@ function Start-Render($name, $fast) {
          if (Test-Path (Join-Path $v.dir "sc$($v.jobs.Count)")) { $stale = $true } }
   if ($stale -and $v.have -gt 0) { Msg 'Video wurde geaendert - alte Bilder werden geloescht ...'; Reset-Video $v; $v = Find-Video $name }
   Set-Content $hf $h -NoNewline
-  if (Test-Path $v.mp4) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
-  $script:J = @{ fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start'; kit = (ReadJson (Join-Path $v.dir 'remotion.json')); gls = @('angle', 'angle', 'swangle'); conc = @(2, 1, 1) }
-  $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; LogIt "RENDER $name fast=$fast blender=$(Blender-Path)"; Step
+  if (-not $hook -and (Test-Path $v.mp4)) { Remove-Item $v.mp4 -ErrorAction SilentlyContinue }
+  if ($hook -and -not (Test-Path (Join-Path $v.dir 'remotion.json'))) { Msg 'Die Hook-Vorschau gibt es nur fuer Kit-Videos.'; return }
+  $script:J = @{ hook = $hook; hookN = [math]::Min(120, $v.total); fast = $fast; v = $v; i = 0; g = 0; gpus = @('OPTIX', 'CUDA', ''); p = $null; log = ''; t0 = Get-Date; begin = Get-Date; start = $v.have; phase = 'start'; kit = (ReadJson (Join-Path $v.dir 'remotion.json')); gls = @('angle', 'angle', 'swangle'); conc = @(2, 1, 1) }
+  $S.busy = $true; $S.video = $name; $S.err = ''; $S.done = ''; LogIt "RENDER $name fast=$fast hook=$hook blender=$(Blender-Path)"; Step
 }
 function Step {
   $j = $script:J; if (-not $j) { return }; $v = $j.v
@@ -136,11 +141,15 @@ function Step {
         elseif ($j.g -lt 2) { $j.g++; Next-Scene } else { Fail ("Fehler in Szene {0} - schick Claude die Datei {1}\log{2}.txt" -f ($j.i + 1), $v.name, $j.i) } }
       else { Progress } }
     'dl_ff' { if ($j.p.HasExited) { $j.phase = 'assemble'; Assemble } }
-    'assemble' { if (-not $j.p.HasExited) { Asm-Progress; return }
+    'assemble' { if ($j.hook) { if (-not $j.p.HasExited) { return }
+        if (Test-Path (Join-Path $v.dir 'hook.mp4')) { $S.pct = 100; $S.done = $v.name; $S.hookdone = $v.name; Msg ("Hook-Vorschau von {0} ist fertig." -f $v.title); [console]::beep(880, 200); $S.phase = 'fertig'; End-Job }
+        else { Fail ("Hook-Vorschau fehlgeschlagen - schick Claude {0}\hook_log.txt" -f $v.name) }; return }
+      if (-not $j.p.HasExited) { Asm-Progress; return }
       if ($true) { $tmp = Join-Path $v.dir 'final.mp4'
         if (Test-Path $tmp) { try { Copy-Item $tmp $v.mp4 -Force } catch { LogIt "Kopieren nach $($v.mp4) fehlgeschlagen: $_" } }
         $kl = Join-Path $v.dir 'klein.mp4'; if (Test-Path $kl) { $pd = Join-Path $FERTIG 'Pruefen'; New-Item -ItemType Directory -Force $pd | Out-Null
           try { Copy-Item $kl (Join-Path $pd (("$($v.title) - klein.mp4") -replace '[\\/:*?"<>|]', '_')) -Force } catch {} }
+        $cv = Cover-Path $v.dir $v.total; if ($cv) { try { Copy-Item $cv (Join-Path $FERTIG (("$($v.title) - Titelbild.jpg") -replace '[\\/:*?"<>|]', '_')) -Force } catch {} }
         if (Test-Path $v.mp4) { try { Set-Content (Join-Path $v.dir 'render_info.json') (ConvertTo-Json @{ sek = [math]::Round(((Get-Date) - $j.begin).TotalSeconds); am = (Get-Date -Format 'dd.MM. HH:mm') }) -Encoding UTF8 } catch {}; $S.pct = 100; $S.done = $v.name; Msg ("Fertig! {0}.mp4 ist gespeichert." -f $v.title); [console]::beep(880, 200); [console]::beep(1175, 350); $S.phase = 'fertig'; End-Job }
         else { Fail ("Fehler beim Zusammenbauen - schick Claude {0}\assemble_log.txt" -f $v.name) } } }
   }
@@ -170,6 +179,10 @@ function Assemble {
   if (-not $ff) { if ($j.phase -ne 'dl_ff') { Msg 'ffmpeg wird einmalig geladen (150 MB) ...'; $S.phase = 'ffmpeg laden'
       $j.p = Start-Process cmd.exe "/c curl.exe -L -s -o `"$TOOLS\ff.zip`" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip && tar.exe -xf `"$TOOLS\ff.zip`" -C `"$TOOLS`" && del `"$TOOLS\ff.zip`"" -WindowStyle Hidden -PassThru; $j.phase = 'dl_ff'; return }
     Fail 'ffmpeg konnte nicht geladen werden.'; return }
+  if ($j.hook) { $pad = "$($v.total - 1)".Length; $hk = Join-Path $v.dir 'hook.mp4'; Remove-Item $hk -ErrorAction SilentlyContinue; Msg 'Baue die Hook-Vorschau ...'; $S.phase = 'Hook-Vorschau'
+    $aud = Join-Path $v.dir 'voice.mp3'; $sec = '{0:0.###}' -f ($j.hookN / 30.0) -replace ',', '.'
+    $j.p = Run-Hidden $ff ('-y -framerate 30 -i "' + $v.dir + '\sc0\f_%0' + $pad + 'd.jpg" -i "' + $aud + '" -frames:v ' + $j.hookN + ' -t ' + $sec + ' -vf scale=540:960 -c:v libx264 -preset veryfast -crf 22 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "' + $hk + '"') (Join-Path $v.dir 'hook_log.txt')
+    $j.phase = 'assemble'; if (-not $j.p) { Fail 'Hook-Vorschau konnte nicht gebaut werden.' }; return }
   Msg 'Alle Bilder fertig - baue das Video mit Stimme und Untertiteln ...'; $S.phase = 'Zusammenbauen'; $alog = Join-Path $v.dir 'assemble_log.txt'
   $tmp = Join-Path $v.dir 'final.mp4'; Remove-Item $tmp -ErrorAction SilentlyContinue; Remove-Item (Join-Path $v.dir 'klein.mp4') -ErrorAction SilentlyContinue
   if ($j.kit) { $pad = "$($v.total - 1)".Length; $fps = $(if ($j.kit.fps) { $j.kit.fps } else { 30 })
@@ -226,26 +239,28 @@ function Kit-Step {
     'k_install' { if ($j.p.HasExited) { if (Test-Path (Kit-Cli)) { Set-Content (Join-Path $KIT 'node_modules\.lockhash') (Lock-Hash) -NoNewline; $j.phase = 'start'; Kit-Step } else { Fail ("Einrichten fehlgeschlagen - schick Claude die Datei {0}\install_log.txt" -f $v.name) } } }
     'k_render' {
       if ($j.p.HasExited) {
-        if ((FrameCount (Join-Path $v.dir 'sc0')) -ge $v.total) { New-Item -ItemType File -Force (Join-Path $v.dir 'sc0\done') | Out-Null; Assemble }
+        if ($j.hook -and (Hook-Ready $v $j.hookN)) { Assemble }
+        elseif ((FrameCount (Join-Path $v.dir 'sc0')) -ge $v.total) { New-Item -ItemType File -Force (Join-Path $v.dir 'sc0\done') | Out-Null; Assemble }
         elseif ($j.g -lt 2) { $j.g++; LogIt "Kit-Render neu (Versuch $($j.g), gl=$($j.gls[$j.g]))"; Kit-Render }
         else { Fail ("Fehler beim Rendern - schick Claude die Datei {0}\log0.txt" -f $v.name) } }
       elseif (-not (Test-Path (Join-Path $v.dir 'sc0\f_*.jpg')) -and $S.cur -eq 0) { Msg ("Programm startet und baut die Stadt ... " + (Zeit ((Get-Date) - $j.t0).TotalSeconds)) }
       else { Progress } }
   }
 }
+function Hook-Ready($v, $n) { $pad = "$($v.total - 1)".Length; for ($i = 0; $i -lt $n; $i++) { if (-not (Test-Path (Join-Path $v.dir ('sc0\f_' + "$i".PadLeft($pad, '0') + '.jpg')))) { return $false } }; return $true }
 function Kit-Render {
   $j = $script:J; $v = $j.v; $k = $j.kit; $out = Join-Path $v.dir 'sc0'; New-Item -ItemType Directory -Force $out | Out-Null
-  if (Test-Path (Join-Path $out 'done')) { Assemble; return }
+  if ((Test-Path (Join-Path $out 'done')) -or ($j.hook -and (Hook-Ready $v $j.hookN))) { Assemble; return }
   & robocopy.exe (Join-Path $v.dir 'story') (Join-Path $KIT "src\videos\$($k.video)") /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
   $pd = Join-Path $KIT "public\$($k.voice)"; New-Item -ItemType Directory -Force $pd | Out-Null; Copy-Item (Join-Path $v.dir 'voice.mp3') (Join-Path $pd 'voice.mp3') -Force
   # weitermachen wo es aufgehoert hat (die letzten Bilder sicherheitshalber neu)
   Get-ChildItem $out -Filter 'f_*.jpg' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 12 | Remove-Item -Force -ErrorAction SilentlyContinue
-  $pad = "$($v.total - 1)".Length; $from = 0
+  $pad = "$($v.total - 1)".Length; $from = 0; $last = if ($j.hook) { $j.hookN - 1 } else { $v.total - 1 }
   while ($from -lt $v.total -and (Test-Path (Join-Path $out ('f_' + "$from".PadLeft($pad, '0') + '.jpg')))) { $from++ }
   $env:VIDEO = $k.video; Remove-Item env:REMOTION_LOOK -ErrorAction SilentlyContinue
   $j.log = Join-Path $v.dir 'log0.txt'; $j.t0 = Get-Date; $S.phase = 'Rendern'; $j.i = 0
-  LogIt "KIT $($k.video) Bilder $from-$($v.total - 1) gl=$($j.gls[$j.g]) parallel=$($j.conc[$j.g])"
-  $a = '"' + (Kit-Cli) + '" render src/index.ts Video "' + $out + '" --sequence --image-format=jpeg --jpeg-quality=92 --image-sequence-pattern="f_[frame].jpg" --muted --timeout=300000 --concurrency=' + $j.conc[$j.g] + ' --gl=' + $j.gls[$j.g] + ' --frames=' + $from + '-' + ($v.total - 1)
+  LogIt "KIT $($k.video) Bilder $from-$last gl=$($j.gls[$j.g]) parallel=$($j.conc[$j.g])"
+  $a = '"' + (Kit-Cli) + '" render src/index.ts Video "' + $out + '" --sequence --image-format=jpeg --jpeg-quality=92 --image-sequence-pattern="f_[frame].jpg" --muted --timeout=300000 --concurrency=' + $j.conc[$j.g] + ' --gl=' + $j.gls[$j.g] + ' --frames=' + $from + '-' + $last
   $j.p = Run-Hidden (Join-Path $j.nd 'node.exe') $a $j.log $KIT; $j.phase = 'k_render'
   if (-not $j.p) { Fail 'Das Programm konnte nicht gestartet werden.' }
 }
@@ -317,8 +332,12 @@ while ($L.IsListening) {
   try {
     switch ($path) {
       '/' { Send $ctx ([IO.File]::ReadAllText((Join-Path $R 'studio.html'), [Text.Encoding]::UTF8)) 'text/html; charset=utf-8' }
-      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, hidden, mb, ri, total, have, status, len, scenes, caption, hashtags, pin, post); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
+      '/api/videos' { $vs = @(Get-Videos | Select-Object name, title, hidden, mb, ri, total, have, status, len, scenes, caption, hashtags, pin, post, kit, hook, nachricht, cover); Send $ctx (ConvertTo-Json @{ videos = $vs; where = $FERTIG } -Depth 4) }
       '/api/state' { Send $ctx (ConvertTo-Json $S -Depth 3) }
+      '/api/hook' { $S.hookdone = ''; Start-Render $q['v'] $false $true; Send $ctx '{"ok":true}' }
+      '/hookvid' { $v = Find-Video $q['v']; Send-Range $ctx $(if ($v) { Join-Path $v.dir 'hook.mp4' }) }
+      '/cover' { $v = Find-Video $q['v']; SendFile $ctx $(if ($v) { Cover-Path $v.dir $v.total }) }
+      '/api/cover' { $v = Find-Video $q['v']; $ok = $false; if ($v) { $cv = Cover-Path $v.dir $v.total; if ($cv) { Copy-Item $cv (Join-Path $FERTIG (("$($v.title) - Titelbild.jpg") -replace '[\\/:*?"<>|]', '_')) -Force; $ok = $true; Msg 'Titelbild liegt im Ordner mit den fertigen Videos.' } }; Send $ctx (ConvertTo-Json @{ ok = $ok }) }
       '/api/render' { Start-Render $q['v'] ($q['fast'] -eq '1'); Send $ctx '{"ok":true}' }
       '/api/stop' { Stop-Job; Send $ctx '{"ok":true}' }
       '/api/reset' { if (-not $script:J) { $v = Find-Video $q['v']; if ($v) { Reset-Video $v; Msg ("Alle Bilder von '{0}' geloescht - bereit zum Neu-Rendern." -f $v.title) } }; Send $ctx '{"ok":true}' }
