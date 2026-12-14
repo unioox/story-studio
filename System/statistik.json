@@ -1,15 +1,41 @@
 {
- "stand": "2026-12-09",
+ "stand": "2026-12-14",
  "quelle": "Screenshots aus TikTok Studio, über „Prüfen“ an Claude geschickt",
  "videos": [
-  {"v": "vO", "titel": "Aura", "gepostet": "2026-12-06", "aufrufe": 198, "dauer": 100, "schnitt_sek": 22, "ganz_prozent": 7.9,
-   "kurve": [], "absprung": "Die meisten sind bei 0:01 weg", "erstes_bild": "Dunkle Straße mit Autos, kein Gesicht",
-   "lehre": "Bild 1 muss ein Gesicht nah und hell zeigen, die Action passiert vor Sekunde 1, der Titel steht groß oben. Lieber ca. 65 s statt 100 s."}
+  {
+   "v": "",
+   "titel": "Pass auf, was du kommentierst",
+   "gepostet": "2026-12-11",
+   "aufrufe": 612,
+   "dauer": null,
+   "schnitt_sek": 9.89,
+   "ganz_prozent": 4.8,
+   "follower_neu": 1,
+   "kurve": [],
+   "absprung": "Die meisten sind bei 0:01 weg (97 % kamen über „Für dich“)",
+   "erstes_bild": "Graues, fast schwarz-weißes Dorf, Figur klein in der Mitte, Titel „PASS AUF, WAS DU KOMMENTIERST!“",
+   "lehre": "Graues erstes Bild + Warn-Titel ohne Neugier = Wegwischen in Sekunde 1. Erstes Bild bunt, Gesicht nah, Action sofort; Titel muss eine Frage oder ein Versprechen sein, das man ohne Vorwissen versteht."
+  },
+  {
+   "v": "vO",
+   "titel": "Aura",
+   "gepostet": "2026-12-06",
+   "aufrufe": 198,
+   "dauer": 100,
+   "schnitt_sek": 22,
+   "ganz_prozent": 7.9,
+   "kurve": [],
+   "absprung": "Die meisten sind bei 0:01 weg",
+   "erstes_bild": "Dunkle Straße mit Autos, kein Gesicht",
+   "lehre": "Bild 1 muss ein Gesicht nah und hell zeigen, die Action passiert vor Sekunde 1, der Titel steht groß oben. Lieber ca. 65 s statt 100 s."
+  }
  ],
  "lehren": [
   "Die erste Sekunde entscheidet: Gesicht nah, hell, Action sofort.",
   "Großer Titel in den ersten 2,5 Sekunden.",
   "Kürzer ist besser: Ziel 60 bis 80 Sekunden.",
-  "Lautwörter wie „Hicks“ als echtes Geräusch, nie von der Computerstimme."
+  "Lautwörter wie „Hicks“ als echtes Geräusch, nie von der Computerstimme.",
+  "Das erste Bild nie grau oder entsättigt: bunt, hell, Gesicht nah.",
+  "Der Titel muss ohne Vorwissen neugierig machen (Frage, Zahl, verrückte Regel), keine Warnung."
  ]
 }
